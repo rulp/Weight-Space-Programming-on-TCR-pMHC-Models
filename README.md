@@ -120,7 +120,7 @@ If you use this codebase, audit logs, or preprint in your work, please cite:
 
 ```bibtex
 @misc{wsp_tcr_pmhc_2026,
-  author = {[Author Name(s)]},
+  author = {Ralph Zhang},
   title  = {Weight-Space Programming Diagnoses Hidden Shortcuts in Biological Sequence Models but Neither Rescues Pretrained Generalization nor Compiles Complex Recognition},
   year   = {2026},
   note   = {Preprint and companion repository}
