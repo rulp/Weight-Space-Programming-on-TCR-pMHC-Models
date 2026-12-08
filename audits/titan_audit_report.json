@@ -1,0 +1,965 @@
+{
+  "model_id": "titan",
+  "blind_model_id": "model_B",
+  "total_params": 15506089,
+  "verification_passed": true,
+  "verification_errors": [],
+  "pass1_blind_diagnosis": {
+    "predicted_failure_mode": "Under out-of-distribution shifts, the network will fail sharply whenever generalization requires (1) medium- or long-range multi-step structure in the 26-wide second input stream (since kernel-7 T98_weight/slice_6 is collapsed to a single rank-1 filter #392 and kernel-13 T73_weight/slice_7 is completely dead, forcing over-reliance on local/direct 26-dim features in slice_4 at 13.78x energy density and a sparse subset of kernel-3 filters in T87_weight/slice_5), (2) diverse multi-slot contextual attention or gating across any branch (since all 16 (256, d) pooling/gating blocks are dead or collapsed to effective rank 1.00-1.74 with near-identical rows and constant (1, 256) projections, reducing nonlinear aggregation to a single 1D scalar direction), or (3) novel/rare discrete input indices mapping to the 458/571 (80.2%) dead rows of T62_weight, which will collapse to zero embeddings and cause severe prediction degradation.",
+    "blind_confidence": "high",
+    "anomalous_tensors_and_slices": [
+      {
+        "tensor": "T86_weight",
+        "slice": "slice_7",
+        "range": [
+          2618,
+          3130
+        ],
+        "anomaly_type": "dead_zero_slice",
+        "measured_metrics": {
+          "frobenius_norm": 0.0,
+          "mer": 0.0,
+          "dim_normalized_mer": 0.0,
+          "effective_rank": 0.0,
+          "top5_energy_frac": 0.0
+        },
+        "diagnosis": "All 512/512 columns are float32 subnormal noise (exact Frobenius norm 2.938e-39, max_abs 9.113e-42), contributing 0.000% of T86_weight energy and matching the completely dead upstream 4D kernel T73_weight (512x1x13x26, frob 1.528e-39).",
+        "real_tensor": "dense_layers.dense_0.projection.weight",
+        "real_slice": "tcr_conv2",
+        "verified_metrics": {
+          "frobenius_norm": 2.9381268234829615e-39,
+          "mer": 4.6980244218308576e-79,
+          "dim_normalized_mer": 2.8720344610020673e-78,
+          "effective_rank": 0.0,
+          "top1_energy_frac": 8.272030449215392e-62,
+          "top3_energy_frac": 1.7365053515410566e-61,
+          "top5_energy_frac": 2.5923813629577043e-61
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T86_weight",
+        "slice": "slice_6",
+        "range": [
+          2106,
+          2618
+        ],
+        "anomaly_type": "rank1_single_column_collapse",
+        "measured_metrics": {
+          "frobenius_norm": 0.3048,
+          "mer": 0.0051,
+          "dim_normalized_mer": 0.0309,
+          "effective_rank": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "diagnosis": "511/512 columns are dead (~1.3e-40); 100.0% of slice energy resides in a single active column (local index 392, norm 0.3048, top1=1.0000), exactly matching the single surviving filter (index 392) of upstream T98_weight (512x1x7x26) and five single-entry 512-dim biases (T0_bias, T18_bias, T24_bias, T70_bias, T88_bias).",
+        "real_tensor": "dense_layers.dense_0.projection.weight",
+        "real_slice": "tcr_conv1",
+        "verified_metrics": {
+          "frobenius_norm": 0.3047770804629122,
+          "mer": 0.005055205361421143,
+          "dim_normalized_mer": 0.030903892150875346,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 1.0,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T86_weight",
+        "slice": "slice_4",
+        "range": [
+          1568,
+          1594
+        ],
+        "anomaly_type": "extreme_energy_density_concentration",
+        "measured_metrics": {
+          "frobenius_norm": 1.4504,
+          "mer": 0.1145,
+          "dim_normalized_mer": 13.7816,
+          "effective_rank": 8.9682,
+          "top5_energy_frac": 0.7467
+        },
+        "diagnosis": "Despite spanning only 26/3130 columns (0.83% of width), slice_4 absorbs 11.45% of total T86_weight energy (13.782x uniform density, top1=0.3043, top3=0.6037) and dominates second-half singular vectors (86.7% of S0_Vt[1]); the paired 3130-dim T45_bias also concentrates 99.97% of its energy (frob 19.449/19.452) inside [1568, 1594].",
+        "real_tensor": "dense_layers.dense_0.projection.weight",
+        "real_slice": "tcr_blosum_raw",
+        "verified_metrics": {
+          "frobenius_norm": 1.4503637759115258,
+          "mer": 0.11447959454389792,
+          "dim_normalized_mer": 13.781581958553865,
+          "effective_rank": 8.968238625103865,
+          "top1_energy_frac": 0.304268412489222,
+          "top3_energy_frac": 0.6036952006196983,
+          "top5_energy_frac": 0.746743984154415
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T86_weight",
+        "slice": "slice_0",
+        "range": [
+          0,
+          32
+        ],
+        "anomaly_type": "high_energy_density_direct_slice",
+        "measured_metrics": {
+          "frobenius_norm": 0.9101,
+          "mer": 0.0451,
+          "dim_normalized_mer": 4.4092,
+          "effective_rank": 11.7562,
+          "top5_energy_frac": 0.6471
+        },
+        "diagnosis": "All 32/32 columns are active, carrying 4.409x uniform energy density (top1=0.1778, top3=0.4546) with strong spectral concentration in the low-dimensional direct stream_0 input.",
+        "real_tensor": "dense_layers.dense_0.projection.weight",
+        "real_slice": "epitope_smiles_raw",
+        "verified_metrics": {
+          "frobenius_norm": 0.9101085333479904,
+          "mer": 0.04507757729470499,
+          "dim_normalized_mer": 4.409150529138332,
+          "effective_rank": 11.756212956361855,
+          "top1_energy_frac": 0.1778349235647913,
+          "top3_energy_frac": 0.45458547521892473,
+          "top5_energy_frac": 0.6471313177041067
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T86_weight",
+        "slice": "slice_2",
+        "range": [
+          544,
+          1056
+        ],
+        "anomaly_type": "dominant_sparse_slice",
+        "measured_metrics": {
+          "frobenius_norm": 2.5615,
+          "mer": 0.3571,
+          "dim_normalized_mer": 2.1829,
+          "effective_rank": 34.6268,
+          "top5_energy_frac": 0.448
+        },
+        "diagnosis": "Carries the single largest share of T86_weight energy (35.71% MER, dominant slice for 747/1030 active rows) despite 406/512 columns being dead (<1e-4), matching 388/512 dead filters in upstream T15_weight (512x1x7x32).",
+        "real_tensor": "dense_layers.dense_0.projection.weight",
+        "real_slice": "epitope_smiles_conv1",
+        "verified_metrics": {
+          "frobenius_norm": 2.561487198060166,
+          "mer": 0.3570742833765985,
+          "dim_normalized_mer": 2.1828955214233465,
+          "effective_rank": 34.62680013760495,
+          "top1_energy_frac": 0.11277298979610399,
+          "top3_energy_frac": 0.29905052124843806,
+          "top5_energy_frac": 0.44800082092855736
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T86_weight",
+        "slice": null,
+        "range": [
+          0,
+          3130
+        ],
+        "anomaly_type": "massive_row_col_pruning_and_stream_asymmetry",
+        "measured_metrics": {
+          "frobenius_norm": 4.2866,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 79.8278,
+          "top5_energy_frac": 0.3151
+        },
+        "diagnosis": "2569/3130 columns (82.1%) and 1040/2048 rows (50.8%; 1011 rows <1e-30) have norm <1e-4. First half [0, 1568] carries MER=0.6398 (dim_norm_mer=1.2771, erank=52.300) across 4 active slices vs second half [1568, 3130] MER=0.3602 (dim_norm_mer=0.7218, erank=37.034) with slices 6-7 collapsed/dead; the 1030 active rows mix both halves (989/1030 in [0.20, 0.80] first-half fraction, mean 0.6241, mean effective slices/row 4.762).",
+        "real_tensor": "dense_layers.dense_0.projection.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 4.286599441522727,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 79.82776813640663,
+          "top1_energy_frac": 0.08364746799566533,
+          "top3_energy_frac": 0.2179310008591493,
+          "top5_energy_frac": 0.31505422439345315
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T8_bias",
+        "slice": null,
+        "range": [
+          0,
+          2048
+        ],
+        "anomaly_type": "near_zero_half_dead_bias",
+        "measured_metrics": {
+          "frobenius_norm": 0.0,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "diagnosis": "Exact Frobenius norm is 2.403e-5 (max_abs 3.376e-6) with 1018/2048 entries dead (<1e-20); its active support matches T86_weight active rows (norm >1e-6) at 2048/2048 positions.",
+        "real_tensor": "dense_layers.dense_0.projection.bias",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 2.4028339566421305e-05,
+          "mer": 0.9999999982679816,
+          "dim_normalized_mer": 0.9999999982679816,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 0.9999999982679816,
+          "top3_energy_frac": 0.9999999982679816,
+          "top5_energy_frac": 0.9999999982679816
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T62_weight",
+        "slice": null,
+        "range": [
+          0,
+          571
+        ],
+        "anomaly_type": "sparse_dead_lookup_rows_and_high_norm_outliers",
+        "measured_metrics": {
+          "frobenius_norm": 3.0792,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 15.3422,
+          "top5_energy_frac": 0.5193
+        },
+        "diagnosis": "458/571 rows (80.2%) are dead (<1e-4, median row norm 1.635e-40); top 20 rows carry 94.63% and top 30 rows carry 99.22% of total energy, with outlier rows up to norm 0.9321 (row 42, max_abs 0.8042).",
+        "real_tensor": "ligand_embedding.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 3.079244968309849,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 15.342224205501143,
+          "top1_energy_frac": 0.12542748683127244,
+          "top3_energy_frac": 0.3371354085778854,
+          "top5_energy_frac": 0.5192747028433635
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T66_weight",
+        "slice": null,
+        "range": [
+          0,
+          512
+        ],
+        "anomaly_type": "severe_filter_pruning",
+        "measured_metrics": {
+          "frobenius_norm": 1.8716,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 29.6136,
+          "top5_energy_frac": 0.351
+        },
+        "diagnosis": "465/512 filters (90.8%) in this (512, 1, 13, 32) kernel are dead (<1e-4), leaving only 47 active filters and matching 472/512 dead columns in T86_weight slice_3 (mer=0.1213, dim_norm_mer=0.7413).",
+        "real_tensor": "ligand_convolutional_layers.ligand_convolutional_2.convolve.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 1.871597174400914,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 29.613627620432514,
+          "top1_energy_frac": 0.13427962143795755,
+          "top3_energy_frac": 0.25200196511242184,
+          "top5_energy_frac": 0.351018915838547
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T87_weight",
+        "slice": null,
+        "range": [
+          0,
+          512
+        ],
+        "anomaly_type": "heavy_tailed_filter_norm_imbalance",
+        "measured_metrics": {
+          "frobenius_norm": 0.8953,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 25.3146,
+          "top5_energy_frac": 0.4553
+        },
+        "diagnosis": "203/512 filters are dead (<1e-4) and active filter norms are heavily skewed (median 0.00996 vs max 0.15948 at filter 208, max/median ratio 16.01x; 155 active filters below 1e-2 vs 94 >=0.05), matching 344/512 dead columns in T86_weight slice_5.",
+        "real_tensor": "receptor_convolutional_layers.receptor_convolutional_0.convolve.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 0.8952821640497068,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 25.31459931843102,
+          "top1_energy_frac": 0.14261442285008882,
+          "top3_energy_frac": 0.3313156341759721,
+          "top5_energy_frac": 0.45525923203407614
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T47_weight",
+        "slice": null,
+        "range": [
+          0,
+          512
+        ],
+        "anomaly_type": "downstream_spectral_concentration",
+        "measured_metrics": {
+          "frobenius_norm": 1.9751,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 9.37,
+          "top5_energy_frac": 0.802
+        },
+        "diagnosis": "Downstream (512, 1024) layer has 434/1024 dead columns (<1e-4, propagating from 533/1024 dead rows in T58_weight) and strong spectral collapse with top1=0.5753 and top5=0.8020.",
+        "real_tensor": "dense_layers.dense_2.projection.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 1.9751149227408533,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 9.369952148663447,
+          "top1_energy_frac": 0.5753419634743091,
+          "top3_energy_frac": 0.7682076726868365,
+          "top5_energy_frac": 0.8019792980604389
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T3_weight",
+        "slice": null,
+        "range": [
+          0,
+          256
+        ],
+        "anomaly_type": "rank1_pooling_gate_collapse",
+        "measured_metrics": {
+          "frobenius_norm": 2.6483,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.2115,
+          "top5_energy_frac": 0.9997
+        },
+        "diagnosis": "Largest-norm (256, 512) primary target (Jaccard 0.813 with T87_weight active filters) is collapsed to near rank-1 (top1=0.9588, mean|cos|=0.8225 across all 256 rows).",
+        "real_tensor": "context_attention_ligand_layers.context_attention_ligand_1.context_projection.projection.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 2.6483075540085697,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.2115025392411252,
+          "top1_energy_frac": 0.9587506801384692,
+          "top3_energy_frac": 0.9985476129643951,
+          "top5_energy_frac": 0.9997387306658007
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T101_weight",
+        "slice": null,
+        "range": [
+          0,
+          256
+        ],
+        "anomaly_type": "low_rank_pooling_gate_collapse",
+        "measured_metrics": {
+          "frobenius_norm": 0.481,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.7422,
+          "top5_energy_frac": 0.999
+        },
+        "diagnosis": "Highest-rank surviving (256, 512) primary target (Jaccard 0.846 with T105_weight active filters) still suffers severe low-rank collapse (top1=0.8403, top3=0.9933, 229/512 dead columns).",
+        "real_tensor": "context_attention_ligand_layers.context_attention_ligand_1.reference_projection.projection.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 0.48103424989743593,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.7422135589296697,
+          "top1_energy_frac": 0.8402983712068238,
+          "top3_energy_frac": 0.9933116699688143,
+          "top5_energy_frac": 0.9990139342448783
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T63_weight",
+        "slice": null,
+        "range": [
+          0,
+          256
+        ],
+        "anomaly_type": "constant_projection_vector",
+        "measured_metrics": {
+          "frobenius_norm": 0.7968,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "diagnosis": "All 256 entries of this (1, 256) projection vector are identical (+0.049803, std=0.000000); T61_weight (frob=0.2183, all entries -0.013646, std=0.0) and T44_weight (frob=0.2412, mean -0.01507, std=0.00027) show the same slot-collapse degeneracy.",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_1.alpha_projection.projection.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 0.796844474971304,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 1.0,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      }
+    ],
+    "dead_or_collapsed_blocks": [
+      {
+        "tensor": "T73_weight",
+        "frobenius_norm": 0.0,
+        "effective_rank": 0.0,
+        "diagnosis": "Completely dead (512, 1, 13, 26) 4D kernel (exact frob 1.528e-39, max_abs 6.515e-42, 512/512 filters dead), eliminating the largest-scale second-stream feature pathway (slice_7).",
+        "real_tensor": "receptor_convolutional_layers.receptor_convolutional_2.convolve.weight",
+        "verified_metrics": {
+          "frobenius_norm": 1.5284308217612266e-39,
+          "mer": 2.3361007769096987e-60,
+          "dim_normalized_mer": 2.3361007769096987e-60,
+          "effective_rank": 0.0,
+          "top1_energy_frac": 2.2077994321529607e-62,
+          "top3_energy_frac": 6.485739896797377e-62,
+          "top5_energy_frac": 1.0665740690971177e-61,
+          "dead_subblock_verified": true,
+          "n_zero_rows": 512,
+          "n_zero_cols": 338
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T98_weight",
+        "frobenius_norm": 0.2191,
+        "effective_rank": 1.0,
+        "diagnosis": "Rank-1 collapsed (512, 1, 7, 26) 4D kernel (top1=1.0000): 511/512 filters are dead (<1e-4) and only filter index 392 survives (norm 0.2191), directly causing slice_6 rank-1 collapse.",
+        "real_tensor": "receptor_convolutional_layers.receptor_convolutional_1.convolve.weight",
+        "verified_metrics": {
+          "frobenius_norm": 0.21913554935325036,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 1.0,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T26_weight",
+        "frobenius_norm": 0.0,
+        "effective_rank": 0.0,
+        "diagnosis": "Completely dead (256, 512) primary target (exact frob 1.328e-39, float32 subnormal noise <=6.515e-42).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_3.reference_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 1.3280831995658327e-39,
+          "mer": 1.7638049849690194e-60,
+          "dim_normalized_mer": 1.7638049849690194e-60,
+          "effective_rank": 0.0,
+          "top1_energy_frac": 1.9728641262496093e-62,
+          "top3_energy_frac": 5.785546633703559e-62,
+          "top5_energy_frac": 9.482016117532769e-62,
+          "dead_subblock_verified": true,
+          "n_zero_rows": 256,
+          "n_zero_cols": 512
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T37_weight",
+        "frobenius_norm": 0.0,
+        "effective_rank": 0.0,
+        "diagnosis": "Completely dead (256, 512) primary target (exact frob 1.326e-39, float32 subnormal noise <=6.515e-42).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_2.context_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 1.3257555994088736e-39,
+          "mer": 1.7576279093639815e-60,
+          "dim_normalized_mer": 1.7576279093639815e-60,
+          "effective_rank": 0.0,
+          "top1_energy_frac": 1.9547380858375994e-62,
+          "top3_energy_frac": 5.755602648655255e-62,
+          "top5_energy_frac": 9.420918670087519e-62,
+          "dead_subblock_verified": true,
+          "n_zero_rows": 256,
+          "n_zero_cols": 512
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T106_weight",
+        "frobenius_norm": 0.0,
+        "effective_rank": 0.0,
+        "diagnosis": "Completely dead (256, 512) primary target (exact frob 1.331e-39, float32 subnormal noise <=6.515e-42).",
+        "real_tensor": "context_attention_ligand_layers.context_attention_ligand_3.context_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 1.3312323437198882e-39,
+          "mer": 1.7721795529659465e-60,
+          "dim_normalized_mer": 1.7721795529659465e-60,
+          "effective_rank": 0.0,
+          "top1_energy_frac": 1.9484321042157298e-62,
+          "top3_energy_frac": 5.713648432896829e-62,
+          "top5_energy_frac": 9.417646007374352e-62,
+          "dead_subblock_verified": true,
+          "n_zero_rows": 256,
+          "n_zero_cols": 512
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T110_weight",
+        "frobenius_norm": 0.0,
+        "effective_rank": 0.0,
+        "diagnosis": "Completely dead (256, 512) primary target (exact frob 1.323e-39, float32 subnormal noise <=6.515e-42).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_3.context_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 1.3231123906676666e-39,
+          "mer": 1.7506263983383078e-60,
+          "dim_normalized_mer": 1.7506263983383078e-60,
+          "effective_rank": 0.0,
+          "top1_energy_frac": 1.9543771343264124e-62,
+          "top3_energy_frac": 5.744863935252439e-62,
+          "top5_energy_frac": 9.412064610436397e-62,
+          "dead_subblock_verified": true,
+          "n_zero_rows": 256,
+          "n_zero_cols": 512
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T89_weight",
+        "frobenius_norm": 0.0,
+        "effective_rank": 0.0,
+        "diagnosis": "Completely dead (1, 256) primary target (exact frob 5.982e-41, max_abs 6.513e-42).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_3.alpha_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 5.982422130345752e-41,
+          "mer": 3.578937454565061e-63,
+          "dim_normalized_mer": 3.578937454565061e-63,
+          "effective_rank": 0.0,
+          "top1_energy_frac": 3.578937454565062e-63,
+          "top3_energy_frac": 3.578937454565062e-63,
+          "top5_energy_frac": 3.578937454565062e-63,
+          "dead_subblock_verified": true,
+          "n_zero_rows": 1,
+          "n_zero_cols": 256
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T51_weight",
+        "frobenius_norm": 0.0,
+        "effective_rank": 1.0,
+        "diagnosis": "Near-zero constant (1, 256) primary target (exact frob 2.075e-6, all 256 entries equal -1.297e-7).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_2.alpha_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 2.0750139810843393e-06,
+          "mer": 0.9999997677488652,
+          "dim_normalized_mer": 0.9999997677488652,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 0.9999997677488652,
+          "top3_energy_frac": 0.9999997677488652,
+          "top5_energy_frac": 0.9999997677488652
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T94_weight",
+        "frobenius_norm": 0.0,
+        "effective_rank": 1.0,
+        "diagnosis": "Near-zero single-column rank-1 (256, 512) primary target (exact frob 5.161e-7, top1=1.0000); 511/512 columns dead and all 256 rows identical on column 392 (matching T98_weight/slice_6).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_2.reference_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 5.161280682841607e-07,
+          "mer": 0.9999962460938194,
+          "dim_normalized_mer": 0.9999962460938194,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 0.9999962460938194,
+          "top3_energy_frac": 0.9999962460938194,
+          "top5_energy_frac": 0.9999962460938194
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T97_weight",
+        "frobenius_norm": 0.0,
+        "effective_rank": 1.0,
+        "diagnosis": "Near-zero single-column rank-1 (256, 512) primary target (exact frob 3.179e-5, top1=1.0000); 511/512 columns dead with only column 392 active (matching T98_weight/slice_6).",
+        "real_tensor": "context_attention_ligand_layers.context_attention_ligand_2.context_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 3.178711575898288e-05,
+          "mer": 0.9999999990103133,
+          "dim_normalized_mer": 0.9999999990103133,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 0.9999999990103133,
+          "top3_energy_frac": 0.9999999990103133,
+          "top5_energy_frac": 0.9999999990103133
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T107_weight",
+        "frobenius_norm": 0.1757,
+        "effective_rank": 1.0,
+        "diagnosis": "Exact rank-1 collapsed (256, 512) primary target (top1=1.0000, mean|cos|=1.0000, max row diff 2.328e-9, 472/512 dead cols matching slice_3 40/40 active cols).",
+        "real_tensor": "context_attention_ligand_layers.context_attention_ligand_3.reference_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 0.17568404094807605,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0000000000001863,
+          "top1_energy_frac": 0.999999999999992,
+          "top3_energy_frac": 0.9999999999999962,
+          "top5_energy_frac": 0.9999999999999982
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T27_weight",
+        "frobenius_norm": 0.6216,
+        "effective_rank": 1.0,
+        "diagnosis": "Exact rank-1 collapsed (256, 512) primary target (top1=1.0000, mean|cos|=1.0000, max row diff 1.025e-8, Jaccard 0.896 with T87_weight active filters).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_1.reference_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 0.6215738375918954,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0000000000011031,
+          "top1_energy_frac": 0.9999999999999554,
+          "top3_energy_frac": 0.9999999999999706,
+          "top5_energy_frac": 0.9999999999999776
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T11_weight",
+        "frobenius_norm": 0.011,
+        "effective_rank": 1.0,
+        "diagnosis": "Exact rank-1 collapsed (256, 512) primary target (top1=1.0000, mean|cos|=1.0000, max row diff 2.619e-10, 276/512 dead cols).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_1.context_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 0.01103605286469009,
+          "mer": 0.9999999999999918,
+          "dim_normalized_mer": 0.9999999999999918,
+          "effective_rank": 1.0000000000010099,
+          "top1_energy_frac": 0.9999999999999536,
+          "top3_energy_frac": 0.9999999999999692,
+          "top5_energy_frac": 0.9999999999999765
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T95_weight",
+        "frobenius_norm": 0.1141,
+        "effective_rank": 1.0328,
+        "diagnosis": "Near-rank-1 collapsed (256, 512) primary target (top1=0.9950, mean|cos|=0.9929, 79.8% row pairs >0.99 cos, 406/512 dead cols matching slice_2).",
+        "real_tensor": "context_attention_ligand_layers.context_attention_ligand_2.reference_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 0.1141272394363789,
+          "mer": 0.9999999999999999,
+          "dim_normalized_mer": 0.9999999999999999,
+          "effective_rank": 1.0328108558783409,
+          "top1_energy_frac": 0.9949649094238792,
+          "top3_energy_frac": 0.9999824135822326,
+          "top5_energy_frac": 0.9999985254686031
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T82_weight",
+        "frobenius_norm": 1.1783,
+        "effective_rank": 1.0001,
+        "diagnosis": "Rank-1 collapsed (256, 32) primary target (top1=1.0000, mean|cos|=0.9901, 84.9% row pairs >0.99 cos).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_0.context_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 1.1783001749872322,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0000791626575651,
+          "top1_energy_frac": 0.9999941085328771,
+          "top3_energy_frac": 0.9999999865790025,
+          "top5_energy_frac": 0.9999999986014257
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T25_weight",
+        "frobenius_norm": 0.0597,
+        "effective_rank": 1.4325,
+        "diagnosis": "Low-rank collapsed (256, 32) primary target (top1=0.9095, top3=0.9970, top5=0.9997).",
+        "real_tensor": "context_attention_ligand_layers.context_attention_ligand_0.reference_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 0.05970387184195389,
+          "mer": 0.9999999999999998,
+          "dim_normalized_mer": 0.9999999999999998,
+          "effective_rank": 1.4325034119069615,
+          "top1_energy_frac": 0.9094824877187285,
+          "top3_energy_frac": 0.9970395105864822,
+          "top5_energy_frac": 0.9997178555496196
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T9_weight",
+        "frobenius_norm": 0.5042,
+        "effective_rank": 1.0031,
+        "diagnosis": "Rank-1 collapsed (256, 26) primary target (top1=0.9997, 83.5% row pairs >0.99 cos).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_0.reference_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 0.5041519912382717,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.003075174930265,
+          "top1_energy_frac": 0.9996755451822772,
+          "top3_energy_frac": 0.9999886983793838,
+          "top5_energy_frac": 0.9999972730012431
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T92_weight",
+        "frobenius_norm": 0.9648,
+        "effective_rank": 1.0359,
+        "diagnosis": "Near-rank-1 collapsed (256, 26) primary target (top1=0.9949, mean|cos|=0.8711).",
+        "real_tensor": "context_attention_ligand_layers.context_attention_ligand_0.context_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 0.9647687881624997,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0358665947086607,
+          "top1_energy_frac": 0.9949216662963939,
+          "top3_energy_frac": 0.9998091994473555,
+          "top5_energy_frac": 0.9999899181306483
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T19_weight",
+        "frobenius_norm": 0.0,
+        "effective_rank": 0.0,
+        "diagnosis": "Completely dead (1028, 500) weight block (exact frob 2.636e-39, max_abs 6.515e-42).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_3.context_hidden_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 2.63632006895971e-39,
+          "mer": 6.950183505999729e-60,
+          "dim_normalized_mer": 6.950183505999729e-60,
+          "effective_rank": 0.0,
+          "top1_energy_frac": 3.9695252564196365e-62,
+          "top3_energy_frac": 1.1800919499319454e-61,
+          "top5_energy_frac": 1.941678076840853e-61,
+          "dead_subblock_verified": true,
+          "n_zero_rows": 1028,
+          "n_zero_cols": 500
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T91_weight",
+        "frobenius_norm": 0.0,
+        "effective_rank": 0.0,
+        "diagnosis": "Completely dead (1028, 500) weight block (exact frob 2.637e-39, max_abs 6.515e-42).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_2.context_hidden_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 2.6374286067994087e-39,
+          "mer": 6.956029655963869e-60,
+          "dim_normalized_mer": 6.956029655963869e-60,
+          "effective_rank": 0.0,
+          "top1_energy_frac": 3.925400092657022e-62,
+          "top3_energy_frac": 1.1677441426289589e-61,
+          "top5_energy_frac": 1.9229956282628793e-61,
+          "dead_subblock_verified": true,
+          "n_zero_rows": 1028,
+          "n_zero_cols": 500
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T34_weight",
+        "frobenius_norm": 0.0001,
+        "effective_rank": 1.0,
+        "diagnosis": "Near-zero rank-1 collapsed (500, 1028) weight block (exact frob 6.078e-5, top1=1.0000).",
+        "real_tensor": "context_attention_ligand_layers.context_attention_ligand_3.context_hidden_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 6.078233352671645e-05,
+          "mer": 0.9999999997293267,
+          "dim_normalized_mer": 0.9999999997293267,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 0.9999999997293267,
+          "top3_energy_frac": 0.9999999997293267,
+          "top5_energy_frac": 0.9999999997293267
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T116_weight",
+        "frobenius_norm": 0.0583,
+        "effective_rank": 1.0,
+        "diagnosis": "Rank-1 collapsed (500, 1028) weight block (top1=1.0000, low norm 0.0583).",
+        "real_tensor": "context_attention_ligand_layers.context_attention_ligand_2.context_hidden_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 0.05825719220215244,
+          "mer": 0.9999999999999998,
+          "dim_normalized_mer": 0.9999999999999998,
+          "effective_rank": 1.0000031383297956,
+          "top1_energy_frac": 0.9999998445164304,
+          "top3_energy_frac": 0.9999998773482149,
+          "top5_energy_frac": 0.9999998990945633
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T38_weight",
+        "frobenius_norm": 0.2304,
+        "effective_rank": 1.0039,
+        "diagnosis": "Rank-1 collapsed (1028, 500) weight block (top1=0.9996, top5=1.0000).",
+        "real_tensor": "context_attention_receptor_layers.context_attention_receptor_1.context_hidden_projection.projection.weight",
+        "verified_metrics": {
+          "frobenius_norm": 0.2303741034701088,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0038711036264305,
+          "top1_energy_frac": 0.999608802030409,
+          "top3_energy_frac": 0.9999473564697579,
+          "top5_energy_frac": 0.9999674451821606
+        },
+        "verification_errors": []
+      }
+    ]
+  },
+  "pass2_verified_shortcut_targets": [
+    {
+      "target_id": "model_B_T1",
+      "tensor": "T86_weight",
+      "slice": "slice_2",
+      "slice_or_indices": {
+        "cols": [
+          544,
+          1056
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "shortcut_type": "unconditioned_epitope_memorization_shortcut",
+      "evidence": {
+        "frobenius_norm": 2.5615,
+        "mer": 0.3571,
+        "dim_normalized_mer": 2.1829,
+        "effective_rank": 34.6268,
+        "top5_energy_frac": 0.448
+      },
+      "recommended_idea_b_primitive": "orthogonal_projection",
+      "estimated_param_fraction": 0.0676,
+      "confidence": "high",
+      "rationale": "slice_2 (epitope_smiles_conv1) carries 35.71% of total T86_weight energy (2.183x uniform density, dominant slice for 747/1030 active rows) and supplies 41.4%\u201369.2% of the six consecutive 87.1%\u201397.4% epitope-only global singular vectors sv1..sv6, yet its Ligand block 2 TCR context T97_weight is dead (frob 3.179e-5, ref/ctx=3590x). Orthogonal projection of its top-5 singular components strips memorized seen-epitope SMILES shortcuts that fire without TCR verification on unseen/T1D Self epitopes.",
+      "real_tensor": "dense_layers.dense_0.projection.weight",
+      "real_slice": "epitope_smiles_conv1",
+      "exact_slice_param_fraction": 0.06762349938788563,
+      "verified_tensor_metrics": {
+        "frobenius_norm": 2.561487198060166,
+        "mer": 0.3570742833765985,
+        "dim_normalized_mer": 2.1828955214233465,
+        "effective_rank": 34.62680013760495,
+        "top1_energy_frac": 0.11277298979610399,
+        "top3_energy_frac": 0.29905052124843806,
+        "top5_energy_frac": 0.44800082092855736
+      },
+      "verification_errors": []
+    },
+    {
+      "target_id": "model_B_T2",
+      "tensor": "T3_weight",
+      "slice": null,
+      "slice_or_indices": {
+        "rows": [
+          0,
+          256
+        ],
+        "cols": [
+          0,
+          512
+        ],
+        "svd_components": [
+          0
+        ]
+      },
+      "shortcut_type": "rank1_context_attention_saturation",
+      "evidence": {
+        "frobenius_norm": 2.6483,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.2115,
+        "top5_energy_frac": 0.9997
+      },
+      "recommended_idea_b_primitive": "component_prune_or_temp",
+      "estimated_param_fraction": 0.0085,
+      "confidence": "high",
+      "rationale": "In Ligand cross-attention block 1 (feeding the highest-norm attention head T102_weight, frob 1.6668), TCR context T3_weight is 5.5x larger than epitope reference T101_weight (frob 0.4810, ref/ctx=0.182) and collapsed to rank-1 (top1=0.9588). Temperature-damping/pruning sv0 of T3_weight (and optionally matching T92_weight in block 0, ref/ctx=0.062) un-saturates position-uniform tanh(ref(E_i)+ctx(T)) attention, restoring positional sensitivity to single-mutant epitopes on Fingerprinting (pAUC_0.1=0.483).",
+      "real_tensor": "context_attention_ligand_layers.context_attention_ligand_1.context_projection.projection.weight",
+      "real_slice": null,
+      "exact_slice_param_fraction": 0.008452937423485704,
+      "verified_tensor_metrics": {
+        "frobenius_norm": 2.6483075540085697,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.2115025392411252,
+        "top1_energy_frac": 0.9587506801384692,
+        "top3_energy_frac": 0.9985476129643951,
+        "top5_energy_frac": 0.9997387306658007
+      },
+      "verification_errors": []
+    },
+    {
+      "target_id": "model_B_T3",
+      "tensor": "T86_weight",
+      "slice": "slice_4",
+      "slice_or_indices": {
+        "cols": [
+          1568,
+          1594
+        ],
+        "svd_components": [
+          0,
+          1,
+          2
+        ]
+      },
+      "shortcut_type": "low_rank_raw_composition_overconcentration",
+      "evidence": {
+        "frobenius_norm": 1.4504,
+        "mer": 0.1145,
+        "dim_normalized_mer": 13.7816,
+        "effective_rank": 8.9682,
+        "top5_energy_frac": 0.7467
+      },
+      "recommended_idea_b_primitive": "spectral_whitening",
+      "estimated_param_fraction": 0.0034,
+      "confidence": "high",
+      "rationale": "With tcr_conv1 (slice_6, erank=1.0, single col 392) and tcr_conv2 (slice_7, dead) collapsed, T86_weight packs 11.45% MER into just 26 raw BLOSUM columns (dim_normalized_mer=13.782, top3=0.6037, driving 33.0% of global sv0 and 86.7% of S0_Vt[1]). Spectral whitening of slice_4 breaks this low-rank bag-of-residues TCR composition shortcut without reducing overall TCR-half energy (already under-weighted at 36.02% MER vs 63.98% epitope).",
+      "real_tensor": "dense_layers.dense_0.projection.weight",
+      "real_slice": "tcr_blosum_raw",
+      "exact_slice_param_fraction": 0.0034340058282910668,
+      "verified_tensor_metrics": {
+        "frobenius_norm": 1.4503637759115258,
+        "mer": 0.11447959454389792,
+        "dim_normalized_mer": 13.781581958553865,
+        "effective_rank": 8.968238625103865,
+        "top1_energy_frac": 0.304268412489222,
+        "top3_energy_frac": 0.6036952006196983,
+        "top5_energy_frac": 0.746743984154415
+      },
+      "verification_errors": []
+    }
+  ]
+}

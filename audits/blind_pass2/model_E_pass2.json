@@ -1,0 +1,69 @@
+{
+  "blind_model_id": "model_E",
+  "verified_shortcut_targets": [
+    {
+      "target_id": "model_E_T1",
+      "tensor": "T482_weight",
+      "slice": "slice_0",
+      "slice_or_indices": {
+        "cols": [0, 80],
+        "svd_components": [0, 1, 2]
+      },
+      "shortcut_type": "peptide_dc_prior_rank1_dominance",
+      "evidence": {
+        "frobenius_norm": 210.5543,
+        "mer": 0.4216,
+        "dim_normalized_mer": 2.9510,
+        "effective_rank": 18.5953,
+        "top5_energy_frac": 0.5985
+      },
+      "recommended_idea_b_primitive": "orthogonal_projection",
+      "estimated_param_fraction": 0.0553,
+      "confidence": "high",
+      "rationale": "Pass 1 showed slice_0 [0,80] (pep) holds 42.16% of T482_weight energy with the lowest effective rank (18.5953) and a top-1 all-same-sign singular mode (38.62% of slice_0 energy) aligned to readout T1166_weight at |cos|=0.7105 and conserved across all 20 folds (|cos(Vt_stacked[0], Vt_fold[0])|=0.9377–0.9710, mean 0.9546), creating an inhibitory epitope-background gate (100% negative entries in T1268 @ T89[:, :80]) that drives 72.64% of T1166 @ T482 into pep and crushes Unseen pAUC_0.1 to 0.5286. Counterfactual orthogonal projection of just svd_components [0] slashes composed pep MER from 72.64% to 15.25%, doubles slice_0 eff_rank to 39.470, and triples CDR3a+CDR3b linear readout from 7.53% to 23.33% (removing [0,1,2] yields slice_0 MER=25.10%, eff_rank=51.272 matching CDR3a/b, composed pep=13.54%, composed CDR3=23.80%)."
+    },
+    {
+      "target_id": "model_E_T2",
+      "tensor": "T482_weight",
+      "slice": null,
+      "slice_or_indices": {
+        "cols": [0, 560],
+        "downscale_cols": [0, 80],
+        "upscale_cols": [[240, 320], [480, 560]]
+      },
+      "shortcut_type": "pep_vs_cdr3_modality_imbalance_and_ensemble_duplication",
+      "evidence": {
+        "frobenius_norm": 324.2885,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 87.8705,
+        "top5_energy_frac": 0.3709
+      },
+      "recommended_idea_b_primitive": "channel_rebalance",
+      "estimated_param_fraction": 0.1660,
+      "confidence": "high",
+      "rationale": "While CDR3a (slice_3 [240,320], eff_rank=49.0379, MER=0.1218) and CDR3b (slice_6 [480,560], eff_rank=50.7270, MER=0.1182; combined S2 fnorm=158.8632, MER=0.2400, dim_normalized_MER=0.8399, eff_rank=85.4961) carry the highest-rank TCR binding representations, their row energy fractions correlate negatively with readout T1166_weight (r=-0.3272 and -0.3824), collapsing their composed linear readout share to 3.87% and 3.66% versus 72.64% for pep (and 5.64% projection MER for CDR1b slice_4). Downscaling slice_0 [0,80] and upscaling CDR3a/CDR3b slices [240,320] & [480,560] uniformly across all 20 slots (accounting for the 10-pair half-rank duplication, mode-0 eff_rank=9.0230, T1038_weight == T561_weight) restores cross-modal TCR-peptide interaction signal on unseen epitopes."
+    },
+    {
+      "target_id": "model_E_T3",
+      "tensor": "T1168_weight",
+      "slice": null,
+      "slice_or_indices": {
+        "filters": [0, 5, 8, 13],
+        "dense_cols_in_T89": [64, 69, 72, 77]
+      },
+      "shortcut_type": "seen_epitope_conv1d_motif_memorization",
+      "evidence": {
+        "frobenius_norm": 12.8551,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 12.8398,
+        "top5_energy_frac": 0.5678
+      },
+      "recommended_idea_b_primitive": "component_prune_or_temp",
+      "estimated_param_fraction": 0.0005,
+      "confidence": "medium",
+      "rationale": "Phase 2 identified filters [0, 5, 8, 13] of fold-0 k=9 peptide Conv1D kernel T1168_weight (combined fnorm=6.1585, 22.95% of T1168_weight energy, eff_rank=3.5755; paired with near-duplicate twin T1353_weight at cos=0.9917) as 19.3–20.0x single-epitope memorizers for seen viral epitopes (RAKFKQLL, GILGFVFTL, NLVPMVATV), feeding T89_weight dense cols [64, 69, 72, 77] (with col 77 ranking 14/80 in |T1268 @ T89| at -35.35 and v1=+0.1429). Soft-pruning or temperature-damping these filters alongside T376_weight filter 10 (col 58) and T197_weight filter 5 (col 37) and their cross-fold counterparts directly dampens seen-epitope memorization; confidence is medium because pep shortcut energy is distributed across all 5 kernel widths (k=1..9 hold 15.3%–22.9% each of composed pep energy), making T1/T2 higher-leverage ensemble-wide interventions."
+    }
+  ]
+}

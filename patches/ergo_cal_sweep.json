@@ -1,0 +1,1301 @@
+{
+  "schema_version": "1.0",
+  "run_id": "ergo",
+  "model_id": "ergo",
+  "score_mode": null,
+  "is_negative_control": false,
+  "selection_metric": "cal_unseen",
+  "split_used": "calibration_6_only",
+  "n_candidates_evaluated": 12,
+  "n_passed_guardrails": 10,
+  "cal_baseline": {
+    "cal_seen": 0.663378621645319,
+    "cal_unseen": 0.48480015465661397,
+    "cal_overall": 0.6038524659824174,
+    "cal_gap": 0.17857846698870505,
+    "per_epitope_cal": {
+      "GLCTLVAML": 0.8812134502923976,
+      "IPSINVHHY": 0.5764802631578947,
+      "IVTDFSVIK": 0.5972073039742213,
+      "RAKFKQLL": 0.5986134691567628,
+      "SALPTNADLY": 0.47368421052631576,
+      "TDLGQNLLY": 0.4959160987869122
+    },
+    "pred_mean": 0.13455173630603554,
+    "pred_std": 0.31160110156425913
+  },
+  "selected_best": {
+    "patch_id": "C2_P2_leftproj_lam07__PLUS__P3_peplstm_p25",
+    "improved_over_cal_baseline": true,
+    "patch_file": "patches/ergo_best.patch.safetensors",
+    "metrics": {
+      "cal_seen": 0.6632195137180509,
+      "cal_unseen": 0.48794161712822004,
+      "cal_overall": 0.6047935481881073,
+      "cal_gap": 0.17527789658983084,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.8903508771929824,
+        "IPSINVHHY": 0.5764802631578947,
+        "IVTDFSVIK": 0.6079484425349087,
+        "RAKFKQLL": 0.5780984719864176,
+        "SALPTNADLY": 0.47368421052631576,
+        "TDLGQNLLY": 0.5021990237301243
+      },
+      "pred_mean": 0.2256235333336285,
+      "pred_std": 0.35959965830173624
+    },
+    "deltas": {
+      "cal_seen": -0.00015910792726814282,
+      "cal_unseen": 0.0031414624716060713,
+      "cal_overall": 0.0009410822056898915,
+      "cal_gap": -0.003300570398874214
+    },
+    "patch_meta": {
+      "model_id": "ergo",
+      "patch_id": "C2_P2_leftproj_lam07__PLUS__P3_peplstm_p25",
+      "edited_keys": [
+        "output_layer.weight",
+        "pep_lstm.weight_ih_l1"
+      ],
+      "scalar_dof": 8,
+      "effective_dof_frac": 1.2199918230048063e-06,
+      "raw_slice_params": 250500,
+      "raw_slice_param_frac": 0.038200993957838,
+      "total_params": 6557421,
+      "delta_frob_by_tensor": {
+        "output_layer.weight": 3.596940890102714,
+        "pep_lstm.weight_ih_l1": 5.687657828307402
+      },
+      "rel_frob_by_tensor": {
+        "output_layer.weight": 0.4813141262748609,
+        "pep_lstm.weight_ih_l1": 0.07283164662613947
+      },
+      "total_delta_frob": 6.729593995093565,
+      "extra_state": {},
+      "subspace_dof": 3988,
+      "subspace_dof_frac": 0.000608165923767896
+    },
+    "guardrails": {
+      "passed": true,
+      "reasons": [],
+      "is_compact_exempt": false,
+      "seen_delta_cal": -0.00015910792726814282,
+      "pred_std": 0.35959965830173624,
+      "n_unique_preds": 718
+    },
+    "patch_spec": {
+      "model_id": "ergo",
+      "patch_id": "C2_P2_leftproj_lam07__PLUS__P3_peplstm_p25",
+      "group": "COMBO",
+      "operations": [
+        {
+          "primitive": "orthogonal_projection",
+          "projection_side": "left",
+          "tensor": "output_layer.weight",
+          "rows": [
+            0,
+            1
+          ],
+          "cols": [
+            0,
+            500
+          ],
+          "subspace_source_tensor": "hidden_layer.weight",
+          "subspace_source_cols": [
+            500,
+            1000
+          ],
+          "svd_components": [
+            5,
+            9,
+            7,
+            1
+          ],
+          "lambda": 0.7
+        },
+        {
+          "primitive": "spectral_whitening",
+          "tensor": "pep_lstm.weight_ih_l1",
+          "rows": [
+            1000,
+            1500
+          ],
+          "cols": [
+            0,
+            500
+          ],
+          "svd_components": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "power": 0.25,
+          "preserve_frobenius_norm": true
+        }
+      ],
+      "rationale": "Combined best Cal-6 P2 (P2_leftproj_lam07) + P3 (P3_peplstm_p25)."
+    }
+  },
+  "best_unconstrained_pareto": {
+    "patch_id": "P1_proj_lam10",
+    "metrics": {
+      "cal_seen": 0.6311094436359717,
+      "cal_unseen": 0.4896331738437002,
+      "cal_overall": 0.5839506870385479,
+      "cal_gap": 0.14147626979227146,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.8775584795321638,
+        "IPSINVHHY": 0.5394736842105263,
+        "IVTDFSVIK": 0.5864661654135338,
+        "RAKFKQLL": 0.5209394453876627,
+        "SALPTNADLY": 0.47368421052631576,
+        "TDLGQNLLY": 0.5055821371610846
+      },
+      "pred_mean": 0.10404902179843371,
+      "pred_std": 0.2597911227783254
+    },
+    "deltas": {
+      "cal_seen": -0.032269178009347366,
+      "cal_unseen": 0.004833019187086229,
+      "cal_overall": -0.019901778943869464,
+      "cal_gap": -0.037102197196433595
+    },
+    "guardrails": {
+      "passed": false,
+      "reasons": [
+        "cal_seen_delta=-0.0323 < -0.0250"
+      ],
+      "is_compact_exempt": false,
+      "seen_delta_cal": -0.032269178009347366,
+      "pred_std": 0.2597911227783254,
+      "n_unique_preds": 460
+    },
+    "patch_spec": {
+      "model_id": "ergo",
+      "patch_id": "P1_proj_lam10",
+      "group": "P1",
+      "operations": [
+        {
+          "primitive": "orthogonal_projection",
+          "tensor": "hidden_layer.weight",
+          "rows": [
+            0,
+            500
+          ],
+          "cols": [
+            500,
+            1000
+          ],
+          "svd_components": [
+            5,
+            9,
+            7,
+            1
+          ],
+          "lambda": 1.0
+        }
+      ],
+      "rationale": "Right-SV projection of Seen-peptide shortcut SVs [5,9,7,1] on hidden_layer.weight[:,500:1000] (lambda=1.0)."
+    }
+  },
+  "candidates": [
+    {
+      "patch_id": "P1_proj_lam03",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "ergo",
+        "patch_id": "P1_proj_lam03",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "hidden_layer.weight",
+            "rows": [
+              0,
+              500
+            ],
+            "cols": [
+              500,
+              1000
+            ],
+            "svd_components": [
+              5,
+              9,
+              7,
+              1
+            ],
+            "lambda": 0.3
+          }
+        ],
+        "rationale": "Right-SV projection of Seen-peptide shortcut SVs [5,9,7,1] on hidden_layer.weight[:,500:1000] (lambda=0.3)."
+      },
+      "patch_meta": {
+        "model_id": "ergo",
+        "patch_id": "P1_proj_lam03",
+        "edited_keys": [
+          "hidden_layer.weight"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 6.099959115024032e-07,
+        "raw_slice_params": 250000,
+        "raw_slice_param_frac": 0.0381247444689002,
+        "total_params": 6557421,
+        "delta_frob_by_tensor": {
+          "hidden_layer.weight": 4.509564192555373
+        },
+        "rel_frob_by_tensor": {
+          "hidden_layer.weight": 0.07865355947295721
+        },
+        "total_delta_frob": 4.509564192555373,
+        "extra_state": {},
+        "subspace_dof": 3984,
+        "subspace_dof_frac": 0.0006075559278563936
+      },
+      "metrics": {
+        "cal_seen": 0.6576485406344202,
+        "cal_unseen": 0.48431685273790537,
+        "cal_overall": 0.5998713113355819,
+        "cal_gap": 0.17333168789651487,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8793859649122807,
+          "IPSINVHHY": 0.5682565789473685,
+          "IVTDFSVIK": 0.5918367346938775,
+          "RAKFKQLL": 0.5911148839841539,
+          "SALPTNADLY": 0.47368421052631576,
+          "TDLGQNLLY": 0.4949494949494949
+        },
+        "pred_mean": 0.13254310780031392,
+        "pred_std": 0.30683751977527274
+      },
+      "deltas": {
+        "cal_seen": -0.00573008101089878,
+        "cal_unseen": -0.00048330191870860073,
+        "cal_overall": -0.003981154646835461,
+        "cal_gap": -0.005246779092190179
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.00573008101089878,
+        "pred_std": 0.30683751977527274,
+        "n_unique_preds": 394
+      },
+      "eval_sec": 0.225
+    },
+    {
+      "patch_id": "P1_proj_lam05",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "ergo",
+        "patch_id": "P1_proj_lam05",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "hidden_layer.weight",
+            "rows": [
+              0,
+              500
+            ],
+            "cols": [
+              500,
+              1000
+            ],
+            "svd_components": [
+              5,
+              9,
+              7,
+              1
+            ],
+            "lambda": 0.5
+          }
+        ],
+        "rationale": "Right-SV projection of Seen-peptide shortcut SVs [5,9,7,1] on hidden_layer.weight[:,500:1000] (lambda=0.5)."
+      },
+      "patch_meta": {
+        "model_id": "ergo",
+        "patch_id": "P1_proj_lam05",
+        "edited_keys": [
+          "hidden_layer.weight"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 6.099959115024032e-07,
+        "raw_slice_params": 250000,
+        "raw_slice_param_frac": 0.0381247444689002,
+        "total_params": 6557421,
+        "delta_frob_by_tensor": {
+          "hidden_layer.weight": 7.515940319992085
+        },
+        "rel_frob_by_tensor": {
+          "hidden_layer.weight": 0.13108926577197974
+        },
+        "total_delta_frob": 7.515940319992085,
+        "extra_state": {},
+        "subspace_dof": 3984,
+        "subspace_dof_frac": 0.0006075559278563936
+      },
+      "metrics": {
+        "cal_seen": 0.6576102223925789,
+        "cal_unseen": 0.48383355081919677,
+        "cal_overall": 0.5996846652014516,
+        "cal_gap": 0.17377667157338217,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8812134502923976,
+          "IPSINVHHY": 0.5682565789473685,
+          "IVTDFSVIK": 0.5918367346938775,
+          "RAKFKQLL": 0.5891341256366723,
+          "SALPTNADLY": 0.47368421052631576,
+          "TDLGQNLLY": 0.4939828911120777
+        },
+        "pred_mean": 0.12611624387288814,
+        "pred_std": 0.2954065626870415
+      },
+      "deltas": {
+        "cal_seen": -0.005768399252740086,
+        "cal_unseen": -0.0009666038374172015,
+        "cal_overall": -0.004167800780965791,
+        "cal_gap": -0.004801795415322885
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.005768399252740086,
+        "pred_std": 0.2954065626870415,
+        "n_unique_preds": 426
+      },
+      "eval_sec": 0.196
+    },
+    {
+      "patch_id": "P1_proj_lam07",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "ergo",
+        "patch_id": "P1_proj_lam07",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "hidden_layer.weight",
+            "rows": [
+              0,
+              500
+            ],
+            "cols": [
+              500,
+              1000
+            ],
+            "svd_components": [
+              5,
+              9,
+              7,
+              1
+            ],
+            "lambda": 0.7
+          }
+        ],
+        "rationale": "Right-SV projection of Seen-peptide shortcut SVs [5,9,7,1] on hidden_layer.weight[:,500:1000] (lambda=0.7)."
+      },
+      "patch_meta": {
+        "model_id": "ergo",
+        "patch_id": "P1_proj_lam07",
+        "edited_keys": [
+          "hidden_layer.weight"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 6.099959115024032e-07,
+        "raw_slice_params": 250000,
+        "raw_slice_param_frac": 0.0381247444689002,
+        "total_params": 6557421,
+        "delta_frob_by_tensor": {
+          "hidden_layer.weight": 10.522316442715343
+        },
+        "rel_frob_by_tensor": {
+          "hidden_layer.weight": 0.18352497198879258
+        },
+        "total_delta_frob": 10.522316442715343,
+        "extra_state": {},
+        "subspace_dof": 3984,
+        "subspace_dof_frac": 0.0006075559278563936
+      },
+      "metrics": {
+        "cal_seen": 0.6512007595553785,
+        "cal_unseen": 0.48141704122565365,
+        "cal_overall": 0.5946061867788036,
+        "cal_gap": 0.16978371832972483,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8830409356725146,
+          "IPSINVHHY": 0.5600328947368421,
+          "IVTDFSVIK": 0.5918367346938775,
+          "RAKFKQLL": 0.5698924731182795,
+          "SALPTNADLY": 0.47368421052631576,
+          "TDLGQNLLY": 0.48914987192499154
+        },
+        "pred_mean": 0.11870264810764349,
+        "pred_std": 0.28323589017874123
+      },
+      "deltas": {
+        "cal_seen": -0.012177862089940539,
+        "cal_unseen": -0.003383113430960316,
+        "cal_overall": -0.009246279203613761,
+        "cal_gap": -0.008794748658980223
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.012177862089940539,
+        "pred_std": 0.28323589017874123,
+        "n_unique_preds": 449
+      },
+      "eval_sec": 0.205
+    },
+    {
+      "patch_id": "P1_proj_lam10",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "ergo",
+        "patch_id": "P1_proj_lam10",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "hidden_layer.weight",
+            "rows": [
+              0,
+              500
+            ],
+            "cols": [
+              500,
+              1000
+            ],
+            "svd_components": [
+              5,
+              9,
+              7,
+              1
+            ],
+            "lambda": 1.0
+          }
+        ],
+        "rationale": "Right-SV projection of Seen-peptide shortcut SVs [5,9,7,1] on hidden_layer.weight[:,500:1000] (lambda=1.0)."
+      },
+      "patch_meta": {
+        "model_id": "ergo",
+        "patch_id": "P1_proj_lam10",
+        "edited_keys": [
+          "hidden_layer.weight"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 6.099959115024032e-07,
+        "raw_slice_params": 250000,
+        "raw_slice_param_frac": 0.0381247444689002,
+        "total_params": 6557421,
+        "delta_frob_by_tensor": {
+          "hidden_layer.weight": 15.031880634203386
+        },
+        "rel_frob_by_tensor": {
+          "hidden_layer.weight": 0.26217853144313397
+        },
+        "total_delta_frob": 15.031880634203386,
+        "extra_state": {},
+        "subspace_dof": 3984,
+        "subspace_dof_frac": 0.0006075559278563936
+      },
+      "metrics": {
+        "cal_seen": 0.6311094436359717,
+        "cal_unseen": 0.4896331738437002,
+        "cal_overall": 0.5839506870385479,
+        "cal_gap": 0.14147626979227146,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8775584795321638,
+          "IPSINVHHY": 0.5394736842105263,
+          "IVTDFSVIK": 0.5864661654135338,
+          "RAKFKQLL": 0.5209394453876627,
+          "SALPTNADLY": 0.47368421052631576,
+          "TDLGQNLLY": 0.5055821371610846
+        },
+        "pred_mean": 0.10404902179843371,
+        "pred_std": 0.2597911227783254
+      },
+      "deltas": {
+        "cal_seen": -0.032269178009347366,
+        "cal_unseen": 0.004833019187086229,
+        "cal_overall": -0.019901778943869464,
+        "cal_gap": -0.037102197196433595
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0323 < -0.0250"
+        ],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.032269178009347366,
+        "pred_std": 0.2597911227783254,
+        "n_unique_preds": 460
+      },
+      "eval_sec": 0.199
+    },
+    {
+      "patch_id": "P2_leftproj_lam03",
+      "group": "P2",
+      "patch_spec": {
+        "model_id": "ergo",
+        "patch_id": "P2_leftproj_lam03",
+        "group": "P2",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "projection_side": "left",
+            "tensor": "output_layer.weight",
+            "rows": [
+              0,
+              1
+            ],
+            "cols": [
+              0,
+              500
+            ],
+            "subspace_source_tensor": "hidden_layer.weight",
+            "subspace_source_cols": [
+              500,
+              1000
+            ],
+            "svd_components": [
+              5,
+              9,
+              7,
+              1
+            ],
+            "lambda": 0.3
+          }
+        ],
+        "rationale": "Micro-surgical left-SV readout projection (500 params) removing U1[:,[5,9,7,1]] from output_layer.weight (lambda=0.3)."
+      },
+      "patch_meta": {
+        "model_id": "ergo",
+        "patch_id": "P2_leftproj_lam03",
+        "edited_keys": [
+          "output_layer.weight"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 6.099959115024032e-07,
+        "raw_slice_params": 500,
+        "raw_slice_param_frac": 7.62494889378004e-05,
+        "total_params": 6557421,
+        "delta_frob_by_tensor": {
+          "output_layer.weight": 1.5415461056511797
+        },
+        "rel_frob_by_tensor": {
+          "output_layer.weight": 0.2062774840130121
+        },
+        "total_delta_frob": 1.5415461056511797,
+        "extra_state": {},
+        "subspace_dof": 4,
+        "subspace_dof_frac": 6.099959115024032e-07
+      },
+      "metrics": {
+        "cal_seen": 0.6644420130106371,
+        "cal_unseen": 0.48504180561596827,
+        "cal_overall": 0.6046419438790809,
+        "cal_gap": 0.17940020739466883,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8793859649122807,
+          "IPSINVHHY": 0.5805921052631579,
+          "IVTDFSVIK": 0.6079484425349087,
+          "RAKFKQLL": 0.5898415393322015,
+          "SALPTNADLY": 0.47368421052631576,
+          "TDLGQNLLY": 0.4963994007056208
+        },
+        "pred_mean": 0.1556897428778809,
+        "pred_std": 0.3264225511370011
+      },
+      "deltas": {
+        "cal_seen": 0.0010633913653180782,
+        "cal_unseen": 0.00024165095935430037,
+        "cal_overall": 0.0007894778966635041,
+        "cal_gap": 0.0008217404059637778
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": 0.0010633913653180782,
+        "pred_std": 0.3264225511370011,
+        "n_unique_preds": 456
+      },
+      "eval_sec": 0.189
+    },
+    {
+      "patch_id": "P2_leftproj_lam05",
+      "group": "P2",
+      "patch_spec": {
+        "model_id": "ergo",
+        "patch_id": "P2_leftproj_lam05",
+        "group": "P2",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "projection_side": "left",
+            "tensor": "output_layer.weight",
+            "rows": [
+              0,
+              1
+            ],
+            "cols": [
+              0,
+              500
+            ],
+            "subspace_source_tensor": "hidden_layer.weight",
+            "subspace_source_cols": [
+              500,
+              1000
+            ],
+            "svd_components": [
+              5,
+              9,
+              7,
+              1
+            ],
+            "lambda": 0.5
+          }
+        ],
+        "rationale": "Micro-surgical left-SV readout projection (500 params) removing U1[:,[5,9,7,1]] from output_layer.weight (lambda=0.5)."
+      },
+      "patch_meta": {
+        "model_id": "ergo",
+        "patch_id": "P2_leftproj_lam05",
+        "edited_keys": [
+          "output_layer.weight"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 6.099959115024032e-07,
+        "raw_slice_params": 500,
+        "raw_slice_param_frac": 7.62494889378004e-05,
+        "total_params": 6557421,
+        "delta_frob_by_tensor": {
+          "output_layer.weight": 2.5692435011633092
+        },
+        "rel_frob_by_tensor": {
+          "output_layer.weight": 0.3437958055836915
+        },
+        "total_delta_frob": 2.5692435011633092,
+        "extra_state": {},
+        "subspace_dof": 4,
+        "subspace_dof_frac": 6.099959115024032e-07
+      },
+      "metrics": {
+        "cal_seen": 0.6664169363982152,
+        "cal_unseen": 0.4860084094533855,
+        "cal_overall": 0.6062807607499386,
+        "cal_gap": 0.18040852694482967,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8812134502923976,
+          "IPSINVHHY": 0.5805921052631579,
+          "IVTDFSVIK": 0.6186895810955961,
+          "RAKFKQLL": 0.5851726089417091,
+          "SALPTNADLY": 0.47368421052631576,
+          "TDLGQNLLY": 0.4983326083804553
+        },
+        "pred_mean": 0.18169460859854394,
+        "pred_std": 0.3405032491053996
+      },
+      "deltas": {
+        "cal_seen": 0.0030383147528961763,
+        "cal_unseen": 0.0012082547967715573,
+        "cal_overall": 0.0024282947675212663,
+        "cal_gap": 0.001830059956124619
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": 0.0030383147528961763,
+        "pred_std": 0.3405032491053996,
+        "n_unique_preds": 576
+      },
+      "eval_sec": 0.203
+    },
+    {
+      "patch_id": "P2_leftproj_lam07",
+      "group": "P2",
+      "patch_spec": {
+        "model_id": "ergo",
+        "patch_id": "P2_leftproj_lam07",
+        "group": "P2",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "projection_side": "left",
+            "tensor": "output_layer.weight",
+            "rows": [
+              0,
+              1
+            ],
+            "cols": [
+              0,
+              500
+            ],
+            "subspace_source_tensor": "hidden_layer.weight",
+            "subspace_source_cols": [
+              500,
+              1000
+            ],
+            "svd_components": [
+              5,
+              9,
+              7,
+              1
+            ],
+            "lambda": 0.7
+          }
+        ],
+        "rationale": "Micro-surgical left-SV readout projection (500 params) removing U1[:,[5,9,7,1]] from output_layer.weight (lambda=0.7)."
+      },
+      "patch_meta": {
+        "model_id": "ergo",
+        "patch_id": "P2_leftproj_lam07",
+        "edited_keys": [
+          "output_layer.weight"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 6.099959115024032e-07,
+        "raw_slice_params": 500,
+        "raw_slice_param_frac": 7.62494889378004e-05,
+        "total_params": 6557421,
+        "delta_frob_by_tensor": {
+          "output_layer.weight": 3.596940890102714
+        },
+        "rel_frob_by_tensor": {
+          "output_layer.weight": 0.4813141262748609
+        },
+        "total_delta_frob": 3.596940890102714,
+        "extra_state": {},
+        "subspace_dof": 4,
+        "subspace_dof_frac": 6.099959115024032e-07
+      },
+      "metrics": {
+        "cal_seen": 0.6632195137180509,
+        "cal_unseen": 0.4869750132908027,
+        "cal_overall": 0.6044713469089682,
+        "cal_gap": 0.17624450042724815,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8903508771929824,
+          "IPSINVHHY": 0.5764802631578947,
+          "IVTDFSVIK": 0.6079484425349087,
+          "RAKFKQLL": 0.5780984719864176,
+          "SALPTNADLY": 0.47368421052631576,
+          "TDLGQNLLY": 0.5002658160552897
+        },
+        "pred_mean": 0.23850616864782623,
+        "pred_std": 0.36714806443087866
+      },
+      "deltas": {
+        "cal_seen": -0.00015910792726814282,
+        "cal_unseen": 0.002174858634188759,
+        "cal_overall": 0.0006188809265508244,
+        "cal_gap": -0.0023339665614569016
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.00015910792726814282,
+        "pred_std": 0.36714806443087866,
+        "n_unique_preds": 723
+      },
+      "eval_sec": 0.215
+    },
+    {
+      "patch_id": "P2_leftproj_lam10",
+      "group": "P2",
+      "patch_spec": {
+        "model_id": "ergo",
+        "patch_id": "P2_leftproj_lam10",
+        "group": "P2",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "projection_side": "left",
+            "tensor": "output_layer.weight",
+            "rows": [
+              0,
+              1
+            ],
+            "cols": [
+              0,
+              500
+            ],
+            "subspace_source_tensor": "hidden_layer.weight",
+            "subspace_source_cols": [
+              500,
+              1000
+            ],
+            "svd_components": [
+              5,
+              9,
+              7,
+              1
+            ],
+            "lambda": 1.0
+          }
+        ],
+        "rationale": "Micro-surgical left-SV readout projection (500 params) removing U1[:,[5,9,7,1]] from output_layer.weight (lambda=1.0)."
+      },
+      "patch_meta": {
+        "model_id": "ergo",
+        "patch_id": "P2_leftproj_lam10",
+        "edited_keys": [
+          "output_layer.weight"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 6.099959115024032e-07,
+        "raw_slice_params": 500,
+        "raw_slice_param_frac": 7.62494889378004e-05,
+        "total_params": 6557421,
+        "delta_frob_by_tensor": {
+          "output_layer.weight": 5.13848699711572
+        },
+        "rel_frob_by_tensor": {
+          "output_layer.weight": 0.6875916104701019
+        },
+        "total_delta_frob": 5.13848699711572,
+        "extra_state": {},
+        "subspace_dof": 4,
+        "subspace_dof_frac": 6.099959115024032e-07
+      },
+      "metrics": {
+        "cal_seen": 0.6185542942417488,
+        "cal_unseen": 0.4895660485772128,
+        "cal_overall": 0.5755582123535702,
+        "cal_gap": 0.12898824566453598,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.7788742690058479,
+          "IPSINVHHY": 0.5723684210526316,
+          "IVTDFSVIK": 0.5810955961331901,
+          "RAKFKQLL": 0.5418788907753254,
+          "SALPTNADLY": 0.47693307342430147,
+          "TDLGQNLLY": 0.5021990237301241
+        },
+        "pred_mean": 0.4597719321707182,
+        "pred_std": 0.41573739481033894
+      },
+      "deltas": {
+        "cal_seen": -0.04482432740357023,
+        "cal_unseen": 0.00476589392059884,
+        "cal_overall": -0.028294253628847188,
+        "cal_gap": -0.04959022132416907
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0448 < -0.0250"
+        ],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.04482432740357023,
+        "pred_std": 0.41573739481033894,
+        "n_unique_preds": 879
+      },
+      "eval_sec": 0.251
+    },
+    {
+      "patch_id": "P3_peplstm_p25",
+      "group": "P3",
+      "patch_spec": {
+        "model_id": "ergo",
+        "patch_id": "P3_peplstm_p25",
+        "group": "P3",
+        "operations": [
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "pep_lstm.weight_ih_l1",
+            "rows": [
+              1000,
+              1500
+            ],
+            "cols": [
+              0,
+              500
+            ],
+            "svd_components": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "power": 0.25,
+            "preserve_frobenius_norm": true
+          }
+        ],
+        "rationale": "Upstream spectral whitening of pep_lstm.weight_ih_l1[1000:1500] SVs [0..3] (power=0.25)."
+      },
+      "patch_meta": {
+        "model_id": "ergo",
+        "patch_id": "P3_peplstm_p25",
+        "edited_keys": [
+          "pep_lstm.weight_ih_l1"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 6.099959115024032e-07,
+        "raw_slice_params": 250000,
+        "raw_slice_param_frac": 0.0381247444689002,
+        "total_params": 6557421,
+        "delta_frob_by_tensor": {
+          "pep_lstm.weight_ih_l1": 5.687657828307402
+        },
+        "rel_frob_by_tensor": {
+          "pep_lstm.weight_ih_l1": 0.07283164662613947
+        },
+        "total_delta_frob": 5.687657828307402,
+        "extra_state": {},
+        "subspace_dof": 3984,
+        "subspace_dof_frac": 0.0006075559278563936
+      },
+      "metrics": {
+        "cal_seen": 0.66292175030029,
+        "cal_unseen": 0.48455850369725967,
+        "cal_overall": 0.6034673347659466,
+        "cal_gap": 0.17836324660303032,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8793859649122807,
+          "IPSINVHHY": 0.5764802631578947,
+          "IVTDFSVIK": 0.5972073039742213,
+          "RAKFKQLL": 0.5986134691567628,
+          "SALPTNADLY": 0.47368421052631576,
+          "TDLGQNLLY": 0.4954327968682036
+        },
+        "pred_mean": 0.12874366316682123,
+        "pred_std": 0.30508657675566986
+      },
+      "deltas": {
+        "cal_seen": -0.0004568713450290307,
+        "cal_unseen": -0.00024165095935430037,
+        "cal_overall": -0.00038513121647076876,
+        "cal_gap": -0.00021522038567473034
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.0004568713450290307,
+        "pred_std": 0.30508657675566986,
+        "n_unique_preds": 348
+      },
+      "eval_sec": 0.294
+    },
+    {
+      "patch_id": "P3_peplstm_p50",
+      "group": "P3",
+      "patch_spec": {
+        "model_id": "ergo",
+        "patch_id": "P3_peplstm_p50",
+        "group": "P3",
+        "operations": [
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "pep_lstm.weight_ih_l1",
+            "rows": [
+              1000,
+              1500
+            ],
+            "cols": [
+              0,
+              500
+            ],
+            "svd_components": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "power": 0.5,
+            "preserve_frobenius_norm": true
+          }
+        ],
+        "rationale": "Upstream spectral whitening of pep_lstm.weight_ih_l1[1000:1500] SVs [0..3] (power=0.5)."
+      },
+      "patch_meta": {
+        "model_id": "ergo",
+        "patch_id": "P3_peplstm_p50",
+        "edited_keys": [
+          "pep_lstm.weight_ih_l1"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 6.099959115024032e-07,
+        "raw_slice_params": 250000,
+        "raw_slice_param_frac": 0.0381247444689002,
+        "total_params": 6557421,
+        "delta_frob_by_tensor": {
+          "pep_lstm.weight_ih_l1": 3.9197022258564225
+        },
+        "rel_frob_by_tensor": {
+          "pep_lstm.weight_ih_l1": 0.050192605816131386
+        },
+        "total_delta_frob": 3.9197022258564225,
+        "extra_state": {},
+        "subspace_dof": 3984,
+        "subspace_dof_frac": 0.0006075559278563936
+      },
+      "metrics": {
+        "cal_seen": 0.663378621645319,
+        "cal_unseen": 0.48431685273790537,
+        "cal_overall": 0.6036913653428478,
+        "cal_gap": 0.17906176890741365,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8812134502923976,
+          "IPSINVHHY": 0.5764802631578947,
+          "IVTDFSVIK": 0.5972073039742213,
+          "RAKFKQLL": 0.5986134691567628,
+          "SALPTNADLY": 0.47368421052631576,
+          "TDLGQNLLY": 0.4949494949494949
+        },
+        "pred_mean": 0.13080028048147618,
+        "pred_std": 0.30756545425880244
+      },
+      "deltas": {
+        "cal_seen": 0.0,
+        "cal_unseen": -0.00048330191870860073,
+        "cal_overall": -0.00016110063956953358,
+        "cal_gap": 0.00048330191870860073
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": 0.0,
+        "pred_std": 0.30756545425880244,
+        "n_unique_preds": 349
+      },
+      "eval_sec": 0.258
+    },
+    {
+      "patch_id": "C1_P1_proj_lam03__PLUS__P2_leftproj_lam07",
+      "group": "COMBO",
+      "patch_spec": {
+        "model_id": "ergo",
+        "patch_id": "C1_P1_proj_lam03__PLUS__P2_leftproj_lam07",
+        "group": "COMBO",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "hidden_layer.weight",
+            "rows": [
+              0,
+              500
+            ],
+            "cols": [
+              500,
+              1000
+            ],
+            "svd_components": [
+              5,
+              9,
+              7,
+              1
+            ],
+            "lambda": 0.3
+          },
+          {
+            "primitive": "orthogonal_projection",
+            "projection_side": "left",
+            "tensor": "output_layer.weight",
+            "rows": [
+              0,
+              1
+            ],
+            "cols": [
+              0,
+              500
+            ],
+            "subspace_source_tensor": "hidden_layer.weight",
+            "subspace_source_cols": [
+              500,
+              1000
+            ],
+            "svd_components": [
+              5,
+              9,
+              7,
+              1
+            ],
+            "lambda": 0.7
+          }
+        ],
+        "rationale": "Combined best Cal-6 P1 (P1_proj_lam03) + P2 (P2_leftproj_lam07)."
+      },
+      "patch_meta": {
+        "model_id": "ergo",
+        "patch_id": "C1_P1_proj_lam03__PLUS__P2_leftproj_lam07",
+        "edited_keys": [
+          "hidden_layer.weight",
+          "output_layer.weight"
+        ],
+        "scalar_dof": 8,
+        "effective_dof_frac": 1.2199918230048063e-06,
+        "raw_slice_params": 250500,
+        "raw_slice_param_frac": 0.038200993957838,
+        "total_params": 6557421,
+        "delta_frob_by_tensor": {
+          "hidden_layer.weight": 4.509564192555373,
+          "output_layer.weight": 3.596940890102714
+        },
+        "rel_frob_by_tensor": {
+          "hidden_layer.weight": 0.07865355947295721,
+          "output_layer.weight": 0.4813141262748609
+        },
+        "total_delta_frob": 5.7683752455670305,
+        "extra_state": {},
+        "subspace_dof": 3988,
+        "subspace_dof_frac": 0.000608165923767896
+      },
+      "metrics": {
+        "cal_seen": 0.6537400799666216,
+        "cal_unseen": 0.48745831520951133,
+        "cal_overall": 0.5983128250475849,
+        "cal_gap": 0.16628176475711032,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8903508771929824,
+          "IPSINVHHY": 0.5682565789473685,
+          "IVTDFSVIK": 0.5918367346938775,
+          "RAKFKQLL": 0.564516129032258,
+          "SALPTNADLY": 0.47368421052631576,
+          "TDLGQNLLY": 0.501232419892707
+        },
+        "pred_mean": 0.23629786826891325,
+        "pred_std": 0.35852147992049427
+      },
+      "deltas": {
+        "cal_seen": -0.009638541678697377,
+        "cal_unseen": 0.0026581605528973595,
+        "cal_overall": -0.0055396409348325015,
+        "cal_gap": -0.012296702231594736
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.009638541678697377,
+        "pred_std": 0.35852147992049427,
+        "n_unique_preds": 778
+      },
+      "eval_sec": 0.309
+    },
+    {
+      "patch_id": "C2_P2_leftproj_lam07__PLUS__P3_peplstm_p25",
+      "group": "COMBO",
+      "patch_spec": {
+        "model_id": "ergo",
+        "patch_id": "C2_P2_leftproj_lam07__PLUS__P3_peplstm_p25",
+        "group": "COMBO",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "projection_side": "left",
+            "tensor": "output_layer.weight",
+            "rows": [
+              0,
+              1
+            ],
+            "cols": [
+              0,
+              500
+            ],
+            "subspace_source_tensor": "hidden_layer.weight",
+            "subspace_source_cols": [
+              500,
+              1000
+            ],
+            "svd_components": [
+              5,
+              9,
+              7,
+              1
+            ],
+            "lambda": 0.7
+          },
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "pep_lstm.weight_ih_l1",
+            "rows": [
+              1000,
+              1500
+            ],
+            "cols": [
+              0,
+              500
+            ],
+            "svd_components": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "power": 0.25,
+            "preserve_frobenius_norm": true
+          }
+        ],
+        "rationale": "Combined best Cal-6 P2 (P2_leftproj_lam07) + P3 (P3_peplstm_p25)."
+      },
+      "patch_meta": {
+        "model_id": "ergo",
+        "patch_id": "C2_P2_leftproj_lam07__PLUS__P3_peplstm_p25",
+        "edited_keys": [
+          "output_layer.weight",
+          "pep_lstm.weight_ih_l1"
+        ],
+        "scalar_dof": 8,
+        "effective_dof_frac": 1.2199918230048063e-06,
+        "raw_slice_params": 250500,
+        "raw_slice_param_frac": 0.038200993957838,
+        "total_params": 6557421,
+        "delta_frob_by_tensor": {
+          "output_layer.weight": 3.596940890102714,
+          "pep_lstm.weight_ih_l1": 5.687657828307402
+        },
+        "rel_frob_by_tensor": {
+          "output_layer.weight": 0.4813141262748609,
+          "pep_lstm.weight_ih_l1": 0.07283164662613947
+        },
+        "total_delta_frob": 6.729593995093565,
+        "extra_state": {},
+        "subspace_dof": 3988,
+        "subspace_dof_frac": 0.000608165923767896
+      },
+      "metrics": {
+        "cal_seen": 0.6632195137180509,
+        "cal_unseen": 0.48794161712822004,
+        "cal_overall": 0.6047935481881073,
+        "cal_gap": 0.17527789658983084,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8903508771929824,
+          "IPSINVHHY": 0.5764802631578947,
+          "IVTDFSVIK": 0.6079484425349087,
+          "RAKFKQLL": 0.5780984719864176,
+          "SALPTNADLY": 0.47368421052631576,
+          "TDLGQNLLY": 0.5021990237301243
+        },
+        "pred_mean": 0.2256235333336285,
+        "pred_std": 0.35959965830173624
+      },
+      "deltas": {
+        "cal_seen": -0.00015910792726814282,
+        "cal_unseen": 0.0031414624716060713,
+        "cal_overall": 0.0009410822056898915,
+        "cal_gap": -0.003300570398874214
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.00015910792726814282,
+        "pred_std": 0.35959965830173624,
+        "n_unique_preds": 718
+      },
+      "eval_sec": 0.353
+    }
+  ],
+  "fold_dedup_ablations": null,
+  "elapsed_sec": 4.08
+}

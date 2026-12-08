@@ -1,0 +1,1093 @@
+{
+  "schema_version": "1.0",
+  "generated_from": "Phase 3 Strict-Blind + Failure-Guided Verified Audits (tol <= 1e-3)",
+  "tier_execution_order": [
+    "ergo",
+    "ergo_ii",
+    "nettcr_2_2",
+    "epact",
+    "panpep",
+    "titan",
+    "sceptr"
+  ],
+  "excluded_models": {
+    "nettcr_2_0": "No published pretrained checkpoint weights exist in the official upstream repository (training code/data only)."
+  },
+  "summary": {
+    "total_models": 7,
+    "total_verified_targets": 21,
+    "all_reports_verified_tol_1e_3": true,
+    "targets_by_tier": {
+      "tier_1": 9,
+      "tier_2": 9,
+      "tier_3_negative_control": 3
+    }
+  },
+  "queue": [
+    {
+      "queue_rank": 1,
+      "tier": 1,
+      "model_id": "ergo",
+      "patch_id": "ergo_P1_orthogonal_projection",
+      "target_tensor": "hidden_layer.weight",
+      "target_modality_slice": "peptide",
+      "slice_or_indices": {
+        "rows": [
+          0,
+          500
+        ],
+        "cols": [
+          500,
+          1000
+        ],
+        "svd_components": [
+          5,
+          9,
+          7,
+          1
+        ]
+      },
+      "shortcut_type": "peptide_frequency_svd_shortcut",
+      "recommended_primitive": "orthogonal_projection",
+      "suggested_hyperparam_grid": {
+        "lambda_grid": [
+          0.3,
+          0.5,
+          0.7,
+          1.0
+        ]
+      },
+      "estimated_param_fraction": 0.0006,
+      "exact_slice_param_fraction": 0.038125,
+      "edit_budget_tier": "micro_surgical_le_0.1pct",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 37.450869689384255,
+        "mer": 0.42666933494882553,
+        "dim_normalized_mer": 0.8533386698976511,
+        "effective_rank": 74.62260974639219,
+        "top1_energy_frac": 0.10039097934772381,
+        "top3_energy_frac": 0.22230662213934224,
+        "top5_energy_frac": 0.30082169435345224
+      },
+      "rationale": "Although slice_1 holds only 42.67% of raw hidden_layer.weight energy (CMII=0.9829), just four Phase-2 Seen-peptide shortcut SVs [5, 9, 7, 1] (16.11% of raw slice_1 energy; Seen/Unseen ratios 4.54x/3.46x/3.67x/1.42x, VDJdb rho up to +0.41) capture 47.28% of unit output_layer.weight energy (SV9=25.34%, SV5=13.74%, SV1=7.87%), 61.97% of hidden_layer.bias energy, and 49.73% of linearized peptide readout energy ||output_layer.weight @ W2_1||^2. Orthogonally projecting out SV [5, 9, 7, 1] (rank-4 DoF=4,000 params) drops ||T19 @ W2_1|| from 51.954 to 36.834, shifts linearized TCR/peptide readout balance from 18.32%/81.68% to 30.86%/69.14%, raises slice_1 effective rank to 78.58, and lifts ReLU TCR main-effect variance from 18.98% to 28.73% (with optional secondary channel_rebalance across slice_0/slice_1 if residual SV0/SV2 peptide readout excess persists).",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 2,
+      "tier": 1,
+      "model_id": "ergo",
+      "patch_id": "ergo_P2_orthogonal_projection",
+      "target_tensor": "output_layer.weight",
+      "target_modality_slice": null,
+      "slice_or_indices": {
+        "rows": [
+          0,
+          1
+        ],
+        "cols": [
+          0,
+          500
+        ],
+        "subspace_basis": "hidden_layer.weight_peptide_U_cols_[5,9,7,1]",
+        "subspace_source_tensor": "hidden_layer.weight",
+        "subspace_source_cols": [
+          500,
+          1000
+        ],
+        "svd_components": [
+          5,
+          9,
+          7,
+          1
+        ],
+        "projection_side": "left"
+      },
+      "shortcut_type": "bimodal_readout_shortcut_amplification",
+      "recommended_primitive": "orthogonal_projection",
+      "suggested_hyperparam_grid": {
+        "lambda_grid": [
+          0.3,
+          0.5,
+          0.7,
+          1.0
+        ]
+      },
+      "estimated_param_fraction": 0.0001,
+      "exact_slice_param_fraction": 7.6e-05,
+      "edit_budget_tier": "micro_surgical_le_0.1pct",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 7.4731670934765635,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.0,
+        "top1_energy_frac": 1.0,
+        "top3_energy_frac": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "rationale": "The Pass 1 bimodal polarization of output_layer.weight (kurtosis=1.2851, corr(output_layer.weight, hidden_layer.bias)=0.9418) is almost entirely explained by alignment with the 4D peptide shortcut left subspace U1[:, [5, 9, 7, 1]] (47.28% of ||output_layer.weight||^2). Projecting U1[:, [5, 9, 7, 1]] out of the 500-param readout vector output_layer.weight restores near-Gaussian weight geometry (kurtosis 1.2851 -> 2.8207), retains 94.5% of TCR linearized readout norm (24.609 -> 23.246), cuts peptide readout norm from 51.954 to 36.835, and increases ReLU TCR main-effect variance from 18.98% to 32.10%.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 3,
+      "tier": 1,
+      "model_id": "ergo",
+      "patch_id": "ergo_P3_spectral_whitening",
+      "target_tensor": "pep_lstm.weight_ih_l1",
+      "target_modality_slice": "row_slice_2",
+      "slice_or_indices": {
+        "rows": [
+          1000,
+          1500
+        ],
+        "cols": [
+          0,
+          500
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "shortcut_type": "upstream_peptide_encoder_low_rank_bottleneck",
+      "recommended_primitive": "spectral_whitening",
+      "suggested_hyperparam_grid": {
+        "power_grid": [
+          0.25,
+          0.5,
+          0.7
+        ],
+        "cap_percentile_grid": [
+          50,
+          75
+        ]
+      },
+      "estimated_param_fraction": 0.0381,
+      "exact_slice_param_fraction": 0.038125,
+      "edit_budget_tier": "rank_constrained_svd_edit",
+      "confidence": "medium",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 37.60199981063579,
+        "mer": 0.23184365840907661,
+        "dim_normalized_mer": 0.9273746336363065,
+        "effective_rank": 41.764003929337186,
+        "top1_energy_frac": 0.18595120135081258,
+        "top3_energy_frac": 0.38232749878947536,
+        "top5_energy_frac": 0.5175149818410971
+      },
+      "rationale": "Row block [1000, 1500] of upstream peptide-branch weight pep_lstm.weight_ih_l1 has the strongest spectral compression in the network (erank=41.7640, top4 energy=45.88%, top5=51.75%) and channels 12.15% of its total energy (15.2x random) directly into the 4D peptide shortcut right singular subspace Vt1[[5, 9, 7, 1]] (SV0-SV3 project at 40.9x, 23.3x, 19.3x, and 10.3x random, reinforced by recurrent pep_lstm.weight_hh_l1 at 12.69x random). Spectral whitening of this block flattens dominant Seen-peptide frequency modes upstream before fusion.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 4,
+      "tier": 1,
+      "model_id": "ergo_ii",
+      "patch_id": "ergo_ii_P1_orthogonal_projection",
+      "target_tensor": "hidden_layer2.weight",
+      "target_modality_slice": "peptide",
+      "slice_or_indices": {
+        "cols": [
+          100,
+          600
+        ],
+        "svd_components": [
+          4,
+          0,
+          1,
+          5,
+          2
+        ]
+      },
+      "shortcut_type": "peptide_frequency_memorization_subspace",
+      "recommended_primitive": "orthogonal_projection",
+      "suggested_hyperparam_grid": {
+        "lambda_grid": [
+          0.3,
+          0.5,
+          0.7,
+          1.0
+        ]
+      },
+      "estimated_param_fraction": 0.0037,
+      "exact_slice_param_fraction": 0.003714,
+      "edit_budget_tier": "targeted_le_0.5pct",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 10.735630535317474,
+        "mer": 0.39401579366706213,
+        "dim_normalized_mer": 0.7494180395547523,
+        "effective_rank": 8.486621533883977,
+        "top1_energy_frac": 0.3253958802242001,
+        "top3_energy_frac": 0.6528964722246209,
+        "top5_energy_frac": 0.8091682429111394
+      },
+      "rationale": "Pass 1 showed the 500-dim peptide slice compresses to erank=8.49 (top-5=80.92%), and Phase 2 confirms SV4 (5.75x Seen/Unseen, rho=+0.46, |cos(T38,u_4)|=0.357), SV0 (3.17x, s=6.12), SV1 (2.39x, s=4.96), plus readout-aligned SV5 (|cos|=0.422) and SV2 (|cos|=0.440) encode VDJdb-frequency memorization (60.17% of slice energy in [4,0,1]; 75.44% in [4,0,1,5,2]). Orthogonally projecting out or damping these shortcut SVs removes the dominant Seen-peptide prior while preserving the orthogonal peptide-binding subspace.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 5,
+      "tier": 1,
+      "model_id": "ergo_ii",
+      "patch_id": "ergo_ii_P2_orthogonal_projection",
+      "target_tensor": "hidden_layer2.weight",
+      "target_modality_slice": "mhc_allele",
+      "slice_or_indices": {
+        "cols": [
+          700,
+          750
+        ],
+        "svd_components": [
+          1,
+          0
+        ]
+      },
+      "shortcut_type": "mhc_allele_readout_shortcut",
+      "recommended_primitive": "orthogonal_projection",
+      "suggested_hyperparam_grid": {
+        "lambda_grid": [
+          0.3,
+          0.5,
+          0.7,
+          1.0
+        ]
+      },
+      "estimated_param_fraction": 0.0004,
+      "exact_slice_param_fraction": 0.000371,
+      "edit_budget_tier": "micro_surgical_le_0.1pct",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 7.0842522604967195,
+        "mer": 0.17157205433801836,
+        "dim_normalized_mer": 3.2633004735091093,
+        "effective_rank": 7.448017264033726,
+        "top1_energy_frac": 0.30285605515177255,
+        "top3_energy_frac": 0.6787741064901388,
+        "top5_energy_frac": 0.8394843297494826
+      },
+      "rationale": "Pass 1 identified mhc_allele slice_4 (5.26% of dims, aligned with heavy-tailed mhc_embedding.weight at top5_ov=0.7222) as capturing 49.05% of T38@T16 linear readout energy (lin_dimMER=9.330, sign_coherence=4.289). Specifically, SV1 (|cos(T38,u_1)|=0.8348) and SV0 (|cos(T38,u_0)|=0.3515) alone span 82.05% of the logit readout direction; projecting out [1, 0] surgically severs the primary MHC covariate shortcut driving high CMII (0.6914) and unseen-epitope miscalibration.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 6,
+      "tier": 1,
+      "model_id": "ergo_ii",
+      "patch_id": "ergo_ii_P3_channel_rebalance",
+      "target_tensor": "hidden_layer2.weight",
+      "target_modality_slice": null,
+      "slice_or_indices": {
+        "cols": [
+          0,
+          951
+        ],
+        "boost_cols": [
+          [
+            0,
+            100
+          ],
+          [
+            751,
+            851
+          ]
+        ],
+        "attenuate_cols": [
+          [
+            600,
+            751
+          ],
+          [
+            851,
+            951
+          ]
+        ]
+      },
+      "shortcut_type": "tcr_cdr3_suppression_and_aux_dominance",
+      "recommended_primitive": "channel_rebalance",
+      "suggested_hyperparam_grid": {
+        "alpha_grid": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "beta_grid": [
+          1.0,
+          1.25,
+          1.5
+        ]
+      },
+      "estimated_param_fraction": 0.0071,
+      "exact_slice_param_fraction": 0.007064,
+      "edit_budget_tier": "moderate_le_2pct",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 17.102938802382205,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 15.478568600542435,
+        "top1_energy_frac": 0.1901175258921137,
+        "top3_energy_frac": 0.42890133044363377,
+        "top5_energy_frac": 0.5889692052360356
+      },
+      "rationale": "Across hidden_layer2.weight, auxiliary modalities (vb/jb/mhc/tcell_type/va/ja, 251 dims) hold 53.90% Frobenius MER, 74.10% linear readout MER, and dominate 18/30 (60%) hidden neurons, whereas tcr_cdr3b (slice_0, dimMER=0.3978) + tcr_cdr3a (slice_6, dimMER=0.2391) collapse via destructive readout cancellation to 1.30% linear readout MER\u2014directly causing chance Fingerprinting (0.491) and Unseen pAUC (0.4976). Channel rebalancing to upweight [0,100]+[751,851] and attenuate [600,751]+[851,951] (and analogously attenuating beta-only hidden_layer1.weight slice_5 [750,751] tcell_type at 49.38x dimMER if beta-only inference is used) restores TCR-driven signal.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 7,
+      "tier": 1,
+      "model_id": "nettcr_2_2",
+      "patch_id": "nettcr_2_2_P1_orthogonal_projection",
+      "target_tensor": "ensemble.dense_hidden.weight",
+      "target_modality_slice": "pep",
+      "slice_or_indices": {
+        "cols": [
+          0,
+          80
+        ],
+        "svd_components": [
+          0,
+          1,
+          2
+        ]
+      },
+      "shortcut_type": "peptide_dc_prior_rank1_dominance",
+      "recommended_primitive": "orthogonal_projection",
+      "suggested_hyperparam_grid": {
+        "lambda_grid": [
+          0.3,
+          0.5,
+          0.7,
+          1.0
+        ]
+      },
+      "estimated_param_fraction": 0.0553,
+      "exact_slice_param_fraction": 0.055334,
+      "edit_budget_tier": "rank_constrained_svd_edit",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 210.5543337541316,
+        "mer": 0.421565803834616,
+        "dim_normalized_mer": 2.950960626842312,
+        "effective_rank": 18.595290636432654,
+        "top1_energy_frac": 0.38624933847058096,
+        "top3_energy_frac": 0.5402768664587575,
+        "top5_energy_frac": 0.5984501987202754
+      },
+      "rationale": "Pass 1 showed slice_0 [0,80] (pep) holds 42.16% of ensemble.dense_hidden.weight energy with the lowest effective rank (18.5953) and a top-1 all-same-sign singular mode (38.62% of slice_0 energy) aligned to readout ensemble.dense_out.weight at |cos|=0.7105 and conserved across all 20 folds (|cos(Vt_stacked[0], Vt_fold[0])|=0.9377\u20130.9710, mean 0.9546), creating an inhibitory epitope-background gate (100% negative entries in T1268 @ T89[:, :80]) that drives 72.64% of T1166 @ T482 into pep and crushes Unseen pAUC_0.1 to 0.5286. Counterfactual orthogonal projection of just svd_components [0] slashes composed pep MER from 72.64% to 15.25%, doubles slice_0 eff_rank to 39.470, and triples CDR3a+CDR3b linear readout from 7.53% to 23.33% (removing [0,1,2] yields slice_0 MER=25.10%, eff_rank=51.272 matching CDR3a/b, composed pep=13.54%, composed CDR3=23.80%).",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 8,
+      "tier": 1,
+      "model_id": "nettcr_2_2",
+      "patch_id": "nettcr_2_2_P2_channel_rebalance",
+      "target_tensor": "ensemble.dense_hidden.weight",
+      "target_modality_slice": null,
+      "slice_or_indices": {
+        "cols": [
+          0,
+          560
+        ],
+        "downscale_cols": [
+          0,
+          80
+        ],
+        "upscale_cols": [
+          [
+            240,
+            320
+          ],
+          [
+            480,
+            560
+          ]
+        ]
+      },
+      "shortcut_type": "pep_vs_cdr3_modality_imbalance_and_ensemble_duplication",
+      "recommended_primitive": "channel_rebalance",
+      "suggested_hyperparam_grid": {
+        "alpha_grid": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "beta_grid": [
+          1.0,
+          1.25,
+          1.5
+        ]
+      },
+      "estimated_param_fraction": 0.166,
+      "exact_slice_param_fraction": 0.387338,
+      "edit_budget_tier": "rank_constrained_svd_edit",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 324.288462209997,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 87.87053635024176,
+        "top1_energy_frac": 0.22322542837601375,
+        "top3_energy_frac": 0.32288222093899943,
+        "top5_energy_frac": 0.3708567093132568
+      },
+      "rationale": "While CDR3a (slice_3 [240,320], eff_rank=49.0379, MER=0.1218) and CDR3b (slice_6 [480,560], eff_rank=50.7270, MER=0.1182; combined S2 fnorm=158.8632, MER=0.2400, dim_normalized_MER=0.8399, eff_rank=85.4961) carry the highest-rank TCR binding representations, their row energy fractions correlate negatively with readout ensemble.dense_out.weight (r=-0.3272 and -0.3824), collapsing their composed linear readout share to 3.87% and 3.66% versus 72.64% for pep (and 5.64% projection MER for CDR1b slice_4). Downscaling slice_0 [0,80] and upscaling CDR3a/CDR3b slices [240,320] & [480,560] uniformly across all 20 slots (accounting for the 10-pair half-rank duplication, mode-0 eff_rank=9.0230, t.0.v.4.dense_hidden.weight == t.4.v.0.dense_hidden.weight) restores cross-modal TCR-peptide interaction signal on unseen epitopes.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 9,
+      "tier": 1,
+      "model_id": "nettcr_2_2",
+      "patch_id": "nettcr_2_2_P3_component_prune_or_temp",
+      "target_tensor": "t.0.v.1.conv.pep.k9.weight",
+      "target_modality_slice": null,
+      "slice_or_indices": {
+        "filters": [
+          0,
+          5,
+          8,
+          13
+        ],
+        "dense_cols_in_t.0.v.1.dense_hidden.weight": [
+          64,
+          69,
+          72,
+          77
+        ]
+      },
+      "shortcut_type": "seen_epitope_conv1d_motif_memorization",
+      "recommended_primitive": "component_prune_or_temp",
+      "suggested_hyperparam_grid": {
+        "scale_grid": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "temp_grid": [
+          1.5,
+          2.0,
+          3.0
+        ]
+      },
+      "estimated_param_fraction": 0.0005,
+      "exact_slice_param_fraction": 0.001556,
+      "edit_budget_tier": "micro_surgical_le_0.1pct",
+      "confidence": "medium",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 12.855123588438783,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 12.839760762501063,
+        "top1_energy_frac": 0.21013613432133613,
+        "top3_energy_frac": 0.4141834642335824,
+        "top5_energy_frac": 0.5678327710405275
+      },
+      "rationale": "Phase 2 identified filters [0, 5, 8, 13] of fold-0 k=9 peptide Conv1D kernel t.0.v.1.conv.pep.k9.weight (combined fnorm=6.1585, 22.95% of t.0.v.1.conv.pep.k9.weight energy, eff_rank=3.5755; paired with near-duplicate twin t.1.v.0.conv.pep.k9.weight at cos=0.9917) as 19.3\u201320.0x single-epitope memorizers for seen viral epitopes (RAKFKQLL, GILGFVFTL, NLVPMVATV), feeding t.0.v.1.dense_hidden.weight dense cols [64, 69, 72, 77] (with col 77 ranking 14/80 in |T1268 @ T89| at -35.35 and v1=+0.1429). Soft-pruning or temperature-damping these filters alongside t.0.v.1.conv.pep.k7.weight filter 10 (col 58) and t.0.v.1.conv.pep.k5.weight filter 5 (col 37) and their cross-fold counterparts directly dampens seen-epitope memorization; confidence is medium because pep shortcut energy is distributed across all 5 kernel widths (k=1..9 hold 15.3%\u201322.9% each of composed pep energy), making T1/T2 higher-leverage ensemble-wide interventions.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 10,
+      "tier": 2,
+      "model_id": "epact",
+      "patch_id": "epact_P1_spectral_whitening",
+      "target_tensor": "tcr_projector.3.weight",
+      "target_modality_slice": null,
+      "slice_or_indices": {
+        "rows": [
+          0,
+          512
+        ],
+        "cols": [
+          0,
+          512
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "shortcut_type": "low_rank_coembedding_spectral_collapse",
+      "recommended_primitive": "spectral_whitening",
+      "suggested_hyperparam_grid": {
+        "power_grid": [
+          0.25,
+          0.5,
+          0.7
+        ],
+        "cap_percentile_grid": [
+          50,
+          75
+        ]
+      },
+      "estimated_param_fraction": 0.0076,
+      "exact_slice_param_fraction": 0.007641,
+      "edit_budget_tier": "moderate_le_2pct",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 13.479419166006606,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 125.01451785460902,
+        "top1_energy_frac": 0.06841527468046214,
+        "top3_energy_frac": 0.17380765145081117,
+        "top5_energy_frac": 0.26844149115992727
+      },
+      "rationale": "tcr_projector.3.weight (tcr_projector layer 3) is the sharpest spectral bottleneck in epact (erank=125.0145 vs 244.3-308.6 for peer 512x512 layers; top10=0.4457; cliff s9=1.8412 to s10=1.0630, ratio 1.732), locking 97.62% of its top-10 left subspace onto epi_projector.3.weight (epi_projector layer 3) and collapsing tcr_projector.0.weight.T@tcr_projector.3.weight.T@T35@T38 to erank=7.772 (top10=0.9987). Dampening modes 0-9 via spectral whitening lifts tcr_projector.3.weight erank from 125.01 to 282.06 (and tcr_projector.3.weight.T@T35 erank from 15.37 to 66.35), un-squashing fine-grained TCR-pMHC directions needed for unseen T1D self epitopes and single-AA mutants.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 11,
+      "tier": 2,
+      "model_id": "epact",
+      "patch_id": "epact_P2_spectral_whitening",
+      "target_tensor": "clf.0.weight",
+      "target_modality_slice": "tcr_coembedding",
+      "slice_or_indices": {
+        "cols": [
+          0,
+          512
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "shortcut_type": "tcr_dominant_fusion_spectral_shortcut",
+      "recommended_primitive": "spectral_whitening",
+      "suggested_hyperparam_grid": {
+        "power_grid": [
+          0.25,
+          0.5,
+          0.7
+        ],
+        "cap_percentile_grid": [
+          50,
+          75
+        ]
+      },
+      "estimated_param_fraction": 0.0076,
+      "exact_slice_param_fraction": 0.007641,
+      "edit_budget_tier": "moderate_le_2pct",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 11.606748732436463,
+        "mer": 0.5862114291161836,
+        "dim_normalized_mer": 1.1724228582323672,
+        "effective_rank": 172.5798951442913,
+        "top1_energy_frac": 0.059495482884967706,
+        "top3_energy_frac": 0.13860047174202617,
+        "top5_energy_frac": 0.20634173873620051
+      },
+      "rationale": "Despite high neuron-level CMII (0.9829), slice_0 (tcr_coembedding) holds 58.62% MER (1.1724x uniform), 93.42% of top-5 and 91.11% of top-10 singular energy of full clf.0.weight (top10=0.3310 vs 0.1404 in slice_1), and is amplified by clf.3.weight (corr(|T18|, frac_tcr)=0.5962; destructive slice_1 cancellation cos=-0.9072) into 79.78% TCR vs 20.22% pMHC linear readout energy (z=+5.38). Whitening modes 0-9 of slice_0 raises its erank from 172.58 to 242.71 while shifting MER_tcr down from 0.5862 to 0.5388 (and can be paired with channel_rebalance on slice_1 [512, 1024] to restore 50/50 pMHC leverage).",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 12,
+      "tier": 2,
+      "model_id": "epact",
+      "patch_id": "epact_P3_spectral_whitening",
+      "target_tensor": "epi_projector.3.weight",
+      "target_modality_slice": null,
+      "slice_or_indices": {
+        "rows": [
+          0,
+          512
+        ],
+        "cols": [
+          0,
+          512
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "shortcut_type": "coupled_epitope_projector_rank10_collapse",
+      "recommended_primitive": "spectral_whitening",
+      "suggested_hyperparam_grid": {
+        "power_grid": [
+          0.25,
+          0.5,
+          0.7
+        ],
+        "cap_percentile_grid": [
+          50,
+          75
+        ]
+      },
+      "estimated_param_fraction": 0.0076,
+      "exact_slice_param_fraction": 0.007641,
+      "edit_budget_tier": "moderate_le_2pct",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 13.470253095035225,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 244.32654762239252,
+        "top1_energy_frac": 0.03137038801483326,
+        "top3_energy_frac": 0.08045997781383935,
+        "top5_energy_frac": 0.12511000213417922
+      },
+      "rationale": "epi_projector.3.weight (epi_projector layer 3) is the symmetric pMHC counterpart to tcr_projector.3.weight, carrying a matching 10-mode spike (top10=0.2095; cliff s9=1.3976 to s10=1.0911) chained with epi_projector.0.weight (epi_projector.0.weight.U<->epi_projector.3.weight.V overlap 0.7784; T35@T38 top10=0.6638) and sharing 97.62% top-10 left subspace with tcr_projector.3.weight (principal angle cosines 0.9585-0.9955). Co-whitening modes 0-9 of epi_projector.3.weight alongside tcr_projector.3.weight lifts T35 erank from 244.33 to 303.36 and expands cross-stream tcr_projector.3.weight.T@T35 erank nearly 10x (15.37 to 147.25, top10 0.9156 to 0.3091), restoring epitope-side sensitivity to single-AA substitutions.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 13,
+      "tier": 2,
+      "model_id": "panpep",
+      "patch_id": "panpep_P1_spectral_whitening",
+      "target_tensor": "ntm.content_memory",
+      "target_modality_slice": null,
+      "slice_or_indices": {
+        "rows": [
+          0,
+          3
+        ],
+        "cols": [
+          0,
+          1418
+        ]
+      },
+      "shortcut_type": "rank1_memory_bank_collapse",
+      "recommended_primitive": "spectral_whitening",
+      "suggested_hyperparam_grid": {
+        "power_grid": [
+          0.25,
+          0.5,
+          0.7
+        ],
+        "cap_percentile_grid": [
+          50,
+          75
+        ]
+      },
+      "estimated_param_fraction": 0.7171,
+      "exact_slice_param_fraction": 0.717127,
+      "edit_budget_tier": "rank_constrained_svd_edit",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 20.90545154747108,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.0090920425156724,
+        "top1_energy_frac": 0.998877446112708,
+        "top3_energy_frac": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "rationale": "All 3 NTM memory rows are nearly collinear (top-1 energy fraction 0.998877, singular values [20.893715, 0.672941, 0.194290], pairwise cosines 0.995439-0.998631), neutralizing ntm.query.weight's soft peptide routing (entropy 1.0031-1.0118) into a peptide-invariant static classifier (Seen/Unseen pAUC_0.1 = 0.5148/0.5046). Because the 4.54x concatenation-boundary artifact is confined to Vt[0] while Vt[1] (boundary dim_normalized_mer=0.85, 81.0% peptide+TCR) and Vt[2] (boundary dim_normalized_mer=0.72, 71.3% peptide+TCR) carry clean sequence-contrast features, partial spectral whitening of ntm.content_memory's 3 singular values (attenuating s_0 and boosting s_1, s_2; optionally paired with read-head temperature sharpening on ntm.query.weight) simultaneously restores peptide-conditioned basis diversity and suppresses the shared boundary artifact.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 14,
+      "tier": 2,
+      "model_id": "panpep",
+      "patch_id": "panpep_P2_channel_rebalance",
+      "target_tensor": "ntm.basis_2.linear_out_grouped.weight",
+      "target_modality_slice": "boundary",
+      "slice_or_indices": {
+        "cols": [
+          224,
+          256
+        ]
+      },
+      "shortcut_type": "concatenation_boundary_shortcut",
+      "recommended_primitive": "channel_rebalance",
+      "suggested_hyperparam_grid": {
+        "alpha_grid": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "beta_grid": [
+          1.0,
+          1.25,
+          1.5
+        ]
+      },
+      "estimated_param_fraction": 0.0108,
+      "exact_slice_param_fraction": 0.010789,
+      "edit_budget_tier": "moderate_le_2pct",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 5.435171617954452,
+        "mer": 0.24111816978437636,
+        "dim_normalized_mer": 4.581245225903151,
+        "effective_rank": 1.0330527837557724,
+        "top1_energy_frac": 0.9948029448493846,
+        "top3_energy_frac": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "rationale": "The 32-dim concatenation boundary slice_1 [224:256] (5.26% of classifier width) absorbs 24.11% of ntm.basis_2.linear_out_grouped.weight energy (dim_normalized_mer=4.581245, top-1 energy 0.994803, row cosine -0.989601), with identical 4.47x boundary over-concentration in the other two basis classifiers ntm.basis_0.linear_out_grouped.weight (frob=4.629177, MER=0.235197, dim_normalized_mer=4.468735) and ntm.basis_1.linear_out_grouped.weight (frob=1.587270, MER=0.235293, dim_normalized_mer=4.470574), forcing the retrieved classifier to score peptide-TCR junction padding artifacts rather than genuine peptide (slice_0) and CDR3b (slice_2) binding complementarity. Symmetrically attenuating slice_1 [224:256] toward unit density across all three basis classifiers (192 params = 3.24% of total_params, mapping to the 64 boundary columns of ntm.content_memory[:, 200:1416] where MER_in_cls=0.238435, dim_normalized_mer=4.530268) removes this seam shortcut.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 15,
+      "tier": 2,
+      "model_id": "panpep",
+      "patch_id": "panpep_P3_channel_rebalance",
+      "target_tensor": "net.vars.8",
+      "target_modality_slice": null,
+      "slice_or_indices": {
+        "out_channels": [
+          0,
+          16
+        ]
+      },
+      "shortcut_type": "dead_channel_and_scale_outlier_bottleneck",
+      "recommended_primitive": "channel_rebalance",
+      "suggested_hyperparam_grid": {
+        "alpha_grid": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "beta_grid": [
+          1.0,
+          1.25,
+          1.5
+        ]
+      },
+      "estimated_param_fraction": 0.0054,
+      "exact_slice_param_fraction": 0.005394,
+      "edit_budget_tier": "moderate_le_2pct",
+      "confidence": "medium",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 6.793743137990804,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.8638533224402118,
+        "top1_energy_frac": 0.6855102253618014,
+        "top3_energy_frac": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "rationale": "In the 16-channel Conv2D frontend net.vars.8 (16, 1, 2, 1), 5 of 16 filters ([0, 3, 4, 13, 14]; frob=3.945226, MER=0.337229, effective_rank=1.467868) lie strictly in the (-,-) quadrant and are permanently dead post-ReLU (zeroed in net.vars_bn.0/net.vars.9, subnormal 5.605e-45 in net.vars_bn.1, untouched 1.0 in net.vars.10, and depleted to 2.24%-3.66% MER downstream), while outlier filter 11 (frob=2.988332, MER=0.193481, dim_normalized_mer=3.095704) drives extreme BN variance skew in net.vars_bn.1[11]=104.541473 (MER=0.846020) and net.vars_bn.0[11]=5.519516 (MER=0.545118). Rebalancing channel-11 filter scale (and normalizing active channel gains across the 11 live channels) prevents single-channel dominance in the shared Conv2D encoder feeding all three NTM basis heads.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 16,
+      "tier": 2,
+      "model_id": "titan",
+      "patch_id": "titan_P1_orthogonal_projection",
+      "target_tensor": "dense_layers.dense_0.projection.weight",
+      "target_modality_slice": "epitope_smiles_conv1",
+      "slice_or_indices": {
+        "cols": [
+          544,
+          1056
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "shortcut_type": "unconditioned_epitope_memorization_shortcut",
+      "recommended_primitive": "orthogonal_projection",
+      "suggested_hyperparam_grid": {
+        "lambda_grid": [
+          0.3,
+          0.5,
+          0.7,
+          1.0
+        ]
+      },
+      "estimated_param_fraction": 0.0676,
+      "exact_slice_param_fraction": 0.067623,
+      "edit_budget_tier": "rank_constrained_svd_edit",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 2.561487198060166,
+        "mer": 0.3570742833765985,
+        "dim_normalized_mer": 2.1828955214233465,
+        "effective_rank": 34.62680013760495,
+        "top1_energy_frac": 0.11277298979610399,
+        "top3_energy_frac": 0.29905052124843806,
+        "top5_energy_frac": 0.44800082092855736
+      },
+      "rationale": "slice_2 (epitope_smiles_conv1) carries 35.71% of total dense_layers.dense_0.projection.weight energy (2.183x uniform density, dominant slice for 747/1030 active rows) and supplies 41.4%\u201369.2% of the six consecutive 87.1%\u201397.4% epitope-only global singular vectors sv1..sv6, yet its Ligand block 2 TCR context context_attention_ligand_layers.context_attention_ligand_2.context_projection.projection.weight is dead (frob 3.179e-5, ref/ctx=3590x). Orthogonal projection of its top-5 singular components strips memorized seen-epitope SMILES shortcuts that fire without TCR verification on unseen/T1D Self epitopes.",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 17,
+      "tier": 2,
+      "model_id": "titan",
+      "patch_id": "titan_P2_component_prune_or_temp",
+      "target_tensor": "context_attention_ligand_layers.context_attention_ligand_1.context_projection.projection.weight",
+      "target_modality_slice": null,
+      "slice_or_indices": {
+        "rows": [
+          0,
+          256
+        ],
+        "cols": [
+          0,
+          512
+        ],
+        "svd_components": [
+          0
+        ]
+      },
+      "shortcut_type": "rank1_context_attention_saturation",
+      "recommended_primitive": "component_prune_or_temp",
+      "suggested_hyperparam_grid": {
+        "scale_grid": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "temp_grid": [
+          1.5,
+          2.0,
+          3.0
+        ]
+      },
+      "estimated_param_fraction": 0.0085,
+      "exact_slice_param_fraction": 0.008453,
+      "edit_budget_tier": "moderate_le_2pct",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 2.6483075540085697,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.2115025392411252,
+        "top1_energy_frac": 0.9587506801384692,
+        "top3_energy_frac": 0.9985476129643951,
+        "top5_energy_frac": 0.9997387306658007
+      },
+      "rationale": "In Ligand cross-attention block 1 (feeding the highest-norm attention head context_attention_ligand_layers.context_attention_ligand_1.alpha_projection.projection.weight, frob 1.6668), TCR context context_attention_ligand_layers.context_attention_ligand_1.context_projection.projection.weight is 5.5x larger than epitope reference context_attention_ligand_layers.context_attention_ligand_1.reference_projection.projection.weight (frob 0.4810, ref/ctx=0.182) and collapsed to rank-1 (top1=0.9588). Temperature-damping/pruning sv0 of context_attention_ligand_layers.context_attention_ligand_1.context_projection.projection.weight (and optionally matching context_attention_ligand_layers.context_attention_ligand_0.context_projection.projection.weight in block 0, ref/ctx=0.062) un-saturates position-uniform tanh(ref(E_i)+ctx(T)) attention, restoring positional sensitivity to single-mutant epitopes on Fingerprinting (pAUC_0.1=0.483).",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 18,
+      "tier": 2,
+      "model_id": "titan",
+      "patch_id": "titan_P3_spectral_whitening",
+      "target_tensor": "dense_layers.dense_0.projection.weight",
+      "target_modality_slice": "tcr_blosum_raw",
+      "slice_or_indices": {
+        "cols": [
+          1568,
+          1594
+        ],
+        "svd_components": [
+          0,
+          1,
+          2
+        ]
+      },
+      "shortcut_type": "low_rank_raw_composition_overconcentration",
+      "recommended_primitive": "spectral_whitening",
+      "suggested_hyperparam_grid": {
+        "power_grid": [
+          0.25,
+          0.5,
+          0.7
+        ],
+        "cap_percentile_grid": [
+          50,
+          75
+        ]
+      },
+      "estimated_param_fraction": 0.0034,
+      "exact_slice_param_fraction": 0.003434,
+      "edit_budget_tier": "targeted_le_0.5pct",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 1.4503637759115258,
+        "mer": 0.11447959454389792,
+        "dim_normalized_mer": 13.781581958553865,
+        "effective_rank": 8.968238625103865,
+        "top1_energy_frac": 0.304268412489222,
+        "top3_energy_frac": 0.6036952006196983,
+        "top5_energy_frac": 0.746743984154415
+      },
+      "rationale": "With tcr_conv1 (slice_6, erank=1.0, single col 392) and tcr_conv2 (slice_7, dead) collapsed, dense_layers.dense_0.projection.weight packs 11.45% MER into just 26 raw BLOSUM columns (dim_normalized_mer=13.782, top3=0.6037, driving 33.0% of global sv0 and 86.7% of S0_Vt[1]). Spectral whitening of slice_4 breaks this low-rank bag-of-residues TCR composition shortcut without reducing overall TCR-half energy (already under-weighted at 36.02% MER vs 63.98% epitope).",
+      "is_negative_control": false
+    },
+    {
+      "queue_rank": 19,
+      "tier": 3,
+      "model_id": "sceptr",
+      "patch_id": "sceptr_P1_channel_rebalance",
+      "target_tensor": "_self_attention_stack._initial_projector.weight",
+      "target_modality_slice": "cdr_compartment",
+      "slice_or_indices": {
+        "cols": [
+          22,
+          28
+        ],
+        "germline_cols": [
+          22,
+          23,
+          25,
+          26
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "shortcut_type": "germline_compartment_input_overweighting",
+      "recommended_primitive": "channel_rebalance",
+      "suggested_hyperparam_grid": {
+        "alpha_grid": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "beta_grid": [
+          1.0,
+          1.25,
+          1.5
+        ]
+      },
+      "estimated_param_fraction": 0.0025,
+      "exact_slice_param_fraction": 0.002499,
+      "edit_budget_tier": "targeted_le_0.5pct",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 6.629498796669128,
+        "mer": 0.49271207824273205,
+        "dim_normalized_mer": 2.3814417115065383,
+        "effective_rank": 4.778411973431648,
+        "top1_energy_frac": 0.364911030884879,
+        "top3_energy_frac": 0.7505615518179959,
+        "top5_energy_frac": 0.9832979022761609
+      },
+      "rationale": "The 6-column cdr_compartment slice [22,28) (384/153,656 params = 0.25%) absorbs 49.27% of _self_attention_stack._initial_projector.weight energy (3.75x the per-column density of 22-column aa_token slice_0) and drives 61.5%-95.2% of all top-5 _self_attention_stack._initial_projector.weight singular vectors; 70.82% of slice_1 energy (34.89% of all _self_attention_stack._initial_projector.weight) sits in the 4 germline CDR1/2 columns (CDR2b=3.2460, CDR1a=3.0880, CDR2a=3.0383, CDR1b=1.3495; mean col energy 7.78 vs 6.41 for CDR3a/3b and 1.96 for aa_token). Down-weighting germline CDR1/2 cols [22,23,25,26] relative to aa_token [0,22) and CDR3 [24,27] tests seen-epitope TCR-unseen retrieval gains while serving as a negative control on unseen epitopes (bounded at 0.5000).",
+      "is_negative_control": true
+    },
+    {
+      "queue_rank": 20,
+      "tier": 3,
+      "model_id": "sceptr",
+      "patch_id": "sceptr_P2_component_prune_or_temp",
+      "target_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight",
+      "target_modality_slice": "Q",
+      "slice_or_indices": {
+        "rows": [
+          0,
+          64
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "shortcut_type": "layer0_compartment_locked_query_saturation",
+      "recommended_primitive": "component_prune_or_temp",
+      "suggested_hyperparam_grid": {
+        "scale_grid": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "temp_grid": [
+          1.5,
+          2.0,
+          3.0
+        ]
+      },
+      "estimated_param_fraction": 0.0267,
+      "exact_slice_param_fraction": 0.026657,
+      "edit_budget_tier": "rank_constrained_svd_edit",
+      "confidence": "high",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 41.50852236426938,
+        "mer": 0.7208047847729246,
+        "dim_normalized_mer": 2.162414354318774,
+        "effective_rank": 11.231246779599228,
+        "top1_energy_frac": 0.2995585820501078,
+        "top3_energy_frac": 0.6048760920998627,
+        "top5_energy_frac": 0.7545430868371245
+      },
+      "rationale": "Layer 0 Q projection row_slice_0 [0,64) is massively norm-inflated (41.5085 vs 13.62/13.14 in Layers 1-2) and rank-collapsed (erank = 11.23/64, top5 = 0.7545), driving a near-collapsed Q^T K bilinear form (fnorm = 300.80, erank = 3.228, head-4 [32,40)/[96,104) erank = 1.366) whose compartment-compartment logit norm (||W_cdr^T Q0^T K0 W_cdr||_F = 453.32; CDR2a/3a self-block +130.8 to +141.1) exceeds all amino-acid interactions (302.54) while starving V (row_slice_2 MER = 0.0339). Temperature-damping the top-5 Q singular components (effective rank-5 update = 0.42% of params within the 2.67% Q slice) softens hard-wired CDR-compartment routing to test AA-driven TCR-unseen retrieval (unseen-epitope negative control remains 0.5000).",
+      "is_negative_control": true
+    },
+    {
+      "queue_rank": 21,
+      "tier": 3,
+      "model_id": "sceptr",
+      "patch_id": "sceptr_P3_spectral_whitening",
+      "target_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight",
+      "target_modality_slice": null,
+      "slice_or_indices": {
+        "rows": [
+          0,
+          64
+        ],
+        "cols": [
+          0,
+          64
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "shortcut_type": "layer0_out_proj_spectral_compression",
+      "recommended_primitive": "spectral_whitening",
+      "suggested_hyperparam_grid": {
+        "power_grid": [
+          0.25,
+          0.5,
+          0.7
+        ],
+        "cap_percentile_grid": [
+          50,
+          75
+        ]
+      },
+      "estimated_param_fraction": 0.0267,
+      "exact_slice_param_fraction": 0.026657,
+      "edit_budget_tier": "rank_constrained_svd_edit",
+      "confidence": "medium",
+      "verified_tensor_metrics": {
+        "frobenius_norm": 6.191653259576114,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 25.247294313619914,
+        "top1_energy_frac": 0.1562814316991756,
+        "top3_energy_frac": 0.322769726156958,
+        "top5_energy_frac": 0.44087204530938306
+      },
+      "rationale": "Layer 0 attention output projection _self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight is sharply rank-compressed (erank = 25.25/64 vs 47.94 in Layer 1 _self_attention_stack._standard_stack._self_attention_stack.layers.1.self_attn.out_proj.weight and 56.83 in Layer 2 _self_attention_stack._standard_stack._self_attention_stack.layers.2.self_attn.out_proj.weight; 12 singular values < 0.1) with a 30.5x row-norm imbalance tightly aligned to _self_attention_stack._initial_projector.weight modality segregation (corr(_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight_rn, _self_attention_stack._initial_projector.weight_aa_share) = +0.6636, corr(_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight_rn, _self_attention_stack._initial_projector.weight_cdr_share) = -0.6443). Spectrally whitening _self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight restores fuller-rank residual mixing of Layer 0 attention values downstream of _self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight for seen-epitope TCR retrieval, while preserving sceptr's structural 0.5000 unseen-epitope negative-control baseline.",
+      "is_negative_control": true
+    }
+  ]
+}

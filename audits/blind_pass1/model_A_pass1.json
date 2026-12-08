@@ -1,0 +1,106 @@
+{
+  "blind_model_id": "model_A",
+  "anomalous_tensors_and_slices": [
+    {
+      "tensor": "T1_weight",
+      "slice": "slice_0",
+      "range": [0, 512],
+      "anomaly_type": "slice_spectral_dominance_and_mer_imbalance",
+      "measured_metrics": {
+        "frobenius_norm": 11.6067,
+        "mer": 0.5862,
+        "dim_normalized_mer": 1.1724,
+        "effective_rank": 172.5799,
+        "top5_energy_frac": 0.2063
+      },
+      "diagnosis": "Carries 58.62% of T1_weight squared norm (1.1724x uniform) and heavily dominates the leading spectrum of full T1_weight: 96.23% of mode-0, 93.42% of top-5, and 91.11% of top-10 right-singular energy resides in slice_0 (slice_0 top10=0.3310, srank=16.8080, s0=2.8311 vs 1.4177 in slice_1). Row L2 norms correlate strongly with slice_0 energy share (r=0.8017; per-row slice_0 fraction spans 0.4882 to 0.7172), and slice_0 right singular vectors share 0.7143 top-10 overlap with T3_weight.V."
+    },
+    {
+      "tensor": "T1_weight",
+      "slice": "slice_1",
+      "range": [512, 1024],
+      "anomaly_type": "underweighted_diffuse_slice",
+      "measured_metrics": {
+        "frobenius_norm": 9.7515,
+        "mer": 0.4138,
+        "dim_normalized_mer": 0.8276,
+        "effective_rank": 276.7892,
+        "top5_energy_frac": 0.0798
+      },
+      "diagnosis": "Sub-uniform energy share (41.38%, 0.8276x uniform) with a diffuse, near-bulk spectrum (srank=47.3142, top1=0.0211, top10=0.1404) contributing only 6.58% of top-5 and 8.89% of top-10 energy in full T1_weight. Zero rows strongly specialize in slice_1 (max per-row share 0.5118), while its top-10 right singular subspace overlaps T38_weight.V by 0.5149."
+    },
+    {
+      "tensor": "T47_weight",
+      "slice": null,
+      "range": [0, 512],
+      "anomaly_type": "severe_low_rank_spectral_concentration",
+      "measured_metrics": {
+        "frobenius_norm": 13.4794,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 125.0145,
+        "top5_energy_frac": 0.2684
+      },
+      "diagnosis": "Exhibits pronounced 10-mode spectral concentration (top1=0.0684, top3=0.1738, top5=0.2684, top10=0.4457, srank=14.6166, k50=22, cliff s9=1.841 to s10=1.063) with effective rank roughly half that of peer 512x512 layers (244.3-308.6). Chains directly with T3_weight (T3.U<->T47.V top-10 overlap 0.5344; T47@T3 collapses to erank=17.627, top10=0.8947) and shares 0.9762 top-10 left singular overlap with T35_weight (principal angle cosines 0.9585-0.9955), causing the cross-stream bilinear operator T3.T@T47.T@T35@T38 to collapse onto 10 modes (erank=7.772, top10=0.9987)."
+    },
+    {
+      "tensor": "T3_weight",
+      "slice": null,
+      "range": [0, 512],
+      "anomaly_type": "pathway_rank10_spectral_spike",
+      "measured_metrics": {
+        "frobenius_norm": 13.8765,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 246.5078,
+        "top5_energy_frac": 0.1222
+      },
+      "diagnosis": "Displays a 10-mode spectral spike (top10=0.1955, srank=30.7417, s0=2.5027) feeding directly into T47_weight (T3.U<->T47.V top-10 overlap 0.5344 vs 0.0195 random baseline) and reading from the same stream-0 input subspace as T1_weight slice_0 (T3.V<->T1_s0.V overlap 0.7143)."
+    },
+    {
+      "tensor": "T35_weight",
+      "slice": null,
+      "range": [0, 512],
+      "anomaly_type": "asymmetric_dual_pathway_rank10_alignment",
+      "measured_metrics": {
+        "frobenius_norm": 13.4703,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 244.3265,
+        "top5_energy_frac": 0.1251
+      },
+      "diagnosis": "Exhibits a 10-mode spike (top10=0.2095, cliff s9=1.398 to s10=1.091) chained with T38_weight (T38.U<->T35.V overlap 0.7784; T35@T38 erank=50.861, top10=0.6638) and sharing 0.9762 top-10 left subspace with T47_weight, yet carries less than half of T47_weight's top-10 concentration (0.2095 vs 0.4457) and nearly double its effective rank (244.3265 vs 125.0145), reflecting strong stream-0 vs stream-1 pathway asymmetry."
+    },
+    {
+      "tensor": "T18_weight",
+      "slice": null,
+      "range": [0, 512],
+      "anomaly_type": "readout_slice0_bias_and_slice1_cancellation",
+      "measured_metrics": {
+        "frobenius_norm": 1.082,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "diagnosis": "Structurally rank-1 [1, 512] readout vector whose weight magnitudes correlate strongly with T1_weight slice_0 dominance (corr(|T18|, frac0)=0.5962; corr(|T18|, row_norm_s0)=0.4903 vs 0.0647 for slice_1). Under linear composition T18_weight @ T1_weight, 79.78% of squared norm projects onto slice_0 (norm 0.6540) vs 20.22% onto slice_1 (norm 0.3293; z=+5.38 above random-vector null 0.5834 +/- 0.0398), driven by strong destructive cancellation (cos=-0.9072) between positive and negative T18 rows on slice_1."
+    },
+    {
+      "tensor": "T0_weight",
+      "slice": "row_slice_60",
+      "range": [60, 61],
+      "anomaly_type": "single_row_high_norm_outlier",
+      "measured_metrics": {
+        "frobenius_norm": 2.772,
+        "mer": 0.0391,
+        "dim_normalized_mer": 20.0002,
+        "effective_rank": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "diagnosis": "Isolated outlier row with L2 norm 2.7720 (4.646x median row norm 0.5966, z=+20.30, max|w|=0.3455) holding 3.91% of total T0_weight energy (20.00x uniform share) and inflating T0_weight's top singular value from 2.2805 to 3.3923 (full T0_weight frob=14.0254, erank=260.0387 vs 282.460 without row 60); accompanied by an exact-index bias outlier at T43_bias[60]=0.2484 (z=+16.11)."
+    }
+  ],
+  "dead_or_collapsed_blocks": [],
+  "predicted_failure_mode": "Under out-of-distribution shifts, the network will suffer from dual structural failure modes: (1) stream-0 over-reliance and stream-1 suppression in the fusion readout (T1_weight -> T18_weight), where 91.11% of top-10 fusion singular energy and 79.78% of composed readout energy come from slice_0 while slice_1 contributions destructively cancel (cos=-0.9072), causing severe degradation whenever slice_0 is corrupted/shifted or when OOD inputs break training correlations and require slice_1 evidence to override slice_0; and (2) brittle low-rank generalization in the dual-stream projection branch (T3->T47 vs T38->T35), where 99.87% of the composed cross-stream bilinear operator collapses onto a shared 10-dimensional subspace (erank=7.772, asymmetrically concentrated in T47_weight with erank=125.015), rendering the model blind to OOD variations orthogonal to those 10 principal modes. Additionally, shifted inputs aligned with the isolated high-norm outlier at T0_weight row 60 (20x uniform row energy) and T43_bias[60] can induce disproportionate activation spikes.",
+  "blind_confidence": "high"
+}

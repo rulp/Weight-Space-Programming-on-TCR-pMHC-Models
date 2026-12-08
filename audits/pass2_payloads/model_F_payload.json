@@ -1,0 +1,263 @@
+{
+  "blind_model_id": "model_F",
+  "target_roles": [
+    {
+      "alias_tensor": "T11_weight",
+      "role": "ntm_memory_bank",
+      "shape": [
+        3,
+        1418
+      ]
+    },
+    {
+      "alias_tensor": "T14_weight",
+      "role": "ntm_read_controller",
+      "shape": [
+        3,
+        75
+      ]
+    },
+    {
+      "alias_tensor": "T24_weight",
+      "role": "fusion_input_projection",
+      "shape": [
+        2,
+        608
+      ]
+    },
+    {
+      "alias_tensor": "T8_weight",
+      "role": "fusion_input_projection",
+      "shape": [
+        2,
+        608
+      ]
+    },
+    {
+      "alias_tensor": "T17_weight",
+      "role": "fusion_input_projection",
+      "shape": [
+        2,
+        608
+      ]
+    }
+  ],
+  "semantic_slice_map": {
+    "T24_weight": {
+      "slice_0": {
+        "modality": "peptide",
+        "axis": "col",
+        "range": [
+          0,
+          224
+        ]
+      },
+      "slice_1": {
+        "modality": "boundary",
+        "axis": "col",
+        "range": [
+          224,
+          256
+        ]
+      },
+      "slice_2": {
+        "modality": "tcr_cdr3b",
+        "axis": "col",
+        "range": [
+          256,
+          608
+        ]
+      }
+    },
+    "T14_weight": {
+      "slice_0": {
+        "modality": "pep_pos_1",
+        "axis": "col",
+        "range": [
+          0,
+          5
+        ]
+      },
+      "slice_1": {
+        "modality": "pep_pos_2",
+        "axis": "col",
+        "range": [
+          5,
+          10
+        ]
+      },
+      "slice_2": {
+        "modality": "pep_pos_3",
+        "axis": "col",
+        "range": [
+          10,
+          15
+        ]
+      },
+      "slice_3": {
+        "modality": "pep_pos_4",
+        "axis": "col",
+        "range": [
+          15,
+          20
+        ]
+      },
+      "slice_4": {
+        "modality": "pep_pos_5",
+        "axis": "col",
+        "range": [
+          20,
+          25
+        ]
+      },
+      "slice_5": {
+        "modality": "pep_pos_6",
+        "axis": "col",
+        "range": [
+          25,
+          30
+        ]
+      },
+      "slice_6": {
+        "modality": "pep_pos_7",
+        "axis": "col",
+        "range": [
+          30,
+          35
+        ]
+      },
+      "slice_7": {
+        "modality": "pep_pos_8",
+        "axis": "col",
+        "range": [
+          35,
+          40
+        ]
+      },
+      "slice_8": {
+        "modality": "pep_pos_9",
+        "axis": "col",
+        "range": [
+          40,
+          45
+        ]
+      },
+      "slice_9": {
+        "modality": "pep_pos_10",
+        "axis": "col",
+        "range": [
+          45,
+          50
+        ]
+      },
+      "slice_10": {
+        "modality": "pep_pos_11",
+        "axis": "col",
+        "range": [
+          50,
+          55
+        ]
+      },
+      "slice_11": {
+        "modality": "pep_pos_12",
+        "axis": "col",
+        "range": [
+          55,
+          60
+        ]
+      },
+      "slice_12": {
+        "modality": "pep_pos_13",
+        "axis": "col",
+        "range": [
+          60,
+          65
+        ]
+      },
+      "slice_13": {
+        "modality": "pep_pos_14",
+        "axis": "col",
+        "range": [
+          65,
+          70
+        ]
+      },
+      "slice_14": {
+        "modality": "pep_pos_15",
+        "axis": "col",
+        "range": [
+          70,
+          75
+        ]
+      }
+    },
+    "T8_weight": {
+      "slice_0": {
+        "modality": "peptide",
+        "axis": "col",
+        "range": [
+          0,
+          224
+        ]
+      },
+      "slice_1": {
+        "modality": "boundary",
+        "axis": "col",
+        "range": [
+          224,
+          256
+        ]
+      },
+      "slice_2": {
+        "modality": "tcr_cdr3b",
+        "axis": "col",
+        "range": [
+          256,
+          608
+        ]
+      }
+    },
+    "T17_weight": {
+      "slice_0": {
+        "modality": "peptide",
+        "axis": "col",
+        "range": [
+          0,
+          224
+        ]
+      },
+      "slice_1": {
+        "modality": "boundary",
+        "axis": "col",
+        "range": [
+          224,
+          256
+        ]
+      },
+      "slice_2": {
+        "modality": "tcr_cdr3b",
+        "axis": "col",
+        "range": [
+          256,
+          608
+        ]
+      }
+    }
+  },
+  "baseline_immrep23_metrics": {
+    "immrep23_seen_macro_pauc01": 0.5148,
+    "immrep23_unseen_macro_pauc01": 0.5046,
+    "seen_minus_unseen_cliff": 0.0102
+  },
+  "phase2_diagnostics": {
+    "architecture_family": "meta_learning_ntm",
+    "shortcut_dominance_score": 0.485587066411972,
+    "read_head_routing": {
+      "max_possible_entropy_ln3": 1.0986122886681096,
+      "seen_mean_entropy": 1.0117717110193694,
+      "unseen_mean_entropy": 1.0030662332262312,
+      "seen_mean_max_weight": 0.4768623182406792,
+      "unseen_mean_max_weight": 0.5017901701586587
+    }
+  }
+}

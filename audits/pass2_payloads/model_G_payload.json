@@ -1,0 +1,319 @@
+{
+  "blind_model_id": "model_G",
+  "target_roles": [
+    {
+      "alias_tensor": "T16_weight",
+      "role": "fusion_input_projection",
+      "shape": [
+        30,
+        951
+      ]
+    },
+    {
+      "alias_tensor": "T40_bias",
+      "role": "fusion_hidden_bias",
+      "shape": [
+        30
+      ]
+    },
+    {
+      "alias_tensor": "T38_weight",
+      "role": "logit_readout",
+      "shape": [
+        1,
+        30
+      ]
+    },
+    {
+      "alias_tensor": "T11_weight",
+      "role": "fusion_input_projection_beta_only",
+      "shape": [
+        27,
+        751
+      ]
+    },
+    {
+      "alias_tensor": "T12_weight",
+      "role": "logit_readout_beta_only",
+      "shape": [
+        1,
+        27
+      ]
+    },
+    {
+      "alias_tensor": "T22_weight",
+      "role": "v_gene_embedding",
+      "shape": [
+        214,
+        50
+      ]
+    },
+    {
+      "alias_tensor": "T14_weight",
+      "role": "j_gene_embedding",
+      "shape": [
+        72,
+        50
+      ]
+    },
+    {
+      "alias_tensor": "T43_weight",
+      "role": "mhc_allele_embedding",
+      "shape": [
+        57,
+        50
+      ]
+    }
+  ],
+  "semantic_slice_map": {
+    "T16_weight": {
+      "slice_0": {
+        "modality": "tcr_cdr3b",
+        "axis": "col",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "slice_1": {
+        "modality": "peptide",
+        "axis": "col",
+        "range": [
+          100,
+          600
+        ]
+      },
+      "slice_2": {
+        "modality": "vb_gene",
+        "axis": "col",
+        "range": [
+          600,
+          650
+        ]
+      },
+      "slice_3": {
+        "modality": "jb_gene",
+        "axis": "col",
+        "range": [
+          650,
+          700
+        ]
+      },
+      "slice_4": {
+        "modality": "mhc_allele",
+        "axis": "col",
+        "range": [
+          700,
+          750
+        ]
+      },
+      "slice_5": {
+        "modality": "tcell_type",
+        "axis": "col",
+        "range": [
+          750,
+          751
+        ]
+      },
+      "slice_6": {
+        "modality": "tcr_cdr3a",
+        "axis": "col",
+        "range": [
+          751,
+          851
+        ]
+      },
+      "slice_7": {
+        "modality": "va_gene",
+        "axis": "col",
+        "range": [
+          851,
+          901
+        ]
+      },
+      "slice_8": {
+        "modality": "ja_gene",
+        "axis": "col",
+        "range": [
+          901,
+          951
+        ]
+      }
+    },
+    "T11_weight": {
+      "slice_0": {
+        "modality": "tcr_cdr3b",
+        "axis": "col",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "slice_1": {
+        "modality": "peptide",
+        "axis": "col",
+        "range": [
+          100,
+          600
+        ]
+      },
+      "slice_2": {
+        "modality": "vb_gene",
+        "axis": "col",
+        "range": [
+          600,
+          650
+        ]
+      },
+      "slice_3": {
+        "modality": "jb_gene",
+        "axis": "col",
+        "range": [
+          650,
+          700
+        ]
+      },
+      "slice_4": {
+        "modality": "mhc_allele",
+        "axis": "col",
+        "range": [
+          700,
+          750
+        ]
+      },
+      "slice_5": {
+        "modality": "tcell_type",
+        "axis": "col",
+        "range": [
+          750,
+          751
+        ]
+      }
+    }
+  },
+  "baseline_immrep23_metrics": {
+    "immrep23_seen_macro_pauc01": 0.5949,
+    "immrep23_unseen_macro_pauc01": 0.4976,
+    "seen_minus_unseen_cliff": 0.0973
+  },
+  "phase2_diagnostics": {
+    "architecture_family": "concatenation_mlp",
+    "shortcut_dominance_score": 0.3086298108100891,
+    "cmii": {
+      "n_hidden": 30,
+      "cmii_unweighted": 0.7329002618789673,
+      "cmii_readout_weighted": 0.6913701891899109,
+      "frac_neurons_epitope_dominated_ge80pct": 0.0,
+      "frac_neurons_tcr_dominated_ge80pct": 0.0,
+      "frac_neurons_aux_dominated_ge50pct": 0.6,
+      "readout_mass_epitope_dominated": 0.0,
+      "readout_mass_tcr_dominated": 0.0,
+      "readout_mass_aux_dominated": 0.60484778881073,
+      "mean_neuron_frac_tcr": 0.07076926529407501,
+      "mean_neuron_frac_epi": 0.3710450828075409,
+      "mean_neuron_frac_aux": 0.5581856369972229
+    },
+    "activation_shortcut_alignment": {
+      "n_unique_epitopes": 20,
+      "per_sv_alignment": [
+        {
+          "sv_index": 0,
+          "singular_value": 6.123977437707948,
+          "vdjdb_count_spearman_rho": 0.2888532846680171,
+          "vdjdb_count_spearman_p": 0.21677396445073122,
+          "mean_energy_seen": 100.40721174922994,
+          "mean_energy_unseen": 31.7078755172904,
+          "seen_to_unseen_energy_ratio": 3.1666332137098743
+        },
+        {
+          "sv_index": 1,
+          "singular_value": 4.9553040066870615,
+          "vdjdb_count_spearman_rho": 0.4056237614487049,
+          "vdjdb_count_spearman_p": 0.07599898213292694,
+          "mean_energy_seen": 79.74206312155049,
+          "mean_energy_unseen": 33.41888048595719,
+          "seen_to_unseen_energy_ratio": 2.3861380741062996
+        },
+        {
+          "sv_index": 2,
+          "singular_value": 3.6318917675348947,
+          "vdjdb_count_spearman_rho": 0.0307290728370231,
+          "vdjdb_count_spearman_p": 0.8976697104717188,
+          "mean_energy_seen": 47.941186793706535,
+          "mean_energy_unseen": 45.0611130613152,
+          "seen_to_unseen_energy_ratio": 1.0639148377997762
+        },
+        {
+          "sv_index": 3,
+          "singular_value": 3.2734419220338045,
+          "vdjdb_count_spearman_rho": -0.08450495030181351,
+          "vdjdb_count_spearman_p": 0.723175301502738,
+          "mean_energy_seen": 5.169243310039371,
+          "mean_energy_unseen": 9.8392714804818,
+          "seen_to_unseen_energy_ratio": 0.5253685011429574
+        },
+        {
+          "sv_index": 4,
+          "singular_value": 2.7010160317803877,
+          "vdjdb_count_spearman_rho": 0.46400899983904875,
+          "vdjdb_count_spearman_p": 0.03931486740376426,
+          "mean_energy_seen": 10.476636001978347,
+          "mean_energy_unseen": 1.8216222783270533,
+          "seen_to_unseen_energy_ratio": 5.7512669484916
+        },
+        {
+          "sv_index": 5,
+          "singular_value": 2.097395759747907,
+          "vdjdb_count_spearman_rho": 0.1060153012877297,
+          "vdjdb_count_spearman_p": 0.6564323740734576,
+          "mean_energy_seen": 7.424908328182847,
+          "mean_energy_unseen": 3.946351808303036,
+          "seen_to_unseen_energy_ratio": 1.8814613315926385
+        },
+        {
+          "sv_index": 6,
+          "singular_value": 1.9488883199631786,
+          "vdjdb_count_spearman_rho": -0.09065076486921814,
+          "vdjdb_count_spearman_p": 0.7038837770725865,
+          "mean_energy_seen": 3.986962116540315,
+          "mean_energy_unseen": 4.028362364894346,
+          "seen_to_unseen_energy_ratio": 0.9897228092698862
+        },
+        {
+          "sv_index": 7,
+          "singular_value": 1.7774250421431959,
+          "vdjdb_count_spearman_rho": -0.38104050317908644,
+          "vdjdb_count_spearman_p": 0.09740595578817356,
+          "mean_energy_seen": 1.2108230224508287,
+          "mean_energy_unseen": 2.3808791309714783,
+          "seen_to_unseen_energy_ratio": 0.5085613153141346
+        },
+        {
+          "sv_index": 8,
+          "singular_value": 1.4491112790011635,
+          "vdjdb_count_spearman_rho": -0.2596606654728451,
+          "vdjdb_count_spearman_p": 0.26891463743311217,
+          "mean_energy_seen": 2.269268670139346,
+          "mean_energy_unseen": 2.1450226978885545,
+          "seen_to_unseen_energy_ratio": 1.0579229172600797
+        },
+        {
+          "sv_index": 9,
+          "singular_value": 1.1424564852388865,
+          "vdjdb_count_spearman_rho": -0.26734293368210094,
+          "vdjdb_count_spearman_p": 0.2544928775551498,
+          "mean_energy_seen": 0.5765543164310525,
+          "mean_energy_unseen": 1.0288228370351071,
+          "seen_to_unseen_energy_ratio": 0.5604019425663064
+        }
+      ],
+      "top_shortcut_sv_candidates": [
+        4,
+        0,
+        1,
+        5,
+        2
+      ]
+    }
+  }
+}

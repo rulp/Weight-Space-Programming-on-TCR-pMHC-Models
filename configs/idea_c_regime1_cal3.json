@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "tuned_exclusively_on": "Cal-6 (992 pairs; Locked-14 untouched)",
+  "selected_scalars": {
+    "w_cdr3": 0.5,
+    "w_mhc": 0.25,
+    "eta_mj": 0.0
+  },
+  "cal6_metrics": {
+    "cal_seen_pauc01": 0.50984,
+    "cal_unseen_pauc01": 0.47803,
+    "cal_all6_pauc01": 0.49924
+  }
+}

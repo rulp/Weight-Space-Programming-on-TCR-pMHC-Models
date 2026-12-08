@@ -1,0 +1,482 @@
+{
+  "Regime1_PureZeroShot__vs__ControlA_RandomInit_zeroshot": {
+    "locked_unseen": {
+      "point_a": 0.5177,
+      "point_b": 0.51047,
+      "delta": 0.00723,
+      "ci95_lo": -0.02045,
+      "ci95_hi": 0.04458,
+      "p_value_two_sided": 0.662,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.50273,
+      "point_b": 0.50662,
+      "delta": -0.00389,
+      "ci95_lo": -0.02245,
+      "ci95_hi": 0.01419,
+      "p_value_two_sided": 0.556,
+      "significant_p05": false
+    }
+  },
+  "Regime1_PureZeroShot__vs__ControlB_ShuffledBiophys_zeroshot": {
+    "locked_unseen": {
+      "point_a": 0.5177,
+      "point_b": 0.50199,
+      "delta": 0.0157,
+      "ci95_lo": -0.01516,
+      "ci95_hi": 0.05555,
+      "p_value_two_sided": 0.39,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.50273,
+      "point_b": 0.50708,
+      "delta": -0.00435,
+      "ci95_lo": -0.02203,
+      "ci95_hi": 0.01519,
+      "p_value_two_sided": 0.55,
+      "significant_p05": false
+    }
+  },
+  "Regime1_PureZeroShot__vs__legacy_ergo": {
+    "locked_unseen": {
+      "point_a": 0.5177,
+      "point_b": 0.5299,
+      "delta": -0.0122,
+      "ci95_lo": -0.0559,
+      "ci95_hi": 0.03807,
+      "p_value_two_sided": 0.594,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.50273,
+      "point_b": 0.65096,
+      "delta": -0.14823,
+      "ci95_lo": -0.18177,
+      "ci95_hi": -0.11468,
+      "p_value_two_sided": 0.0,
+      "significant_p05": true
+    }
+  },
+  "Regime1_Cal3Scalar__vs__ControlA_RandomInit_zeroshot": {
+    "locked_unseen": {
+      "point_a": 0.52109,
+      "point_b": 0.51047,
+      "delta": 0.01061,
+      "ci95_lo": -0.01988,
+      "ci95_hi": 0.04715,
+      "p_value_two_sided": 0.574,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.50237,
+      "point_b": 0.50662,
+      "delta": -0.00425,
+      "ci95_lo": -0.02296,
+      "ci95_hi": 0.0138,
+      "p_value_two_sided": 0.54,
+      "significant_p05": false
+    }
+  },
+  "Regime1_Cal3Scalar__vs__ControlB_ShuffledBiophys_zeroshot": {
+    "locked_unseen": {
+      "point_a": 0.52109,
+      "point_b": 0.50199,
+      "delta": 0.01909,
+      "ci95_lo": -0.01378,
+      "ci95_hi": 0.05806,
+      "p_value_two_sided": 0.314,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.50237,
+      "point_b": 0.50708,
+      "delta": -0.00471,
+      "ci95_lo": -0.02311,
+      "ci95_hi": 0.01351,
+      "p_value_two_sided": 0.524,
+      "significant_p05": false
+    }
+  },
+  "Regime1_Cal3Scalar__vs__legacy_ergo": {
+    "locked_unseen": {
+      "point_a": 0.52109,
+      "point_b": 0.5299,
+      "delta": -0.00881,
+      "ci95_lo": -0.05389,
+      "ci95_hi": 0.03738,
+      "p_value_two_sided": 0.684,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.50237,
+      "point_b": 0.65096,
+      "delta": -0.1486,
+      "ci95_lo": -0.18181,
+      "ci95_hi": -0.11646,
+      "p_value_two_sided": 0.0,
+      "significant_p05": true
+    }
+  },
+  "Regime2_std__vs__ControlA_RandomInit_std": {
+    "locked_unseen": {
+      "point_a": 0.51694,
+      "point_b": 0.50244,
+      "delta": 0.0145,
+      "ci95_lo": -0.00651,
+      "ci95_hi": 0.03869,
+      "p_value_two_sided": 0.192,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49584,
+      "point_b": 0.50643,
+      "delta": -0.01059,
+      "ci95_lo": -0.02154,
+      "ci95_hi": 0.00122,
+      "p_value_two_sided": 0.066,
+      "significant_p05": false
+    }
+  },
+  "Regime2_std__vs__ControlB_ShuffledBiophys_std": {
+    "locked_unseen": {
+      "point_a": 0.51694,
+      "point_b": 0.50827,
+      "delta": 0.00868,
+      "ci95_lo": -0.01131,
+      "ci95_hi": 0.03259,
+      "p_value_two_sided": 0.398,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49584,
+      "point_b": 0.50874,
+      "delta": -0.01291,
+      "ci95_lo": -0.02606,
+      "ci95_hi": -0.0015,
+      "p_value_two_sided": 0.02,
+      "significant_p05": true
+    }
+  },
+  "Regime2_std__vs__ControlC_ConcatMLP_std": {
+    "locked_unseen": {
+      "point_a": 0.51694,
+      "point_b": 0.49828,
+      "delta": 0.01866,
+      "ci95_lo": -0.0016,
+      "ci95_hi": 0.04225,
+      "p_value_two_sided": 0.074,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49584,
+      "point_b": 0.50174,
+      "delta": -0.0059,
+      "ci95_lo": -0.01938,
+      "ci95_hi": 0.00857,
+      "p_value_two_sided": 0.438,
+      "significant_p05": false
+    }
+  },
+  "Regime2_std__vs__legacy_ergo": {
+    "locked_unseen": {
+      "point_a": 0.51694,
+      "point_b": 0.5299,
+      "delta": -0.01295,
+      "ci95_lo": -0.0501,
+      "ci95_hi": 0.02561,
+      "p_value_two_sided": 0.522,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49584,
+      "point_b": 0.65096,
+      "delta": -0.15513,
+      "ci95_lo": -0.18704,
+      "ci95_hi": -0.12353,
+      "p_value_two_sided": 0.0,
+      "significant_p05": true
+    }
+  },
+  "Regime2_strict__vs__ControlA_RandomInit_strict": {
+    "locked_unseen": {
+      "point_a": 0.50542,
+      "point_b": 0.51041,
+      "delta": -0.00499,
+      "ci95_lo": -0.02584,
+      "ci95_hi": 0.02452,
+      "p_value_two_sided": 0.73,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49452,
+      "point_b": 0.50352,
+      "delta": -0.009,
+      "ci95_lo": -0.02056,
+      "ci95_hi": 0.00311,
+      "p_value_two_sided": 0.138,
+      "significant_p05": false
+    }
+  },
+  "Regime2_strict__vs__ControlB_ShuffledBiophys_strict": {
+    "locked_unseen": {
+      "point_a": 0.50542,
+      "point_b": 0.50576,
+      "delta": -0.00033,
+      "ci95_lo": -0.01805,
+      "ci95_hi": 0.02683,
+      "p_value_two_sided": 0.998,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49452,
+      "point_b": 0.50565,
+      "delta": -0.01114,
+      "ci95_lo": -0.02238,
+      "ci95_hi": 0.00031,
+      "p_value_two_sided": 0.066,
+      "significant_p05": false
+    }
+  },
+  "Regime2_strict__vs__ControlC_ConcatMLP_strict": {
+    "locked_unseen": {
+      "point_a": 0.50542,
+      "point_b": 0.5108,
+      "delta": -0.00538,
+      "ci95_lo": -0.02723,
+      "ci95_hi": 0.02229,
+      "p_value_two_sided": 0.722,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49452,
+      "point_b": 0.49499,
+      "delta": -0.00047,
+      "ci95_lo": -0.01113,
+      "ci95_hi": 0.01348,
+      "p_value_two_sided": 0.946,
+      "significant_p05": false
+    }
+  },
+  "Regime2_strict__vs__legacy_ergo": {
+    "locked_unseen": {
+      "point_a": 0.50542,
+      "point_b": 0.5299,
+      "delta": -0.02447,
+      "ci95_lo": -0.0601,
+      "ci95_hi": 0.01766,
+      "p_value_two_sided": 0.25,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49452,
+      "point_b": 0.65096,
+      "delta": -0.15645,
+      "ci95_lo": -0.18727,
+      "ci95_hi": -0.12632,
+      "p_value_two_sided": 0.0,
+      "significant_p05": true
+    }
+  },
+  "Regime3A_std__vs__ControlA_RandomInit_std": {
+    "locked_unseen": {
+      "point_a": 0.49645,
+      "point_b": 0.50244,
+      "delta": -0.006,
+      "ci95_lo": -0.02235,
+      "ci95_hi": 0.01115,
+      "p_value_two_sided": 0.432,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49755,
+      "point_b": 0.50643,
+      "delta": -0.00888,
+      "ci95_lo": -0.02187,
+      "ci95_hi": 0.0057,
+      "p_value_two_sided": 0.2,
+      "significant_p05": false
+    }
+  },
+  "Regime3A_std__vs__ControlB_ShuffledBiophys_std": {
+    "locked_unseen": {
+      "point_a": 0.49645,
+      "point_b": 0.50827,
+      "delta": -0.01182,
+      "ci95_lo": -0.0282,
+      "ci95_hi": 0.00485,
+      "p_value_two_sided": 0.184,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49755,
+      "point_b": 0.50874,
+      "delta": -0.0112,
+      "ci95_lo": -0.02612,
+      "ci95_hi": 0.00306,
+      "p_value_two_sided": 0.112,
+      "significant_p05": false
+    }
+  },
+  "Regime3A_std__vs__ControlC_ConcatMLP_std": {
+    "locked_unseen": {
+      "point_a": 0.49645,
+      "point_b": 0.49828,
+      "delta": -0.00183,
+      "ci95_lo": -0.01709,
+      "ci95_hi": 0.0145,
+      "p_value_two_sided": 0.874,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49755,
+      "point_b": 0.50174,
+      "delta": -0.00419,
+      "ci95_lo": -0.01656,
+      "ci95_hi": 0.00998,
+      "p_value_two_sided": 0.56,
+      "significant_p05": false
+    }
+  },
+  "Regime3A_std__vs__legacy_ergo": {
+    "locked_unseen": {
+      "point_a": 0.49645,
+      "point_b": 0.5299,
+      "delta": -0.03345,
+      "ci95_lo": -0.06579,
+      "ci95_hi": -0.00383,
+      "p_value_two_sided": 0.026,
+      "significant_p05": true
+    },
+    "locked_seen": {
+      "point_a": 0.49755,
+      "point_b": 0.65096,
+      "delta": -0.15342,
+      "ci95_lo": -0.18302,
+      "ci95_hi": -0.12468,
+      "p_value_two_sided": 0.0,
+      "significant_p05": true
+    }
+  },
+  "Regime3A_strict__vs__ControlA_RandomInit_strict": {
+    "locked_unseen": {
+      "point_a": 0.50538,
+      "point_b": 0.51041,
+      "delta": -0.00503,
+      "ci95_lo": -0.02569,
+      "ci95_hi": 0.01814,
+      "p_value_two_sided": 0.616,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49637,
+      "point_b": 0.50352,
+      "delta": -0.00714,
+      "ci95_lo": -0.01805,
+      "ci95_hi": 0.00434,
+      "p_value_two_sided": 0.202,
+      "significant_p05": false
+    }
+  },
+  "Regime3A_strict__vs__ControlB_ShuffledBiophys_strict": {
+    "locked_unseen": {
+      "point_a": 0.50538,
+      "point_b": 0.50576,
+      "delta": -0.00038,
+      "ci95_lo": -0.02062,
+      "ci95_hi": 0.02146,
+      "p_value_two_sided": 0.916,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49637,
+      "point_b": 0.50565,
+      "delta": -0.00928,
+      "ci95_lo": -0.0205,
+      "ci95_hi": 0.00246,
+      "p_value_two_sided": 0.12,
+      "significant_p05": false
+    }
+  },
+  "Regime3A_strict__vs__ControlC_ConcatMLP_strict": {
+    "locked_unseen": {
+      "point_a": 0.50538,
+      "point_b": 0.5108,
+      "delta": -0.00542,
+      "ci95_lo": -0.02775,
+      "ci95_hi": 0.01697,
+      "p_value_two_sided": 0.592,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49637,
+      "point_b": 0.49499,
+      "delta": 0.00139,
+      "ci95_lo": -0.00813,
+      "ci95_hi": 0.01411,
+      "p_value_two_sided": 0.678,
+      "significant_p05": false
+    }
+  },
+  "Regime3A_strict__vs__legacy_ergo": {
+    "locked_unseen": {
+      "point_a": 0.50538,
+      "point_b": 0.5299,
+      "delta": -0.02452,
+      "ci95_lo": -0.06058,
+      "ci95_hi": 0.01065,
+      "p_value_two_sided": 0.162,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.49637,
+      "point_b": 0.65096,
+      "delta": -0.15459,
+      "ci95_lo": -0.18473,
+      "ci95_hi": -0.12363,
+      "p_value_two_sided": 0.0,
+      "significant_p05": true
+    }
+  },
+  "ControlA_RandomInit_std__vs__ControlC_ConcatMLP_std": {
+    "locked_unseen": {
+      "point_a": 0.50244,
+      "point_b": 0.49828,
+      "delta": 0.00416,
+      "ci95_lo": -0.00851,
+      "ci95_hi": 0.01892,
+      "p_value_two_sided": 0.48,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.50643,
+      "point_b": 0.50174,
+      "delta": 0.00469,
+      "ci95_lo": -0.00829,
+      "ci95_hi": 0.01861,
+      "p_value_two_sided": 0.45,
+      "significant_p05": false
+    }
+  },
+  "ControlA_RandomInit_strict__vs__ControlC_ConcatMLP_strict": {
+    "locked_unseen": {
+      "point_a": 0.51041,
+      "point_b": 0.5108,
+      "delta": -0.00039,
+      "ci95_lo": -0.0187,
+      "ci95_hi": 0.0195,
+      "p_value_two_sided": 0.974,
+      "significant_p05": false
+    },
+    "locked_seen": {
+      "point_a": 0.50352,
+      "point_b": 0.49499,
+      "delta": 0.00853,
+      "ci95_lo": -0.00019,
+      "ci95_hi": 0.01996,
+      "p_value_two_sided": 0.054,
+      "significant_p05": false
+    }
+  }
+}

@@ -1,0 +1,1541 @@
+{
+  "nettcr_2_2": {
+    "immrep23": {
+      "overall_macro_pauc01": 0.5898774642421065,
+      "overall_median_pauc01": 0.5329324974486076,
+      "n_epitopes_valid": 20,
+      "n_epitopes_total": 20,
+      "groups": {
+        "Seen": {
+          "macro_pauc01": 0.6228761985728146,
+          "median_pauc01": 0.640171858216971,
+          "iqr_pauc01": [
+            0.49918047714441816,
+            0.6761133603238867
+          ],
+          "n_epitopes_valid": 13,
+          "n_epitopes_total": 13
+        },
+        "Unseen": {
+          "macro_pauc01": 0.5285941004850774,
+          "median_pauc01": 0.523947610072012,
+          "iqr_pauc01": [
+            0.5026719096592055,
+            0.5526731643924626
+          ],
+          "n_epitopes_valid": 7,
+          "n_epitopes_total": 7
+        }
+      },
+      "per_epitope": [
+        {
+          "epitope": "EPLPQGQLTAY",
+          "group": "Seen",
+          "pauc01": 0.5111476608187134,
+          "n_pos": 48,
+          "n_neg": 240,
+          "n_total": 288
+        },
+        {
+          "epitope": "FTDALGIDEY",
+          "group": "Unseen",
+          "pauc01": 0.4956140350877193,
+          "n_pos": 12,
+          "n_neg": 60,
+          "n_total": 72
+        },
+        {
+          "epitope": "GILGFVFTL",
+          "group": "Seen",
+          "pauc01": 0.9503026657050945,
+          "n_pos": 103,
+          "n_neg": 423,
+          "n_total": 526
+        },
+        {
+          "epitope": "GLCTLVAML",
+          "group": "Seen",
+          "pauc01": 0.8793859649122807,
+          "n_pos": 24,
+          "n_neg": 120,
+          "n_total": 144
+        },
+        {
+          "epitope": "IPSINVHHY",
+          "group": "Seen",
+          "pauc01": 0.4819078947368421,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "IVTDFSVIK",
+          "group": "Seen",
+          "pauc01": 0.640171858216971,
+          "n_pos": 14,
+          "n_neg": 70,
+          "n_total": 84
+        },
+        {
+          "epitope": "NLVPMVATV",
+          "group": "Seen",
+          "pauc01": 0.643334946343685,
+          "n_pos": 43,
+          "n_neg": 215,
+          "n_total": 258
+        },
+        {
+          "epitope": "QIKVRVDMV",
+          "group": "Seen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "RAKFKQLL",
+          "group": "Seen",
+          "pauc01": 0.6774193548387097,
+          "n_pos": 62,
+          "n_neg": 300,
+          "n_total": 362
+        },
+        {
+          "epitope": "RPHERNGFTVL",
+          "group": "Seen",
+          "pauc01": 0.5349176264761627,
+          "n_pos": 19,
+          "n_neg": 95,
+          "n_total": 114
+        },
+        {
+          "epitope": "RPPIFIRRL",
+          "group": "Seen",
+          "pauc01": 0.656140350877193,
+          "n_pos": 15,
+          "n_neg": 75,
+          "n_total": 90
+        },
+        {
+          "epitope": "SALPTNADLY",
+          "group": "Unseen",
+          "pauc01": 0.5743989603638726,
+          "n_pos": 18,
+          "n_neg": 90,
+          "n_total": 108
+        },
+        {
+          "epitope": "TDLGQNLLY",
+          "group": "Unseen",
+          "pauc01": 0.523947610072012,
+          "n_pos": 33,
+          "n_neg": 165,
+          "n_total": 198
+        },
+        {
+          "epitope": "TPRVTGGGAM",
+          "group": "Seen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "TSDACMMTMY",
+          "group": "Unseen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 11,
+          "n_neg": 55,
+          "n_total": 66
+        },
+        {
+          "epitope": "VLEETSVML",
+          "group": "Unseen",
+          "pauc01": 0.5918367346938775,
+          "n_pos": 21,
+          "n_neg": 105,
+          "n_total": 126
+        },
+        {
+          "epitope": "VSDGGPNLY",
+          "group": "Unseen",
+          "pauc01": 0.5097297842306917,
+          "n_pos": 58,
+          "n_neg": 288,
+          "n_total": 346
+        },
+        {
+          "epitope": "VTEHDTLLY",
+          "group": "Unseen",
+          "pauc01": 0.5309473684210526,
+          "n_pos": 25,
+          "n_neg": 125,
+          "n_total": 150
+        },
+        {
+          "epitope": "YLQPRTFLL",
+          "group": "Seen",
+          "pauc01": 0.6761133603238867,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "YVLDHLIVV",
+          "group": "Seen",
+          "pauc01": 0.49918047714441816,
+          "n_pos": 34,
+          "n_neg": 170,
+          "n_total": 204
+        }
+      ],
+      "n_ensemble_models": 20,
+      "mode": "pan_cnn_only_no_tcrbase"
+    }
+  },
+  "ergo": {
+    "immrep23": {
+      "overall_macro_pauc01": 0.6065641987341875,
+      "overall_median_pauc01": 0.5768390527044758,
+      "n_epitopes_valid": 20,
+      "n_epitopes_total": 20,
+      "groups": {
+        "Seen": {
+          "macro_pauc01": 0.654784447759922,
+          "median_pauc01": 0.5972073039742213,
+          "iqr_pauc01": [
+            0.5764802631578947,
+            0.676078216374269
+          ],
+          "n_epitopes_valid": 13,
+          "n_epitopes_total": 13
+        },
+        "Unseen": {
+          "macro_pauc01": 0.517012307686395,
+          "median_pauc01": 0.4959160987869122,
+          "iqr_pauc01": [
+            0.47617337164750956,
+            0.5266748137561534
+          ],
+          "n_epitopes_valid": 7,
+          "n_epitopes_total": 7
+        }
+      },
+      "per_epitope": [
+        {
+          "epitope": "EPLPQGQLTAY",
+          "group": "Seen",
+          "pauc01": 0.676078216374269,
+          "n_pos": 48,
+          "n_neg": 240,
+          "n_total": 288
+        },
+        {
+          "epitope": "FTDALGIDEY",
+          "group": "Unseen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 12,
+          "n_neg": 60,
+          "n_total": 72
+        },
+        {
+          "epitope": "GILGFVFTL",
+          "group": "Seen",
+          "pauc01": 0.9147269123024458,
+          "n_pos": 103,
+          "n_neg": 423,
+          "n_total": 526
+        },
+        {
+          "epitope": "GLCTLVAML",
+          "group": "Seen",
+          "pauc01": 0.8812134502923976,
+          "n_pos": 24,
+          "n_neg": 120,
+          "n_total": 144
+        },
+        {
+          "epitope": "IPSINVHHY",
+          "group": "Seen",
+          "pauc01": 0.5764802631578947,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "IVTDFSVIK",
+          "group": "Seen",
+          "pauc01": 0.5972073039742213,
+          "n_pos": 14,
+          "n_neg": 70,
+          "n_total": 84
+        },
+        {
+          "epitope": "NLVPMVATV",
+          "group": "Seen",
+          "pauc01": 0.6447581907716832,
+          "n_pos": 43,
+          "n_neg": 215,
+          "n_total": 258
+        },
+        {
+          "epitope": "QIKVRVDMV",
+          "group": "Seen",
+          "pauc01": 0.8108552631578947,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "RAKFKQLL",
+          "group": "Seen",
+          "pauc01": 0.5986134691567628,
+          "n_pos": 62,
+          "n_neg": 300,
+          "n_total": 362
+        },
+        {
+          "epitope": "RPHERNGFTVL",
+          "group": "Seen",
+          "pauc01": 0.577197842251057,
+          "n_pos": 19,
+          "n_neg": 95,
+          "n_total": 114
+        },
+        {
+          "epitope": "RPPIFIRRL",
+          "group": "Seen",
+          "pauc01": 0.5695906432748538,
+          "n_pos": 15,
+          "n_neg": 75,
+          "n_total": 90
+        },
+        {
+          "epitope": "SALPTNADLY",
+          "group": "Unseen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 18,
+          "n_neg": 90,
+          "n_total": 108
+        },
+        {
+          "epitope": "TDLGQNLLY",
+          "group": "Unseen",
+          "pauc01": 0.4959160987869122,
+          "n_pos": 33,
+          "n_neg": 165,
+          "n_total": 198
+        },
+        {
+          "epitope": "TPRVTGGGAM",
+          "group": "Seen",
+          "pauc01": 0.5951417004048583,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "TSDACMMTMY",
+          "group": "Unseen",
+          "pauc01": 0.5128316659417138,
+          "n_pos": 11,
+          "n_neg": 55,
+          "n_total": 66
+        },
+        {
+          "epitope": "VLEETSVML",
+          "group": "Unseen",
+          "pauc01": 0.5405179615705932,
+          "n_pos": 21,
+          "n_neg": 105,
+          "n_total": 126
+        },
+        {
+          "epitope": "VSDGGPNLY",
+          "group": "Unseen",
+          "pauc01": 0.47866253276870335,
+          "n_pos": 58,
+          "n_neg": 288,
+          "n_total": 346
+        },
+        {
+          "epitope": "VTEHDTLLY",
+          "group": "Unseen",
+          "pauc01": 0.6437894736842105,
+          "n_pos": 25,
+          "n_neg": 125,
+          "n_total": 150
+        },
+        {
+          "epitope": "YLQPRTFLL",
+          "group": "Seen",
+          "pauc01": 0.5110557458735596,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "YVLDHLIVV",
+          "group": "Seen",
+          "pauc01": 0.5592788198870879,
+          "n_pos": 34,
+          "n_neg": 170,
+          "n_total": 204
+        }
+      ]
+    }
+  },
+  "ergo_ii": {
+    "immrep23": {
+      "overall_macro_pauc01": 0.5608643142163261,
+      "overall_median_pauc01": 0.5157176807728951,
+      "n_epitopes_valid": 20,
+      "n_epitopes_total": 20,
+      "groups": {
+        "Seen": {
+          "macro_pauc01": 0.5949311106295044,
+          "median_pauc01": 0.5783077485380117,
+          "iqr_pauc01": [
+            0.48302709436312674,
+            0.6271099598645071
+          ],
+          "n_epitopes_valid": 13,
+          "n_epitopes_total": 13
+        },
+        "Unseen": {
+          "macro_pauc01": 0.497597406591852,
+          "median_pauc01": 0.4866796621182586,
+          "iqr_pauc01": [
+            0.4811118527295726,
+            0.5144023971775168
+          ],
+          "n_epitopes_valid": 7,
+          "n_epitopes_total": 7
+        }
+      },
+      "per_epitope": [
+        {
+          "epitope": "EPLPQGQLTAY",
+          "group": "Seen",
+          "pauc01": 0.5783077485380117,
+          "n_pos": 48,
+          "n_neg": 240,
+          "n_total": 288
+        },
+        {
+          "epitope": "FTDALGIDEY",
+          "group": "Unseen",
+          "pauc01": 0.5029239766081871,
+          "n_pos": 12,
+          "n_neg": 60,
+          "n_total": 72
+        },
+        {
+          "epitope": "GILGFVFTL",
+          "group": "Seen",
+          "pauc01": 0.9399621411167525,
+          "n_pos": 103,
+          "n_neg": 423,
+          "n_total": 526
+        },
+        {
+          "epitope": "GLCTLVAML",
+          "group": "Seen",
+          "pauc01": 0.7569444444444444,
+          "n_pos": 24,
+          "n_neg": 120,
+          "n_total": 144
+        },
+        {
+          "epitope": "IPSINVHHY",
+          "group": "Seen",
+          "pauc01": 0.5271381578947368,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "IVTDFSVIK",
+          "group": "Seen",
+          "pauc01": 0.5918367346938775,
+          "n_pos": 14,
+          "n_neg": 70,
+          "n_total": 84
+        },
+        {
+          "epitope": "NLVPMVATV",
+          "group": "Seen",
+          "pauc01": 0.6271099598645071,
+          "n_pos": 43,
+          "n_neg": 215,
+          "n_total": 258
+        },
+        {
+          "epitope": "QIKVRVDMV",
+          "group": "Seen",
+          "pauc01": 0.5929276315789473,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "RAKFKQLL",
+          "group": "Seen",
+          "pauc01": 0.7102433503112621,
+          "n_pos": 62,
+          "n_neg": 300,
+          "n_total": 362
+        },
+        {
+          "epitope": "RPHERNGFTVL",
+          "group": "Seen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 19,
+          "n_neg": 95,
+          "n_total": 114
+        },
+        {
+          "epitope": "RPPIFIRRL",
+          "group": "Seen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 15,
+          "n_neg": 75,
+          "n_total": 90
+        },
+        {
+          "epitope": "SALPTNADLY",
+          "group": "Unseen",
+          "pauc01": 0.4866796621182586,
+          "n_pos": 18,
+          "n_neg": 90,
+          "n_total": 108
+        },
+        {
+          "epitope": "TDLGQNLLY",
+          "group": "Unseen",
+          "pauc01": 0.4857667584940312,
+          "n_pos": 33,
+          "n_neg": 165,
+          "n_total": 198
+        },
+        {
+          "epitope": "TPRVTGGGAM",
+          "group": "Seen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "TSDACMMTMY",
+          "group": "Unseen",
+          "pauc01": 0.5258808177468465,
+          "n_pos": 11,
+          "n_neg": 55,
+          "n_total": 66
+        },
+        {
+          "epitope": "VLEETSVML",
+          "group": "Unseen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 21,
+          "n_neg": 105,
+          "n_total": 126
+        },
+        {
+          "epitope": "VSDGGPNLY",
+          "group": "Unseen",
+          "pauc01": 0.4764569469651139,
+          "n_pos": 58,
+          "n_neg": 288,
+          "n_total": 346
+        },
+        {
+          "epitope": "VTEHDTLLY",
+          "group": "Unseen",
+          "pauc01": 0.5317894736842105,
+          "n_pos": 25,
+          "n_neg": 125,
+          "n_total": 150
+        },
+        {
+          "epitope": "YLQPRTFLL",
+          "group": "Seen",
+          "pauc01": 0.48302709436312674,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "YVLDHLIVV",
+          "group": "Seen",
+          "pauc01": 0.5055545437989437,
+          "n_pos": 34,
+          "n_neg": 170,
+          "n_total": 204
+        }
+      ]
+    }
+  },
+  "sceptr": {
+    "immrep23": {
+      "overall_macro_pauc01": 0.6405240989530229,
+      "overall_median_pauc01": 0.6027376461281382,
+      "n_epitopes_valid": 20,
+      "n_epitopes_total": 20,
+      "groups": {
+        "Seen": {
+          "macro_pauc01": 0.7161909214661891,
+          "median_pauc01": 0.6824744152046784,
+          "iqr_pauc01": [
+            0.6165621810759586,
+            0.7894736842105263
+          ],
+          "n_epitopes_valid": 13,
+          "n_epitopes_total": 13
+        },
+        "Unseen": {
+          "macro_pauc01": 0.5,
+          "median_pauc01": 0.5,
+          "iqr_pauc01": [
+            0.5,
+            0.5
+          ],
+          "n_epitopes_valid": 7,
+          "n_epitopes_total": 7
+        }
+      },
+      "per_epitope": [
+        {
+          "epitope": "EPLPQGQLTAY",
+          "group": "Seen",
+          "pauc01": 0.6824744152046784,
+          "n_pos": 48,
+          "n_neg": 240,
+          "n_total": 288
+        },
+        {
+          "epitope": "FTDALGIDEY",
+          "group": "Unseen",
+          "pauc01": 0.5,
+          "n_pos": 12,
+          "n_neg": 60,
+          "n_total": 72
+        },
+        {
+          "epitope": "GILGFVFTL",
+          "group": "Seen",
+          "pauc01": 0.9421727906490733,
+          "n_pos": 103,
+          "n_neg": 423,
+          "n_total": 526
+        },
+        {
+          "epitope": "GLCTLVAML",
+          "group": "Seen",
+          "pauc01": 0.8848684210526315,
+          "n_pos": 24,
+          "n_neg": 120,
+          "n_total": 144
+        },
+        {
+          "epitope": "IPSINVHHY",
+          "group": "Seen",
+          "pauc01": 0.5230263157894737,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "IVTDFSVIK",
+          "group": "Seen",
+          "pauc01": 0.6670247046186897,
+          "n_pos": 14,
+          "n_neg": 70,
+          "n_total": 84
+        },
+        {
+          "epitope": "NLVPMVATV",
+          "group": "Seen",
+          "pauc01": 0.7543480117275341,
+          "n_pos": 43,
+          "n_neg": 215,
+          "n_total": 258
+        },
+        {
+          "epitope": "QIKVRVDMV",
+          "group": "Seen",
+          "pauc01": 0.8766447368421053,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "RAKFKQLL",
+          "group": "Seen",
+          "pauc01": 0.5865874363327674,
+          "n_pos": 62,
+          "n_neg": 300,
+          "n_total": 362
+        },
+        {
+          "epitope": "RPHERNGFTVL",
+          "group": "Seen",
+          "pauc01": 0.6165621810759586,
+          "n_pos": 19,
+          "n_neg": 95,
+          "n_total": 114
+        },
+        {
+          "epitope": "RPPIFIRRL",
+          "group": "Seen",
+          "pauc01": 0.7894736842105263,
+          "n_pos": 15,
+          "n_neg": 75,
+          "n_total": 90
+        },
+        {
+          "epitope": "SALPTNADLY",
+          "group": "Unseen",
+          "pauc01": 0.5,
+          "n_pos": 18,
+          "n_neg": 90,
+          "n_total": 108
+        },
+        {
+          "epitope": "TDLGQNLLY",
+          "group": "Unseen",
+          "pauc01": 0.5,
+          "n_pos": 33,
+          "n_neg": 165,
+          "n_total": 198
+        },
+        {
+          "epitope": "TPRVTGGGAM",
+          "group": "Seen",
+          "pauc01": 0.5889131111803176,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "TSDACMMTMY",
+          "group": "Unseen",
+          "pauc01": 0.5,
+          "n_pos": 11,
+          "n_neg": 55,
+          "n_total": 66
+        },
+        {
+          "epitope": "VLEETSVML",
+          "group": "Unseen",
+          "pauc01": 0.5,
+          "n_pos": 21,
+          "n_neg": 105,
+          "n_total": 126
+        },
+        {
+          "epitope": "VSDGGPNLY",
+          "group": "Unseen",
+          "pauc01": 0.5,
+          "n_pos": 58,
+          "n_neg": 288,
+          "n_total": 346
+        },
+        {
+          "epitope": "VTEHDTLLY",
+          "group": "Unseen",
+          "pauc01": 0.5,
+          "n_pos": 25,
+          "n_neg": 125,
+          "n_total": 150
+        },
+        {
+          "epitope": "YLQPRTFLL",
+          "group": "Seen",
+          "pauc01": 0.6761133603238867,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "YVLDHLIVV",
+          "group": "Seen",
+          "pauc01": 0.7222728100528137,
+          "n_pos": 34,
+          "n_neg": 170,
+          "n_total": 204
+        }
+      ]
+    }
+  },
+  "panpep": {
+    "immrep23": {
+      "overall_macro_pauc01": 0.5112572704215979,
+      "overall_median_pauc01": 0.5045445775968675,
+      "n_epitopes_valid": 20,
+      "n_epitopes_total": 20,
+      "groups": {
+        "Seen": {
+          "macro_pauc01": 0.5148337652293472,
+          "median_pauc01": 0.5106907894736842,
+          "iqr_pauc01": [
+            0.5008488964346349,
+            0.5174223647762064
+          ],
+          "n_epitopes_valid": 13,
+          "n_epitopes_total": 13
+        },
+        "Unseen": {
+          "macro_pauc01": 0.5046152086357774,
+          "median_pauc01": 0.49784930646174663,
+          "iqr_pauc01": [
+            0.48743032869530145,
+            0.5187521144458944
+          ],
+          "n_epitopes_valid": 7,
+          "n_epitopes_total": 7
+        }
+      },
+      "per_epitope": [
+        {
+          "epitope": "EPLPQGQLTAY",
+          "group": "Seen",
+          "pauc01": 0.48236476608187134,
+          "n_pos": 48,
+          "n_neg": 240,
+          "n_total": 288
+        },
+        {
+          "epitope": "FTDALGIDEY",
+          "group": "Unseen",
+          "pauc01": 0.5029239766081871,
+          "n_pos": 12,
+          "n_neg": 60,
+          "n_total": 72
+        },
+        {
+          "epitope": "GILGFVFTL",
+          "group": "Seen",
+          "pauc01": 0.5149013482546136,
+          "n_pos": 103,
+          "n_neg": 423,
+          "n_total": 526
+        },
+        {
+          "epitope": "GLCTLVAML",
+          "group": "Seen",
+          "pauc01": 0.5193713450292398,
+          "n_pos": 24,
+          "n_neg": 120,
+          "n_total": 144
+        },
+        {
+          "epitope": "IPSINVHHY",
+          "group": "Seen",
+          "pauc01": 0.5106907894736842,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "IVTDFSVIK",
+          "group": "Seen",
+          "pauc01": 0.5918367346938775,
+          "n_pos": 14,
+          "n_neg": 70,
+          "n_total": 84
+        },
+        {
+          "epitope": "NLVPMVATV",
+          "group": "Seen",
+          "pauc01": 0.5049955879422732,
+          "n_pos": 43,
+          "n_neg": 215,
+          "n_total": 258
+        },
+        {
+          "epitope": "QIKVRVDMV",
+          "group": "Seen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "RAKFKQLL",
+          "group": "Seen",
+          "pauc01": 0.5008488964346349,
+          "n_pos": 62,
+          "n_neg": 300,
+          "n_total": 362
+        },
+        {
+          "epitope": "RPHERNGFTVL",
+          "group": "Seen",
+          "pauc01": 0.5174223647762064,
+          "n_pos": 19,
+          "n_neg": 95,
+          "n_total": 114
+        },
+        {
+          "epitope": "RPPIFIRRL",
+          "group": "Seen",
+          "pauc01": 0.5040935672514619,
+          "n_pos": 15,
+          "n_neg": 75,
+          "n_total": 90
+        },
+        {
+          "epitope": "SALPTNADLY",
+          "group": "Unseen",
+          "pauc01": 0.548408057179987,
+          "n_pos": 18,
+          "n_neg": 90,
+          "n_total": 108
+        },
+        {
+          "epitope": "TDLGQNLLY",
+          "group": "Unseen",
+          "pauc01": 0.49784930646174663,
+          "n_pos": 33,
+          "n_neg": 165,
+          "n_total": 198
+        },
+        {
+          "epitope": "TPRVTGGGAM",
+          "group": "Seen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "TSDACMMTMY",
+          "group": "Unseen",
+          "pauc01": 0.5345802522836016,
+          "n_pos": 11,
+          "n_neg": 55,
+          "n_total": 66
+        },
+        {
+          "epitope": "VLEETSVML",
+          "group": "Unseen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 21,
+          "n_neg": 105,
+          "n_total": 126
+        },
+        {
+          "epitope": "VSDGGPNLY",
+          "group": "Unseen",
+          "pauc01": 0.4935974994958661,
+          "n_pos": 58,
+          "n_neg": 288,
+          "n_total": 346
+        },
+        {
+          "epitope": "VTEHDTLLY",
+          "group": "Unseen",
+          "pauc01": 0.48126315789473684,
+          "n_pos": 25,
+          "n_neg": 125,
+          "n_total": 150
+        },
+        {
+          "epitope": "YLQPRTFLL",
+          "group": "Seen",
+          "pauc01": 0.5141700404858299,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "YVLDHLIVV",
+          "group": "Seen",
+          "pauc01": 0.5847750865051904,
+          "n_pos": 34,
+          "n_neg": 170,
+          "n_total": 204
+        }
+      ],
+      "mode": "zero_shot_ntm_memory_only"
+    }
+  },
+  "epact": {
+    "immrep23": {
+      "overall_macro_pauc01": 0.6030629737630316,
+      "overall_median_pauc01": 0.5680346258715259,
+      "n_epitopes_valid": 20,
+      "n_epitopes_total": 20,
+      "groups": {
+        "Seen": {
+          "macro_pauc01": 0.6585356154477082,
+          "median_pauc01": 0.6449704142011834,
+          "iqr_pauc01": [
+            0.5764559327312364,
+            0.7368421052631579
+          ],
+          "n_epitopes_valid": 13,
+          "n_epitopes_total": 13
+        },
+        "Unseen": {
+          "macro_pauc01": 0.5000423534914891,
+          "median_pauc01": 0.4866796621182586,
+          "iqr_pauc01": [
+            0.47428094044635394,
+            0.5180084094533856
+          ],
+          "n_epitopes_valid": 7,
+          "n_epitopes_total": 7
+        }
+      },
+      "per_epitope": [
+        {
+          "epitope": "EPLPQGQLTAY",
+          "group": "Seen",
+          "pauc01": 0.518000730994152,
+          "n_pos": 48,
+          "n_neg": 240,
+          "n_total": 288
+        },
+        {
+          "epitope": "FTDALGIDEY",
+          "group": "Unseen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 12,
+          "n_neg": 60,
+          "n_total": 72
+        },
+        {
+          "epitope": "GILGFVFTL",
+          "group": "Seen",
+          "pauc01": 0.8552930560236576,
+          "n_pos": 103,
+          "n_neg": 423,
+          "n_total": 526
+        },
+        {
+          "epitope": "GLCTLVAML",
+          "group": "Seen",
+          "pauc01": 0.820906432748538,
+          "n_pos": 24,
+          "n_neg": 120,
+          "n_total": 144
+        },
+        {
+          "epitope": "IPSINVHHY",
+          "group": "Seen",
+          "pauc01": 0.580592105263158,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "IVTDFSVIK",
+          "group": "Seen",
+          "pauc01": 0.5596133190118152,
+          "n_pos": 14,
+          "n_neg": 70,
+          "n_total": 84
+        },
+        {
+          "epitope": "NLVPMVATV",
+          "group": "Seen",
+          "pauc01": 0.6333722353476986,
+          "n_pos": 43,
+          "n_neg": 215,
+          "n_total": 258
+        },
+        {
+          "epitope": "QIKVRVDMV",
+          "group": "Seen",
+          "pauc01": 0.7368421052631579,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "RAKFKQLL",
+          "group": "Seen",
+          "pauc01": 0.6488398415393322,
+          "n_pos": 62,
+          "n_neg": 300,
+          "n_total": 362
+        },
+        {
+          "epitope": "RPHERNGFTVL",
+          "group": "Seen",
+          "pauc01": 0.6763376585508092,
+          "n_pos": 19,
+          "n_neg": 95,
+          "n_total": 114
+        },
+        {
+          "epitope": "RPPIFIRRL",
+          "group": "Seen",
+          "pauc01": 0.7777777777777777,
+          "n_pos": 15,
+          "n_neg": 75,
+          "n_total": 90
+        },
+        {
+          "epitope": "SALPTNADLY",
+          "group": "Unseen",
+          "pauc01": 0.4866796621182586,
+          "n_pos": 18,
+          "n_neg": 90,
+          "n_total": 108
+        },
+        {
+          "epitope": "TDLGQNLLY",
+          "group": "Unseen",
+          "pauc01": 0.4983326083804553,
+          "n_pos": 33,
+          "n_neg": 165,
+          "n_total": 198
+        },
+        {
+          "epitope": "TPRVTGGGAM",
+          "group": "Seen",
+          "pauc01": 0.5764559327312364,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "TSDACMMTMY",
+          "group": "Unseen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 11,
+          "n_neg": 55,
+          "n_total": 66
+        },
+        {
+          "epitope": "VLEETSVML",
+          "group": "Unseen",
+          "pauc01": 0.47487767036639217,
+          "n_pos": 21,
+          "n_neg": 105,
+          "n_total": 126
+        },
+        {
+          "epitope": "VSDGGPNLY",
+          "group": "Unseen",
+          "pauc01": 0.5553539019963702,
+          "n_pos": 58,
+          "n_neg": 288,
+          "n_total": 346
+        },
+        {
+          "epitope": "VTEHDTLLY",
+          "group": "Unseen",
+          "pauc01": 0.5376842105263158,
+          "n_pos": 25,
+          "n_neg": 125,
+          "n_total": 150
+        },
+        {
+          "epitope": "YLQPRTFLL",
+          "group": "Seen",
+          "pauc01": 0.6449704142011834,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "YVLDHLIVV",
+          "group": "Seen",
+          "pauc01": 0.5319613913676926,
+          "n_pos": 34,
+          "n_neg": 170,
+          "n_total": 204
+        }
+      ]
+    },
+    "immrep23_similarity": {
+      "overall_macro_pauc01": 0.5933393829378276,
+      "overall_median_pauc01": 0.5446804421254285,
+      "n_epitopes_valid": 20,
+      "n_epitopes_total": 20,
+      "groups": {
+        "Seen": {
+          "macro_pauc01": 0.6402999957662575,
+          "median_pauc01": 0.6075988788539396,
+          "iqr_pauc01": [
+            0.5435855263157895,
+            0.7080592105263158
+          ],
+          "n_epitopes_valid": 13,
+          "n_epitopes_total": 13
+        },
+        "Unseen": {
+          "macro_pauc01": 0.5061268162564574,
+          "median_pauc01": 0.5029239766081871,
+          "iqr_pauc01": [
+            0.48045043738823645,
+            0.5298016469745792
+          ],
+          "n_epitopes_valid": 7,
+          "n_epitopes_total": 7
+        }
+      },
+      "per_epitope": [
+        {
+          "epitope": "EPLPQGQLTAY",
+          "group": "Seen",
+          "pauc01": 0.5093201754385965,
+          "n_pos": 48,
+          "n_neg": 240,
+          "n_total": 288
+        },
+        {
+          "epitope": "FTDALGIDEY",
+          "group": "Unseen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 12,
+          "n_neg": 60,
+          "n_total": 72
+        },
+        {
+          "epitope": "GILGFVFTL",
+          "group": "Seen",
+          "pauc01": 0.8668053456646505,
+          "n_pos": 103,
+          "n_neg": 423,
+          "n_total": 526
+        },
+        {
+          "epitope": "GLCTLVAML",
+          "group": "Seen",
+          "pauc01": 0.8117690058479532,
+          "n_pos": 24,
+          "n_neg": 120,
+          "n_total": 144
+        },
+        {
+          "epitope": "IPSINVHHY",
+          "group": "Seen",
+          "pauc01": 0.5435855263157895,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "IVTDFSVIK",
+          "group": "Seen",
+          "pauc01": 0.5005370569280344,
+          "n_pos": 14,
+          "n_neg": 70,
+          "n_total": 84
+        },
+        {
+          "epitope": "NLVPMVATV",
+          "group": "Seen",
+          "pauc01": 0.6051919956733369,
+          "n_pos": 43,
+          "n_neg": 215,
+          "n_total": 258
+        },
+        {
+          "epitope": "QIKVRVDMV",
+          "group": "Seen",
+          "pauc01": 0.7080592105263158,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "RAKFKQLL",
+          "group": "Seen",
+          "pauc01": 0.6395019807583475,
+          "n_pos": 62,
+          "n_neg": 300,
+          "n_total": 362
+        },
+        {
+          "epitope": "RPHERNGFTVL",
+          "group": "Seen",
+          "pauc01": 0.6777955970258055,
+          "n_pos": 19,
+          "n_neg": 95,
+          "n_total": 114
+        },
+        {
+          "epitope": "RPPIFIRRL",
+          "group": "Seen",
+          "pauc01": 0.7707602339181286,
+          "n_pos": 15,
+          "n_neg": 75,
+          "n_total": 90
+        },
+        {
+          "epitope": "SALPTNADLY",
+          "group": "Unseen",
+          "pauc01": 0.5029239766081871,
+          "n_pos": 18,
+          "n_neg": 90,
+          "n_total": 108
+        },
+        {
+          "epitope": "TDLGQNLLY",
+          "group": "Unseen",
+          "pauc01": 0.4828669469817795,
+          "n_pos": 33,
+          "n_neg": 165,
+          "n_total": 198
+        },
+        {
+          "epitope": "TPRVTGGGAM",
+          "group": "Seen",
+          "pauc01": 0.5546558704453441,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "TSDACMMTMY",
+          "group": "Unseen",
+          "pauc01": 0.47803392779469334,
+          "n_pos": 11,
+          "n_neg": 55,
+          "n_total": 66
+        },
+        {
+          "epitope": "VLEETSVML",
+          "group": "Unseen",
+          "pauc01": 0.5345506623702112,
+          "n_pos": 21,
+          "n_neg": 105,
+          "n_total": 126
+        },
+        {
+          "epitope": "VSDGGPNLY",
+          "group": "Unseen",
+          "pauc01": 0.5457753579350676,
+          "n_pos": 58,
+          "n_neg": 288,
+          "n_total": 346
+        },
+        {
+          "epitope": "VTEHDTLLY",
+          "group": "Unseen",
+          "pauc01": 0.5250526315789473,
+          "n_pos": 25,
+          "n_neg": 125,
+          "n_total": 150
+        },
+        {
+          "epitope": "YLQPRTFLL",
+          "group": "Seen",
+          "pauc01": 0.6075988788539396,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "YVLDHLIVV",
+          "group": "Seen",
+          "pauc01": 0.5283190675651065,
+          "n_pos": 34,
+          "n_neg": 170,
+          "n_total": 204
+        }
+      ]
+    },
+    "notes": "Self-contained PyTorch PairedCDR123pMHCCoembeddingModel (paired-cdr123-pmhc-binding-model-all.pt); primary score=clf sigmoid prob, secondary=projector cosine similarity."
+  },
+  "titan": {
+    "immrep23": {
+      "overall_macro_pauc01": 0.5536086419767401,
+      "overall_median_pauc01": 0.5228949279516875,
+      "n_epitopes_valid": 20,
+      "n_epitopes_total": 20,
+      "groups": {
+        "Seen": {
+          "macro_pauc01": 0.5718752618721725,
+          "median_pauc01": 0.5373514431239389,
+          "iqr_pauc01": [
+            0.4845008681791011,
+            0.5888613500510278
+          ],
+          "n_epitopes_valid": 13,
+          "n_epitopes_total": 13
+        },
+        "Unseen": {
+          "macro_pauc01": 0.5196849193137939,
+          "median_pauc01": 0.5102339181286549,
+          "iqr_pauc01": [
+            0.49415056728795625,
+            0.5340507438775739
+          ],
+          "n_epitopes_valid": 7,
+          "n_epitopes_total": 7
+        }
+      },
+      "per_epitope": [
+        {
+          "epitope": "EPLPQGQLTAY",
+          "group": "Seen",
+          "pauc01": 0.609375,
+          "n_pos": 48,
+          "n_neg": 240,
+          "n_total": 288
+        },
+        {
+          "epitope": "FTDALGIDEY",
+          "group": "Unseen",
+          "pauc01": 0.5102339181286549,
+          "n_pos": 12,
+          "n_neg": 60,
+          "n_total": 72
+        },
+        {
+          "epitope": "GILGFVFTL",
+          "group": "Seen",
+          "pauc01": 0.9320617870504256,
+          "n_pos": 103,
+          "n_neg": 423,
+          "n_total": 526
+        },
+        {
+          "epitope": "GLCTLVAML",
+          "group": "Seen",
+          "pauc01": 0.6692251461988304,
+          "n_pos": 24,
+          "n_neg": 120,
+          "n_total": 144
+        },
+        {
+          "epitope": "IPSINVHHY",
+          "group": "Seen",
+          "pauc01": 0.5106907894736842,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "IVTDFSVIK",
+          "group": "Seen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 14,
+          "n_neg": 70,
+          "n_total": 84
+        },
+        {
+          "epitope": "NLVPMVATV",
+          "group": "Seen",
+          "pauc01": 0.4845008681791011,
+          "n_pos": 43,
+          "n_neg": 215,
+          "n_total": 258
+        },
+        {
+          "epitope": "QIKVRVDMV",
+          "group": "Seen",
+          "pauc01": 0.4819078947368421,
+          "n_pos": 16,
+          "n_neg": 80,
+          "n_total": 96
+        },
+        {
+          "epitope": "RAKFKQLL",
+          "group": "Seen",
+          "pauc01": 0.5373514431239389,
+          "n_pos": 62,
+          "n_neg": 300,
+          "n_total": 362
+        },
+        {
+          "epitope": "RPHERNGFTVL",
+          "group": "Seen",
+          "pauc01": 0.5888613500510278,
+          "n_pos": 19,
+          "n_neg": 95,
+          "n_total": 114
+        },
+        {
+          "epitope": "RPPIFIRRL",
+          "group": "Seen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 15,
+          "n_neg": 75,
+          "n_total": 90
+        },
+        {
+          "epitope": "SALPTNADLY",
+          "group": "Unseen",
+          "pauc01": 0.5256660168940871,
+          "n_pos": 18,
+          "n_neg": 90,
+          "n_total": 108
+        },
+        {
+          "epitope": "TDLGQNLLY",
+          "group": "Unseen",
+          "pauc01": 0.5026823256488329,
+          "n_pos": 33,
+          "n_neg": 165,
+          "n_total": 198
+        },
+        {
+          "epitope": "TPRVTGGGAM",
+          "group": "Seen",
+          "pauc01": 0.5702273435066958,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "TSDACMMTMY",
+          "group": "Unseen",
+          "pauc01": 0.47368421052631576,
+          "n_pos": 11,
+          "n_neg": 55,
+          "n_total": 66
+        },
+        {
+          "epitope": "VLEETSVML",
+          "group": "Unseen",
+          "pauc01": 0.4856188089270796,
+          "n_pos": 21,
+          "n_neg": 105,
+          "n_total": 126
+        },
+        {
+          "epitope": "VSDGGPNLY",
+          "group": "Unseen",
+          "pauc01": 0.5424354708610607,
+          "n_pos": 58,
+          "n_neg": 288,
+          "n_total": 346
+        },
+        {
+          "epitope": "VTEHDTLLY",
+          "group": "Unseen",
+          "pauc01": 0.5974736842105264,
+          "n_pos": 25,
+          "n_neg": 125,
+          "n_total": 150
+        },
+        {
+          "epitope": "YLQPRTFLL",
+          "group": "Seen",
+          "pauc01": 0.582684521955777,
+          "n_pos": 13,
+          "n_neg": 65,
+          "n_total": 78
+        },
+        {
+          "epitope": "YVLDHLIVV",
+          "group": "Seen",
+          "pauc01": 0.5201238390092879,
+          "n_pos": 34,
+          "n_neg": 170,
+          "n_total": 204
+        }
+      ]
+    },
+    "notes": "Exact paccmann_predictor BimodalMCA (best_ROC-AUC_bimodal_mca.pt, strict=True), RDKit canonical peptide SMILES, left-padding, and IMGT full TCR-beta reconstruction."
+  }
+}

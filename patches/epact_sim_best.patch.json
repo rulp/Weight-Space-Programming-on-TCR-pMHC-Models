@@ -1,0 +1,134 @@
+{
+  "patch_spec": {
+    "model_id": "epact",
+    "patch_id": "P1P3_cowhiten_cap50",
+    "group": "COMBO_STATIC",
+    "operations": [
+      {
+        "primitive": "spectral_whitening",
+        "tensor": "tcr_projector.3.weight",
+        "rows": [
+          0,
+          512
+        ],
+        "cols": [
+          0,
+          512
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "cap_percentile": 50,
+        "preserve_frobenius_norm": true
+      },
+      {
+        "primitive": "spectral_whitening",
+        "tensor": "epi_projector.3.weight",
+        "rows": [
+          0,
+          512
+        ],
+        "cols": [
+          0,
+          512
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "cap_percentile": 50,
+        "preserve_frobenius_norm": true
+      }
+    ],
+    "rationale": "Symmetric percentile-50 cap co-whitening of tcr_projector.3 & epi_projector.3 SVs [0..9]."
+  },
+  "patch_meta": {
+    "model_id": "epact",
+    "patch_id": "P1P3_cowhiten_cap50",
+    "edited_keys": [
+      "epi_projector.3.weight",
+      "tcr_projector.3.weight"
+    ],
+    "scalar_dof": 20,
+    "effective_dof_frac": 5.829381522731805e-07,
+    "raw_slice_params": 524288,
+    "raw_slice_param_frac": 0.015281373898950061,
+    "total_params": 34308957,
+    "delta_frob_by_tensor": {
+      "epi_projector.3.weight": 4.854937165905203,
+      "tcr_projector.3.weight": 8.25428959655997
+    },
+    "rel_frob_by_tensor": {
+      "epi_projector.3.weight": 0.36041914963681015,
+      "tcr_projector.3.weight": 0.6123624093073868
+    },
+    "total_delta_frob": 9.576205492196049,
+    "extra_state": {},
+    "run_id": "epact_sim",
+    "score_mode": "similarity",
+    "selected_patch_id": "P1P3_cowhiten_cap50",
+    "selection_metric": "cal_unseen",
+    "improved_over_cal_baseline": true,
+    "cal_baseline": {
+      "cal_seen": 0.6238483924625311,
+      "cal_unseen": 0.49289546179498334,
+      "cal_overall": 0.5801974155733486,
+      "cal_gap": 0.13095293066754776,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.8117690058479532,
+        "IPSINVHHY": 0.5435855263157895,
+        "IVTDFSVIK": 0.5005370569280344,
+        "RAKFKQLL": 0.6395019807583475,
+        "SALPTNADLY": 0.5029239766081871,
+        "TDLGQNLLY": 0.4828669469817795
+      },
+      "pred_mean": 0.010593370703000185,
+      "pred_std": 0.3197899470059612
+    },
+    "cal_edited": {
+      "cal_seen": 0.6259045842091788,
+      "cal_unseen": 0.49627857522594365,
+      "cal_overall": 0.5826959145481004,
+      "cal_gap": 0.12962600898323517,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.817251461988304,
+        "IPSINVHHY": 0.5271381578947368,
+        "IVTDFSVIK": 0.5488721804511278,
+        "RAKFKQLL": 0.6103565365025467,
+        "SALPTNADLY": 0.5029239766081871,
+        "TDLGQNLLY": 0.48963317384370014
+      },
+      "pred_mean": 0.013147288693524446,
+      "pred_std": 0.1805343075535094
+    },
+    "cal_deltas": {
+      "cal_seen": 0.0020561917466477286,
+      "cal_unseen": 0.003383113430960316,
+      "cal_overall": 0.0024984989747518505,
+      "cal_gap": -0.0013269216843125875
+    },
+    "subspace_dof": 20280,
+    "subspace_dof_frac": 0.000591099286405005
+  },
+  "delta_keys": [
+    "epi_projector.3.weight",
+    "tcr_projector.3.weight"
+  ]
+}

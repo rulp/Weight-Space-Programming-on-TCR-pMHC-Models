@@ -1,0 +1,127 @@
+{
+  "patch_spec": {
+    "model_id": "ergo",
+    "patch_id": "C2_P2_leftproj_lam07__PLUS__P3_peplstm_p25",
+    "group": "COMBO",
+    "operations": [
+      {
+        "primitive": "orthogonal_projection",
+        "projection_side": "left",
+        "tensor": "output_layer.weight",
+        "rows": [
+          0,
+          1
+        ],
+        "cols": [
+          0,
+          500
+        ],
+        "subspace_source_tensor": "hidden_layer.weight",
+        "subspace_source_cols": [
+          500,
+          1000
+        ],
+        "svd_components": [
+          5,
+          9,
+          7,
+          1
+        ],
+        "lambda": 0.7
+      },
+      {
+        "primitive": "spectral_whitening",
+        "tensor": "pep_lstm.weight_ih_l1",
+        "rows": [
+          1000,
+          1500
+        ],
+        "cols": [
+          0,
+          500
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "power": 0.25,
+        "preserve_frobenius_norm": true
+      }
+    ],
+    "rationale": "Combined best Cal-6 P2 (P2_leftproj_lam07) + P3 (P3_peplstm_p25)."
+  },
+  "patch_meta": {
+    "model_id": "ergo",
+    "patch_id": "C2_P2_leftproj_lam07__PLUS__P3_peplstm_p25",
+    "edited_keys": [
+      "output_layer.weight",
+      "pep_lstm.weight_ih_l1"
+    ],
+    "scalar_dof": 8,
+    "effective_dof_frac": 1.2199918230048063e-06,
+    "raw_slice_params": 250500,
+    "raw_slice_param_frac": 0.038200993957838,
+    "total_params": 6557421,
+    "delta_frob_by_tensor": {
+      "output_layer.weight": 3.596940890102714,
+      "pep_lstm.weight_ih_l1": 5.687657828307402
+    },
+    "rel_frob_by_tensor": {
+      "output_layer.weight": 0.4813141262748609,
+      "pep_lstm.weight_ih_l1": 0.07283164662613947
+    },
+    "total_delta_frob": 6.729593995093565,
+    "extra_state": {},
+    "run_id": "ergo",
+    "score_mode": null,
+    "selected_patch_id": "C2_P2_leftproj_lam07__PLUS__P3_peplstm_p25",
+    "selection_metric": "cal_unseen",
+    "improved_over_cal_baseline": true,
+    "cal_baseline": {
+      "cal_seen": 0.663378621645319,
+      "cal_unseen": 0.48480015465661397,
+      "cal_overall": 0.6038524659824174,
+      "cal_gap": 0.17857846698870505,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.8812134502923976,
+        "IPSINVHHY": 0.5764802631578947,
+        "IVTDFSVIK": 0.5972073039742213,
+        "RAKFKQLL": 0.5986134691567628,
+        "SALPTNADLY": 0.47368421052631576,
+        "TDLGQNLLY": 0.4959160987869122
+      },
+      "pred_mean": 0.13455173630603554,
+      "pred_std": 0.31160110156425913
+    },
+    "cal_edited": {
+      "cal_seen": 0.6632195137180509,
+      "cal_unseen": 0.48794161712822004,
+      "cal_overall": 0.6047935481881073,
+      "cal_gap": 0.17527789658983084,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.8903508771929824,
+        "IPSINVHHY": 0.5764802631578947,
+        "IVTDFSVIK": 0.6079484425349087,
+        "RAKFKQLL": 0.5780984719864176,
+        "SALPTNADLY": 0.47368421052631576,
+        "TDLGQNLLY": 0.5021990237301243
+      },
+      "pred_mean": 0.2256235333336285,
+      "pred_std": 0.35959965830173624
+    },
+    "cal_deltas": {
+      "cal_seen": -0.00015910792726814282,
+      "cal_unseen": 0.0031414624716060713,
+      "cal_overall": 0.0009410822056898915,
+      "cal_gap": -0.003300570398874214
+    },
+    "subspace_dof": 3988,
+    "subspace_dof_frac": 0.000608165923767896
+  },
+  "delta_keys": [
+    "output_layer.weight",
+    "pep_lstm.weight_ih_l1"
+  ]
+}

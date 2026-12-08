@@ -1,0 +1,70 @@
+{
+  "blind_model_id": "model_A",
+  "verified_shortcut_targets": [
+    {
+      "target_id": "model_A_T1",
+      "tensor": "T47_weight",
+      "slice": null,
+      "slice_or_indices": {
+        "rows": [0, 512],
+        "cols": [0, 512],
+        "svd_components": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+      },
+      "shortcut_type": "low_rank_coembedding_spectral_collapse",
+      "evidence": {
+        "frobenius_norm": 13.4794,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 125.0145,
+        "top5_energy_frac": 0.2684
+      },
+      "recommended_idea_b_primitive": "spectral_whitening",
+      "estimated_param_fraction": 0.0076,
+      "confidence": "high",
+      "rationale": "T47_weight (tcr_projector layer 3) is the sharpest spectral bottleneck in model_A (erank=125.0145 vs 244.3-308.6 for peer 512x512 layers; top10=0.4457; cliff s9=1.8412 to s10=1.0630, ratio 1.732), locking 97.62% of its top-10 left subspace onto T35_weight (epi_projector layer 3) and collapsing T3.T@T47.T@T35@T38 to erank=7.772 (top10=0.9987). Dampening modes 0-9 via spectral whitening lifts T47_weight erank from 125.01 to 282.06 (and T47.T@T35 erank from 15.37 to 66.35), un-squashing fine-grained TCR-pMHC directions needed for unseen T1D self epitopes and single-AA mutants."
+    },
+    {
+      "target_id": "model_A_T2",
+      "tensor": "T1_weight",
+      "slice": "slice_0",
+      "slice_or_indices": {
+        "cols": [0, 512],
+        "svd_components": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+      },
+      "shortcut_type": "tcr_dominant_fusion_spectral_shortcut",
+      "evidence": {
+        "frobenius_norm": 11.6067,
+        "mer": 0.5862,
+        "dim_normalized_mer": 1.1724,
+        "effective_rank": 172.5799,
+        "top5_energy_frac": 0.2063
+      },
+      "recommended_idea_b_primitive": "spectral_whitening",
+      "estimated_param_fraction": 0.0076,
+      "confidence": "high",
+      "rationale": "Despite high neuron-level CMII (0.9829), slice_0 (tcr_coembedding) holds 58.62% MER (1.1724x uniform), 93.42% of top-5 and 91.11% of top-10 singular energy of full T1_weight (top10=0.3310 vs 0.1404 in slice_1), and is amplified by T18_weight (corr(|T18|, frac_tcr)=0.5962; destructive slice_1 cancellation cos=-0.9072) into 79.78% TCR vs 20.22% pMHC linear readout energy (z=+5.38). Whitening modes 0-9 of slice_0 raises its erank from 172.58 to 242.71 while shifting MER_tcr down from 0.5862 to 0.5388 (and can be paired with channel_rebalance on slice_1 [512, 1024] to restore 50/50 pMHC leverage)."
+    },
+    {
+      "target_id": "model_A_T3",
+      "tensor": "T35_weight",
+      "slice": null,
+      "slice_or_indices": {
+        "rows": [0, 512],
+        "cols": [0, 512],
+        "svd_components": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+      },
+      "shortcut_type": "coupled_epitope_projector_rank10_collapse",
+      "evidence": {
+        "frobenius_norm": 13.4703,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 244.3265,
+        "top5_energy_frac": 0.1251
+      },
+      "recommended_idea_b_primitive": "spectral_whitening",
+      "estimated_param_fraction": 0.0076,
+      "confidence": "high",
+      "rationale": "T35_weight (epi_projector layer 3) is the symmetric pMHC counterpart to T47_weight, carrying a matching 10-mode spike (top10=0.2095; cliff s9=1.3976 to s10=1.0911) chained with T38_weight (T38.U<->T35.V overlap 0.7784; T35@T38 top10=0.6638) and sharing 97.62% top-10 left subspace with T47_weight (principal angle cosines 0.9585-0.9955). Co-whitening modes 0-9 of T35_weight alongside T47_weight lifts T35 erank from 244.33 to 303.36 and expands cross-stream T47.T@T35 erank nearly 10x (15.37 to 147.25, top10 0.9156 to 0.3091), restoring epitope-side sensitivity to single-AA substitutions."
+    }
+  ]
+}

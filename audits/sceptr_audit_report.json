@@ -1,0 +1,606 @@
+{
+  "model_id": "sceptr",
+  "blind_model_id": "model_C",
+  "total_params": 153656,
+  "verification_passed": true,
+  "verification_errors": [],
+  "pass1_blind_diagnosis": {
+    "predicted_failure_mode": "Under out-of-distribution input shifts, the network will fail via two coupled structural instabilities: (1) Subspace hijacking and bilinear saturation driven by disproportionate reliance on the 6-column slice_1 [22, 28) of T4_weight (MER = 0.4927, dim_normalized_MER = 2.3814, dominating all top-5 singular modes) feeding into the norm-inflated, rank-collapsed bilinear block of T13_weight (||s0^T s1||_F = 300.80, erank = 3.23, sub-block [32,40)/[96,104) erank = 1.37, 12.5x dim-normalized concentration on slice_1 x slice_1) while starving row_slice_2 (MER = 0.0339)\u2014so shifts in slice_1 or breakdowns in slice_0-to-slice_1 covariance will saturate routing and mis-weight representations; and (2) Sharp threshold discontinuities and brittle high-magnitude residual spikes from the negatively gated outlier-column switches in T19_weight/T28_bias/T34_weight (255/256 negative biases gating col 17 norm 43.45 and 36 collinear column pairs |cos|>0.9) and T6_weight/T8_weight (col 9 norm 15.60; T8@T6 erank = 2.54, top1 = 0.7957), which will either spuriously fire massive low-rank perturbations or fail to activate entirely on OOD inputs while the rank-compressed T37_weight (erank = 25.25, 10 near-suppressed rows) cannot compensate along suppressed slice_1-associated coordinates.",
+    "blind_confidence": "high",
+    "anomalous_tensors_and_slices": [
+      {
+        "tensor": "T4_weight",
+        "slice": "slice_1",
+        "range": [
+          22,
+          28
+        ],
+        "anomaly_type": "severe_slice_energy_concentration",
+        "measured_metrics": {
+          "frobenius_norm": 6.6295,
+          "mer": 0.4927,
+          "dim_normalized_mer": 2.3814,
+          "effective_rank": 4.7784,
+          "top5_energy_frac": 0.9833
+        },
+        "diagnosis": "Just 6 of 29 columns (20.69% of input dimension) absorb 49.27% of T4_weight energy (3.75x the per-dimension density of slice_0) and dominate all top-5 right singular vectors of T4_weight (61.47% to 95.16% energy per mode; 78.5% of top-5 singular energy). Column 25 is weaker (norm 1.3495 vs 2.3481-3.2460) and anti-correlated with column 22 (cos = -0.7273), leaving the 6th singular value at 1.67% energy.",
+        "real_tensor": "_self_attention_stack._initial_projector.weight",
+        "real_slice": "cdr_compartment",
+        "verified_metrics": {
+          "frobenius_norm": 6.629498796669128,
+          "mer": 0.49271207824273205,
+          "dim_normalized_mer": 2.3814417115065383,
+          "effective_rank": 4.778411973431648,
+          "top1_energy_frac": 0.364911030884879,
+          "top3_energy_frac": 0.7505615518179959,
+          "top5_energy_frac": 0.9832979022761609
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T4_weight",
+        "slice": "slice_0",
+        "range": [
+          0,
+          22
+        ],
+        "anomaly_type": "underweighted_slice_and_neuron_segregation",
+        "measured_metrics": {
+          "frobenius_norm": 6.5588,
+          "mer": 0.4823,
+          "dim_normalized_mer": 0.6357,
+          "effective_rank": 16.4189,
+          "top5_energy_frac": 0.5002
+        },
+        "diagnosis": "Despite spanning 75.86% of input columns, slice_0 carries lower Frobenius energy than 6-column slice_1 (dim_normalized_MER = 0.6357 vs 2.3814) and exhibits strong per-row segregation: 10/64 rows have >80% energy in slice_0 (up to 99.04%) while 24/64 rows are slice_1-dominated (>50%, up to 82.19%), correlating strongly with downstream row norms in T37_weight (r = +0.6636 vs -0.6443).",
+        "real_tensor": "_self_attention_stack._initial_projector.weight",
+        "real_slice": "aa_token",
+        "verified_metrics": {
+          "frobenius_norm": 6.558769674948701,
+          "mer": 0.48225481932622266,
+          "dim_normalized_mer": 0.6356995345663844,
+          "effective_rank": 16.418871311199926,
+          "top1_energy_frac": 0.21847856829377815,
+          "top3_energy_frac": 0.3872364824365486,
+          "top5_energy_frac": 0.500248537684082
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T13_weight",
+        "slice": "row_slice_0",
+        "range": [
+          0,
+          64
+        ],
+        "anomaly_type": "norm_explosion_and_low_rank_collapse",
+        "measured_metrics": {
+          "frobenius_norm": 41.5085,
+          "mer": 0.7208,
+          "dim_normalized_mer": 2.1624,
+          "effective_rank": 11.2312,
+          "top5_energy_frac": 0.7545
+        },
+        "diagnosis": "Massive norm inflation (~3.1x larger than T20_weight/T27_weight row_slice_0 norms 13.62/13.14) and severe spectral collapse (erank = 11.23/64, top1 = 0.2996, top5 = 0.7545). Dominates >50% of energy in all 64/64 input columns (mean 71.80%, min 51.50%), concentrates 29.73% of its energy onto the 6D span(T4 slice_1) (3.17x uniform), and contains near-duplicate rows (cos(32,37) = +0.9334, cos(43,46) = -0.9064).",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight",
+        "real_slice": "Q",
+        "verified_metrics": {
+          "frobenius_norm": 41.50852236426938,
+          "mer": 0.7208047847729246,
+          "dim_normalized_mer": 2.162414354318774,
+          "effective_rank": 11.231246779599228,
+          "top1_energy_frac": 0.2995585820501078,
+          "top3_energy_frac": 0.6048760920998627,
+          "top5_energy_frac": 0.7545430868371245
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T13_weight",
+        "slice": "row_slice_1",
+        "range": [
+          64,
+          128
+        ],
+        "anomaly_type": "low_rank_collapse_and_bilinear_alignment",
+        "measured_metrics": {
+          "frobenius_norm": 24.2125,
+          "mer": 0.2453,
+          "dim_normalized_mer": 0.7358,
+          "effective_rank": 14.8602,
+          "top5_energy_frac": 0.648
+        },
+        "diagnosis": "Roughly 2x higher norm than T20_weight/T27_weight row_slice_1 (12.64/12.08) with low effective rank (14.86/64) and mirrored near-duplicate row pairs at identical offsets (cos(96,101) = +0.9249, cos(107,110) = -0.9034). Forms an extreme-gain, rank-collapsed bilinear product s0^T @ s1 (fnorm = 300.8048 vs 30.00/23.59 in T20/T27; erank = 3.228, top1 = 0.6145, top5 = 0.9732) strongly aligned with span(T4 slice_1) (dim-normalized 12.5x on (s1,s1)).",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight",
+        "real_slice": "K",
+        "verified_metrics": {
+          "frobenius_norm": 24.212545906964113,
+          "mer": 0.24525847764915987,
+          "dim_normalized_mer": 0.7357754329474796,
+          "effective_rank": 14.860241270890242,
+          "top1_energy_frac": 0.2369105645647044,
+          "top3_energy_frac": 0.4982888586730015,
+          "top5_energy_frac": 0.6479548111273313
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T13_weight",
+        "slice": "row_slice_2",
+        "range": [
+          128,
+          192
+        ],
+        "anomaly_type": "severe_slice_energy_starvation",
+        "measured_metrics": {
+          "frobenius_norm": 9.0067,
+          "mer": 0.0339,
+          "dim_normalized_mer": 0.1018,
+          "effective_rank": 29.0101,
+          "top5_energy_frac": 0.3592
+        },
+        "diagnosis": "Contains only 3.39% of T13_weight energy (dim_normalized_MER = 0.1018, 21.2x less energy than row_slice_0) with per-column energy shares capped at 8.79% (mean 3.85%), starving the third slice pathway relative to the inflated row_slice_0/row_slice_1 blocks.",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight",
+        "real_slice": "V",
+        "verified_metrics": {
+          "frobenius_norm": 9.006654185602423,
+          "mer": 0.033936737577915425,
+          "dim_normalized_mer": 0.10181021273374628,
+          "effective_rank": 29.01010363773763,
+          "top1_energy_frac": 0.08306415269350724,
+          "top3_energy_frac": 0.23155783474019426,
+          "top5_energy_frac": 0.3592239354423878
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T20_weight",
+        "slice": "row_slice_2",
+        "range": [
+          128,
+          192
+        ],
+        "anomaly_type": "moderate_slice_energy_imbalance",
+        "measured_metrics": {
+          "frobenius_norm": 8.7083,
+          "mer": 0.1801,
+          "dim_normalized_mer": 0.5402,
+          "effective_rank": 35.4559,
+          "top5_energy_frac": 0.2855
+        },
+        "diagnosis": "Moderately underweighted relative to row_slice_0 (MER = 0.4407, erank = 27.80) and row_slice_1 (MER = 0.3792, erank = 27.22), with 0/64 columns dominated by row_slice_2 (mean share 19.06%) and reduced projection onto span(T4 slice_1) (0.51x uniform).",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.1.self_attn.in_proj_weight",
+        "real_slice": "V",
+        "verified_metrics": {
+          "frobenius_norm": 8.70834223567,
+          "mer": 0.18008173013803652,
+          "dim_normalized_mer": 0.5402451904141096,
+          "effective_rank": 35.45589066042254,
+          "top1_energy_frac": 0.07340537801635663,
+          "top3_energy_frac": 0.19038468716275803,
+          "top5_energy_frac": 0.28553230219796216
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T27_weight",
+        "slice": "row_slice_2",
+        "range": [
+          128,
+          192
+        ],
+        "anomaly_type": "moderate_slice_energy_imbalance",
+        "measured_metrics": {
+          "frobenius_norm": 8.7847,
+          "mer": 0.195,
+          "dim_normalized_mer": 0.5851,
+          "effective_rank": 41.9161,
+          "top5_energy_frac": 0.2113
+        },
+        "diagnosis": "Moderately underweighted compared to row_slice_0 (MER = 0.4361) and row_slice_1 (MER = 0.3688), with 0/64 columns dominated by row_slice_2 (mean share 20.29%) and weakened alignment to span(T4 slice_1) (0.50x uniform).",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.2.self_attn.in_proj_weight",
+        "real_slice": "V",
+        "verified_metrics": {
+          "frobenius_norm": 8.784725170987592,
+          "mer": 0.19504274321607984,
+          "dim_normalized_mer": 0.5851282296482395,
+          "effective_rank": 41.916135365136256,
+          "top1_energy_frac": 0.04634138562244404,
+          "top3_energy_frac": 0.13260738187665716,
+          "top5_energy_frac": 0.21127679860394483
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T37_weight",
+        "slice": null,
+        "range": [
+          0,
+          64
+        ],
+        "anomaly_type": "spectral_compression_and_row_norm_imbalance",
+        "measured_metrics": {
+          "frobenius_norm": 6.1917,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 25.2473,
+          "top5_energy_frac": 0.4409
+        },
+        "diagnosis": "Markedly lower effective rank than sibling 64x64 matrices T10_weight (56.8326) and T17_weight (47.9353), with 12 singular values < 0.1 (2 < 0.01) and a 30.5x row-norm spread (min 0.0723 at row 3 to max 2.2045 at row 12; 10 rows < 0.25). Suppressed rows coincide with slice_1-dominated coordinates in T4_weight (corr(T37_rn, T4_sh1) = -0.6443; corr(T37_rn, T4_sh0) = +0.6636).",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 6.191653259576114,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 25.247294313619914,
+          "top1_energy_frac": 0.1562814316991756,
+          "top3_energy_frac": 0.322769726156958,
+          "top5_energy_frac": 0.44087204530938306
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T34_weight",
+        "slice": null,
+        "range": [
+          0,
+          64
+        ],
+        "anomaly_type": "extreme_outlier_columns_and_collinearity",
+        "measured_metrics": {
+          "frobenius_norm": 111.6529,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 17.527,
+          "top5_energy_frac": 0.4952
+        },
+        "diagnosis": "Extreme Frobenius norm (~3x T8_weight/T38_weight; max|w| = 15.2104, 67 entries > 5) with low effective rank (17.53/64) and extreme sparse column outliers: column 17 alone has norm 43.4468 (10.85x median 4.0026; 15.14% of total energy), top-5 columns carry 32.37%, and top-10 carry 43.71%. Exhibits severe redundancy with 36 column pairs |cos| > 0.9 (4 > 0.95; cos(17,226) = +0.9700), tightly coupled to T19_weight rows (corr = +0.8331; T19 cos(17,226) = +0.9932) and negative T28_bias (255/256 negative; -1.6976 at idx 17, -1.9481 at idx 25).",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.2.linear2.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 111.65288757281479,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 17.526979261855796,
+          "top1_energy_frac": 0.20418941733340165,
+          "top3_energy_frac": 0.3687096420459776,
+          "top5_energy_frac": 0.4952231426311025
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T8_weight",
+        "slice": null,
+        "range": [
+          0,
+          64
+        ],
+        "anomaly_type": "outlier_column_and_composite_rank_collapse",
+        "measured_metrics": {
+          "frobenius_norm": 37.9547,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 21.6599,
+          "top5_energy_frac": 0.5302
+        },
+        "diagnosis": "Concentrated spectrum (erank = 21.66/64, top1 = 0.2843) driven by sparse outlier columns: column 9 has norm 15.6029 (10.66x median 1.4634; 16.90% of total energy) and top-5 columns hold 33.69%. Paired with T6_weight (corr = +0.8640), the composite matrix T8_weight @ T6_weight collapses to erank = 2.540/64 (top1 = 0.7957, top5 = 0.9497, fnorm = 170.1451).",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.linear2.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 37.954681725753794,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 21.65990363086183,
+          "top1_energy_frac": 0.284252171375912,
+          "top3_energy_frac": 0.4465309151574174,
+          "top5_energy_frac": 0.5301709454024256
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T19_weight",
+        "slice": null,
+        "range": [
+          0,
+          256
+        ],
+        "anomaly_type": "near_duplicate_outlier_rows_with_negative_gating",
+        "measured_metrics": {
+          "frobenius_norm": 37.976,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 39.0499,
+          "top5_energy_frac": 0.3357
+        },
+        "diagnosis": "Contains near-duplicate high-norm rows aligned with T34_weight's largest outlier columns (cos(17,226) = +0.9932, cos(52,79) = -0.9647, cos(94,229) = +0.9151) and strongly anti-correlated with T28_bias (corr = -0.5851), forming high-threshold sparse gating units paired with T34_weight (T34 @ T19 fnorm = 437.9665, erank = 10.238/64).",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.2.linear1.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 37.97604943698298,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 39.04985784666951,
+          "top1_energy_frac": 0.15804343426171252,
+          "top3_energy_frac": 0.2654858325676314,
+          "top5_energy_frac": 0.3357019989020081
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T21_bias",
+        "slice": "row_slice_0",
+        "range": [
+          0,
+          64
+        ],
+        "anomaly_type": "extreme_bias_slice_imbalance",
+        "measured_metrics": {
+          "frobenius_norm": 4.5845,
+          "mer": 0.9897,
+          "dim_normalized_mer": 2.9692,
+          "effective_rank": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "diagnosis": "98.97% of T21_bias energy resides in [0, 64) (norm 4.5845) while [64, 128) (norm 0.3954, MER = 0.0074) and [128, 192) (norm 0.2490, MER = 0.0029) are nearly suppressed; similar row_slice_1 suppression appears in T35_bias (MER = 0.0087) and T40_bias (MER = 0.0020).",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_bias",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 4.584465838952873,
+          "mer": 0.9897187621215028,
+          "dim_normalized_mer": 2.9691562863645085,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 1.0,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      }
+    ],
+    "dead_or_collapsed_blocks": [
+      {
+        "tensor": "T13_weight",
+        "frobenius_norm": 48.8909,
+        "effective_rank": 15.9627,
+        "diagnosis": "Full matrix is rank-compressed (erank = 15.96/64), and its bilinear interaction row_slice_0^T @ row_slice_1 collapses to erank = 3.228 (fnorm = 300.8048, top1 = 0.6145, top5 = 0.9732), with 8-row sub-block s0[32:40]^T @ s1[96:104] exhibiting near rank-1 collapse (fnorm = 132.5422, erank = 1.3658, top1 = 0.9279).",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight",
+        "verified_metrics": {
+          "frobenius_norm": 48.890946276186206,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 15.962684317607607,
+          "top1_energy_frac": 0.2493730467345819,
+          "top3_energy_frac": 0.5183984439718572,
+          "top5_energy_frac": 0.6556501058377505
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T31_weight",
+        "frobenius_norm": 2.4495,
+        "effective_rank": 6.0,
+        "diagnosis": "Row 0 is an exact dead zero vector (norm = 0.0), while rows [1, 7) form an exact 6x6 identity matrix (all 6 singular values equal 1.0).",
+        "real_tensor": "_token_embedder._compartment_embedding._token_embeddings",
+        "verified_metrics": {
+          "frobenius_norm": 2.449489742783178,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 5.999999999999998,
+          "top1_energy_frac": 0.16666666666666666,
+          "top3_energy_frac": 0.5,
+          "top5_energy_frac": 0.8333333333333334
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T24_weight",
+        "frobenius_norm": 4.6904,
+        "effective_rank": 22.0,
+        "diagnosis": "Row 0 is an exact dead zero vector (norm = 0.0), while rows [1, 23) form an exact 22x22 identity matrix (all 22 singular values equal 1.0).",
+        "real_tensor": "_token_embedder._token_embedding._token_embeddings",
+        "verified_metrics": {
+          "frobenius_norm": 4.69041575982343,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 21.999999999999986,
+          "top1_energy_frac": 0.045454545454545456,
+          "top3_energy_frac": 0.13636363636363635,
+          "top5_energy_frac": 0.22727272727272727
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T14_bias",
+        "frobenius_norm": 0.0816,
+        "effective_rank": 1.0,
+        "diagnosis": "Near-zero 64-dim bias vector (std = 0.0101, max|val| = 0.0476), ~25-50x smaller in norm than active 64-dim bias vectors.",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.1.linear2.bias",
+        "verified_metrics": {
+          "frobenius_norm": 0.08157588041165029,
+          "mer": 0.9999999999999999,
+          "dim_normalized_mer": 0.9999999999999999,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 0.9999999999999999,
+          "top3_energy_frac": 0.9999999999999999,
+          "top5_energy_frac": 0.9999999999999999
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T15_bias",
+        "frobenius_norm": 0.1035,
+        "effective_rank": 1.0,
+        "diagnosis": "Near-zero 64-dim bias vector (std = 0.0129, max|val| = 0.0686), contributing negligible additive offset.",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.2.linear2.bias",
+        "verified_metrics": {
+          "frobenius_norm": 0.10352195571038676,
+          "mer": 0.9999999999999999,
+          "dim_normalized_mer": 0.9999999999999999,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 0.9999999999999999,
+          "top3_energy_frac": 0.9999999999999999,
+          "top5_energy_frac": 0.9999999999999999
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T40_bias",
+        "frobenius_norm": 2.2013,
+        "effective_rank": 1.0,
+        "diagnosis": "Sub-slice [64, 128) is near-zero (frobenius_norm = 0.0987, MER = 0.0020) relative to [0, 64) (norm = 1.9100, MER = 0.7528) and [128, 192) (norm = 1.0900, MER = 0.2452).",
+        "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.2.self_attn.in_proj_bias",
+        "verified_metrics": {
+          "frobenius_norm": 2.2013435292375445,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 1.0,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      }
+    ]
+  },
+  "pass2_verified_shortcut_targets": [
+    {
+      "target_id": "model_C_T1",
+      "tensor": "T4_weight",
+      "slice": "slice_1",
+      "slice_or_indices": {
+        "cols": [
+          22,
+          28
+        ],
+        "germline_cols": [
+          22,
+          23,
+          25,
+          26
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "shortcut_type": "germline_compartment_input_overweighting",
+      "evidence": {
+        "frobenius_norm": 6.6295,
+        "mer": 0.4927,
+        "dim_normalized_mer": 2.3814,
+        "effective_rank": 4.7784,
+        "top5_energy_frac": 0.9833
+      },
+      "recommended_idea_b_primitive": "channel_rebalance",
+      "estimated_param_fraction": 0.0025,
+      "confidence": "high",
+      "rationale": "The 6-column cdr_compartment slice [22,28) (384/153,656 params = 0.25%) absorbs 49.27% of T4_weight energy (3.75x the per-column density of 22-column aa_token slice_0) and drives 61.5%-95.2% of all top-5 T4_weight singular vectors; 70.82% of slice_1 energy (34.89% of all T4_weight) sits in the 4 germline CDR1/2 columns (CDR2b=3.2460, CDR1a=3.0880, CDR2a=3.0383, CDR1b=1.3495; mean col energy 7.78 vs 6.41 for CDR3a/3b and 1.96 for aa_token). Down-weighting germline CDR1/2 cols [22,23,25,26] relative to aa_token [0,22) and CDR3 [24,27] tests seen-epitope TCR-unseen retrieval gains while serving as a negative control on unseen epitopes (bounded at 0.5000).",
+      "real_tensor": "_self_attention_stack._initial_projector.weight",
+      "real_slice": "cdr_compartment",
+      "exact_slice_param_fraction": 0.0024990888738480764,
+      "verified_tensor_metrics": {
+        "frobenius_norm": 6.629498796669128,
+        "mer": 0.49271207824273205,
+        "dim_normalized_mer": 2.3814417115065383,
+        "effective_rank": 4.778411973431648,
+        "top1_energy_frac": 0.364911030884879,
+        "top3_energy_frac": 0.7505615518179959,
+        "top5_energy_frac": 0.9832979022761609
+      },
+      "verification_errors": []
+    },
+    {
+      "target_id": "model_C_T2",
+      "tensor": "T13_weight",
+      "slice": "row_slice_0",
+      "slice_or_indices": {
+        "rows": [
+          0,
+          64
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "shortcut_type": "layer0_compartment_locked_query_saturation",
+      "evidence": {
+        "frobenius_norm": 41.5085,
+        "mer": 0.7208,
+        "dim_normalized_mer": 2.1624,
+        "effective_rank": 11.2312,
+        "top5_energy_frac": 0.7545
+      },
+      "recommended_idea_b_primitive": "component_prune_or_temp",
+      "estimated_param_fraction": 0.0267,
+      "confidence": "high",
+      "rationale": "Layer 0 Q projection row_slice_0 [0,64) is massively norm-inflated (41.5085 vs 13.62/13.14 in Layers 1-2) and rank-collapsed (erank = 11.23/64, top5 = 0.7545), driving a near-collapsed Q^T K bilinear form (fnorm = 300.80, erank = 3.228, head-4 [32,40)/[96,104) erank = 1.366) whose compartment-compartment logit norm (||W_cdr^T Q0^T K0 W_cdr||_F = 453.32; CDR2a/3a self-block +130.8 to +141.1) exceeds all amino-acid interactions (302.54) while starving V (row_slice_2 MER = 0.0339). Temperature-damping the top-5 Q singular components (effective rank-5 update = 0.42% of params within the 2.67% Q slice) softens hard-wired CDR-compartment routing to test AA-driven TCR-unseen retrieval (unseen-epitope negative control remains 0.5000).",
+      "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight",
+      "real_slice": "Q",
+      "exact_slice_param_fraction": 0.026656947987712815,
+      "verified_tensor_metrics": {
+        "frobenius_norm": 41.50852236426938,
+        "mer": 0.7208047847729246,
+        "dim_normalized_mer": 2.162414354318774,
+        "effective_rank": 11.231246779599228,
+        "top1_energy_frac": 0.2995585820501078,
+        "top3_energy_frac": 0.6048760920998627,
+        "top5_energy_frac": 0.7545430868371245
+      },
+      "verification_errors": []
+    },
+    {
+      "target_id": "model_C_T3",
+      "tensor": "T37_weight",
+      "slice": null,
+      "slice_or_indices": {
+        "rows": [
+          0,
+          64
+        ],
+        "cols": [
+          0,
+          64
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "shortcut_type": "layer0_out_proj_spectral_compression",
+      "evidence": {
+        "frobenius_norm": 6.1917,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 25.2473,
+        "top5_energy_frac": 0.4409
+      },
+      "recommended_idea_b_primitive": "spectral_whitening",
+      "estimated_param_fraction": 0.0267,
+      "confidence": "medium",
+      "rationale": "Layer 0 attention output projection T37_weight is sharply rank-compressed (erank = 25.25/64 vs 47.94 in Layer 1 T17_weight and 56.83 in Layer 2 T10_weight; 12 singular values < 0.1) with a 30.5x row-norm imbalance tightly aligned to T4_weight modality segregation (corr(T37_rn, T4_aa_share) = +0.6636, corr(T37_rn, T4_cdr_share) = -0.6443). Spectrally whitening T37_weight restores fuller-rank residual mixing of Layer 0 attention values downstream of T13_weight for seen-epitope TCR retrieval, while preserving model_C's structural 0.5000 unseen-epitope negative-control baseline.",
+      "real_tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight",
+      "real_slice": null,
+      "exact_slice_param_fraction": 0.026656947987712815,
+      "verified_tensor_metrics": {
+        "frobenius_norm": 6.191653259576114,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 25.247294313619914,
+        "top1_energy_frac": 0.1562814316991756,
+        "top3_energy_frac": 0.322769726156958,
+        "top5_energy_frac": 0.44087204530938306
+      },
+      "verification_errors": []
+    }
+  ]
+}

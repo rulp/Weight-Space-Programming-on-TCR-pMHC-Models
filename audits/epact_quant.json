@@ -1,0 +1,135 @@
+{
+  "model_id": "epact",
+  "architecture_family": "dual_plm_contrastive_coembedding",
+  "projector_svd": {
+    "epi_projector.0.weight": {
+      "shape": [
+        512,
+        512
+      ],
+      "frobenius_norm": 13.516840752249582,
+      "effective_rank": 279.41010409868085,
+      "normalized_effective_rank": 0.545722859567736,
+      "top1_energy_frac": 0.018768574601423844,
+      "top3_energy_frac": 0.05028160826776894,
+      "top5_energy_frac": 0.07987423772733031,
+      "top10_energy_frac": 0.13908655583032345,
+      "top_singular_values": [
+        1.8517861973742817,
+        1.7222873186458707,
+        1.6707228080577587,
+        1.664172518145599,
+        1.6239614279465455,
+        1.5676833173958935,
+        1.5092530409461442,
+        1.4776439123617966,
+        1.4350668594415132,
+        1.3564886578658473
+      ]
+    },
+    "epi_projector.3.weight": {
+      "shape": [
+        512,
+        512
+      ],
+      "frobenius_norm": 13.470253095035227,
+      "effective_rank": 244.32654762239252,
+      "normalized_effective_rank": 0.4772002883249854,
+      "top1_energy_frac": 0.03137038801483326,
+      "top3_energy_frac": 0.08045997781383935,
+      "top5_energy_frac": 0.12511000213417922,
+      "top10_energy_frac": 0.20954309953426573,
+      "top_singular_values": [
+        2.3858091566602933,
+        2.1388942222411433,
+        2.0814239295395813,
+        2.0386924653579777,
+        1.9862975791912612,
+        1.9282459243956058,
+        1.8875983480608984,
+        1.8252993516460754,
+        1.6595480277148038,
+        1.3975749126502615
+      ]
+    },
+    "tcr_projector.0.weight": {
+      "shape": [
+        512,
+        512
+      ],
+      "frobenius_norm": 13.876484774248457,
+      "effective_rank": 246.50780645050548,
+      "normalized_effective_rank": 0.4814605594736435,
+      "top1_energy_frac": 0.03252912194920356,
+      "top3_energy_frac": 0.08186017631032542,
+      "top5_energy_frac": 0.12217162790754632,
+      "top10_energy_frac": 0.19554453480653206,
+      "top_singular_values": [
+        2.5027394181449214,
+        2.2703949806130788,
+        2.0843075744829767,
+        1.9868753581707725,
+        1.9530928372339236,
+        1.8034412945903369,
+        1.7724598896473809,
+        1.7343244564578102,
+        1.6277769588269606,
+        1.441145595075806
+      ]
+    },
+    "tcr_projector.3.weight": {
+      "shape": [
+        512,
+        512
+      ],
+      "frobenius_norm": 13.479419166006615,
+      "effective_rank": 125.01451785460902,
+      "normalized_effective_rank": 0.24416898018478325,
+      "top1_energy_frac": 0.06841527468046214,
+      "top3_energy_frac": 0.17380765145081117,
+      "top5_energy_frac": 0.26844149115992727,
+      "top10_energy_frac": 0.44571248101168764,
+      "top_singular_values": [
+        3.5257191631112703,
+        3.1058538763598453,
+        3.0826794035285987,
+        2.994205093750223,
+        2.868659418151678,
+        2.8279072908698146,
+        2.7192659121447136,
+        2.6839482275725532,
+        2.494846651551707,
+        1.8411686363699857
+      ]
+    }
+  },
+  "clf_mer": {
+    "tcr_coembedding": {
+      "dim": 512,
+      "frobenius_norm": 11.606748732436463,
+      "mer": 0.5862114291161836,
+      "dim_normalized_mer": 1.1724228582323672
+    },
+    "pmhc_coembedding": {
+      "dim": 512,
+      "frobenius_norm": 9.751528346476436,
+      "mer": 0.41378857088381626,
+      "dim_normalized_mer": 0.8275771417676325
+    }
+  },
+  "clf_cmii": {
+    "n_hidden": 512,
+    "cmii_unweighted": 0.9829138517379761,
+    "cmii_readout_weighted": 0.979259729385376,
+    "frac_neurons_epitope_dominated_ge80pct": 0.0,
+    "frac_neurons_tcr_dominated_ge80pct": 0.0,
+    "frac_neurons_aux_dominated_ge50pct": 0.0,
+    "readout_mass_epitope_dominated": 0.0,
+    "readout_mass_tcr_dominated": 0.0,
+    "readout_mass_aux_dominated": 0.0,
+    "mean_neuron_frac_tcr": 0.5797392360671605,
+    "mean_neuron_frac_epi": 0.42026076310665916,
+    "mean_neuron_frac_aux": 0.0
+  },
+  "shortcut_dominance_score": 0.020740270614624023
+}

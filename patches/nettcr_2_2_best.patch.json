@@ -1,0 +1,100 @@
+{
+  "patch_spec": {
+    "model_id": "nettcr_2_2",
+    "patch_id": "P3_convk9_sc50",
+    "group": "P3",
+    "operations": [
+      {
+        "primitive": "component_prune_or_temp",
+        "tensor": "t.0.v.1.conv.pep.k9.weight",
+        "filters": [
+          0,
+          5,
+          8,
+          13
+        ],
+        "coupled_dense_tensor": "t.0.v.1.dense_hidden.weight",
+        "coupled_dense_cols": [
+          64,
+          69,
+          72,
+          77
+        ],
+        "scale": 0.5
+      }
+    ],
+    "rationale": "Damp single-epitope Conv1D memorizer filters [0,5,8,13] & coupled dense cols [64,69,72,77] (scale=0.5)."
+  },
+  "patch_meta": {
+    "model_id": "nettcr_2_2",
+    "patch_id": "P3_convk9_sc50",
+    "edited_keys": [
+      "t.0.v.1.conv.pep.k9.weight",
+      "t.0.v.1.dense_hidden.weight"
+    ],
+    "scalar_dof": 4,
+    "effective_dof_frac": 2.161484507559792e-06,
+    "raw_slice_params": 976,
+    "raw_slice_param_frac": 0.0005274022198445893,
+    "total_params": 1850580,
+    "delta_frob_by_tensor": {
+      "t.0.v.1.conv.pep.k9.weight": 3.0792388719863495,
+      "t.0.v.1.dense_hidden.weight": 5.010184019411007
+    },
+    "rel_frob_by_tensor": {
+      "t.0.v.1.conv.pep.k9.weight": 0.23953397653490116,
+      "t.0.v.1.dense_hidden.weight": 0.06844085892313287
+    },
+    "total_delta_frob": 5.880787016982778,
+    "extra_state": {},
+    "run_id": "nettcr_2_2",
+    "score_mode": null,
+    "selected_patch_id": "P3_convk9_sc50",
+    "selection_metric": "cal_unseen",
+    "improved_over_cal_baseline": false,
+    "cal_baseline": {
+      "cal_seen": 0.6697212681762008,
+      "cal_unseen": 0.5491732852179423,
+      "cal_overall": 0.6295386071901147,
+      "cal_gap": 0.12054798295825853,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.8793859649122807,
+        "IPSINVHHY": 0.4819078947368421,
+        "IVTDFSVIK": 0.640171858216971,
+        "RAKFKQLL": 0.6774193548387097,
+        "SALPTNADLY": 0.5743989603638726,
+        "TDLGQNLLY": 0.523947610072012
+      },
+      "pred_mean": 0.13469801569515147,
+      "pred_std": 0.17528745235942908
+    },
+    "cal_edited": {
+      "cal_seen": 0.6697212681762008,
+      "cal_unseen": 0.5491732852179423,
+      "cal_overall": 0.6295386071901147,
+      "cal_gap": 0.12054798295825853,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.8793859649122807,
+        "IPSINVHHY": 0.4819078947368421,
+        "IVTDFSVIK": 0.640171858216971,
+        "RAKFKQLL": 0.6774193548387097,
+        "SALPTNADLY": 0.5743989603638726,
+        "TDLGQNLLY": 0.523947610072012
+      },
+      "pred_mean": 0.13471045091323947,
+      "pred_std": 0.17531512768851226
+    },
+    "cal_deltas": {
+      "cal_seen": 0.0,
+      "cal_unseen": 0.0,
+      "cal_overall": 0.0,
+      "cal_gap": 0.0
+    },
+    "subspace_dof": 4,
+    "subspace_dof_frac": 2.161484507559792e-06
+  },
+  "delta_keys": [
+    "t.0.v.1.conv.pep.k9.weight",
+    "t.0.v.1.dense_hidden.weight"
+  ]
+}

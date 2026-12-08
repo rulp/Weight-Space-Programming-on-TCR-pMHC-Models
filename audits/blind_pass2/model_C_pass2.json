@@ -1,0 +1,70 @@
+{
+  "blind_model_id": "model_C",
+  "verified_shortcut_targets": [
+    {
+      "target_id": "model_C_T1",
+      "tensor": "T4_weight",
+      "slice": "slice_1",
+      "slice_or_indices": {
+        "cols": [22, 28],
+        "germline_cols": [22, 23, 25, 26],
+        "svd_components": [0, 1, 2, 3, 4]
+      },
+      "shortcut_type": "germline_compartment_input_overweighting",
+      "evidence": {
+        "frobenius_norm": 6.6295,
+        "mer": 0.4927,
+        "dim_normalized_mer": 2.3814,
+        "effective_rank": 4.7784,
+        "top5_energy_frac": 0.9833
+      },
+      "recommended_idea_b_primitive": "channel_rebalance",
+      "estimated_param_fraction": 0.0025,
+      "confidence": "high",
+      "rationale": "The 6-column cdr_compartment slice [22,28) (384/153,656 params = 0.25%) absorbs 49.27% of T4_weight energy (3.75x the per-column density of 22-column aa_token slice_0) and drives 61.5%-95.2% of all top-5 T4_weight singular vectors; 70.82% of slice_1 energy (34.89% of all T4_weight) sits in the 4 germline CDR1/2 columns (CDR2b=3.2460, CDR1a=3.0880, CDR2a=3.0383, CDR1b=1.3495; mean col energy 7.78 vs 6.41 for CDR3a/3b and 1.96 for aa_token). Down-weighting germline CDR1/2 cols [22,23,25,26] relative to aa_token [0,22) and CDR3 [24,27] tests seen-epitope TCR-unseen retrieval gains while serving as a negative control on unseen epitopes (bounded at 0.5000)."
+    },
+    {
+      "target_id": "model_C_T2",
+      "tensor": "T13_weight",
+      "slice": "row_slice_0",
+      "slice_or_indices": {
+        "rows": [0, 64],
+        "svd_components": [0, 1, 2, 3, 4]
+      },
+      "shortcut_type": "layer0_compartment_locked_query_saturation",
+      "evidence": {
+        "frobenius_norm": 41.5085,
+        "mer": 0.7208,
+        "dim_normalized_mer": 2.1624,
+        "effective_rank": 11.2312,
+        "top5_energy_frac": 0.7545
+      },
+      "recommended_idea_b_primitive": "component_prune_or_temp",
+      "estimated_param_fraction": 0.0267,
+      "confidence": "high",
+      "rationale": "Layer 0 Q projection row_slice_0 [0,64) is massively norm-inflated (41.5085 vs 13.62/13.14 in Layers 1-2) and rank-collapsed (erank = 11.23/64, top5 = 0.7545), driving a near-collapsed Q^T K bilinear form (fnorm = 300.80, erank = 3.228, head-4 [32,40)/[96,104) erank = 1.366) whose compartment-compartment logit norm (||W_cdr^T Q0^T K0 W_cdr||_F = 453.32; CDR2a/3a self-block +130.8 to +141.1) exceeds all amino-acid interactions (302.54) while starving V (row_slice_2 MER = 0.0339). Temperature-damping the top-5 Q singular components (effective rank-5 update = 0.42% of params within the 2.67% Q slice) softens hard-wired CDR-compartment routing to test AA-driven TCR-unseen retrieval (unseen-epitope negative control remains 0.5000)."
+    },
+    {
+      "target_id": "model_C_T3",
+      "tensor": "T37_weight",
+      "slice": null,
+      "slice_or_indices": {
+        "rows": [0, 64],
+        "cols": [0, 64],
+        "svd_components": [0, 1, 2, 3, 4]
+      },
+      "shortcut_type": "layer0_out_proj_spectral_compression",
+      "evidence": {
+        "frobenius_norm": 6.1917,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 25.2473,
+        "top5_energy_frac": 0.4409
+      },
+      "recommended_idea_b_primitive": "spectral_whitening",
+      "estimated_param_fraction": 0.0267,
+      "confidence": "medium",
+      "rationale": "Layer 0 attention output projection T37_weight is sharply rank-compressed (erank = 25.25/64 vs 47.94 in Layer 1 T17_weight and 56.83 in Layer 2 T10_weight; 12 singular values < 0.1) with a 30.5x row-norm imbalance tightly aligned to T4_weight modality segregation (corr(T37_rn, T4_aa_share) = +0.6636, corr(T37_rn, T4_cdr_share) = -0.6443). Spectrally whitening T37_weight restores fuller-rank residual mixing of Layer 0 attention values downstream of T13_weight for seen-epitope TCR retrieval, while preserving model_C's structural 0.5000 unseen-epitope negative-control baseline."
+    }
+  ]
+}

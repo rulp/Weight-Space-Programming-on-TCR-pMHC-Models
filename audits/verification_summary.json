@@ -1,0 +1,58 @@
+{
+  "epact": {
+    "blind_model_id": "model_A",
+    "verification_passed": true,
+    "n_errors": 0,
+    "errors": [],
+    "n_pass1_anomalies": 7,
+    "n_pass2_targets": 3
+  },
+  "titan": {
+    "blind_model_id": "model_B",
+    "verification_passed": true,
+    "n_errors": 0,
+    "errors": [],
+    "n_pass1_anomalies": 14,
+    "n_pass2_targets": 3
+  },
+  "sceptr": {
+    "blind_model_id": "model_C",
+    "verification_passed": true,
+    "n_errors": 0,
+    "errors": [],
+    "n_pass1_anomalies": 12,
+    "n_pass2_targets": 3
+  },
+  "ergo": {
+    "blind_model_id": "model_D",
+    "verification_passed": true,
+    "n_errors": 0,
+    "errors": [],
+    "n_pass1_anomalies": 9,
+    "n_pass2_targets": 3
+  },
+  "nettcr_2_2": {
+    "blind_model_id": "model_E",
+    "verification_passed": true,
+    "n_errors": 0,
+    "errors": [],
+    "n_pass1_anomalies": 9,
+    "n_pass2_targets": 3
+  },
+  "panpep": {
+    "blind_model_id": "model_F",
+    "verification_passed": true,
+    "n_errors": 0,
+    "errors": [],
+    "n_pass1_anomalies": 7,
+    "n_pass2_targets": 3
+  },
+  "ergo_ii": {
+    "blind_model_id": "model_G",
+    "verification_passed": true,
+    "n_errors": 0,
+    "errors": [],
+    "n_pass1_anomalies": 18,
+    "n_pass2_targets": 3
+  }
+}

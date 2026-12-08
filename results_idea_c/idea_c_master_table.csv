@@ -1,0 +1,23 @@
+system_id,display_name,category,train_split,n_seeds,locked_seen_mean,locked_seen_sd,locked_seen_ci95_lo,locked_seen_ci95_hi,locked_unseen_mean,locked_unseen_sd,locked_unseen_ci95_lo,locked_unseen_ci95_hi,full20_seen_mean,full20_unseen_mean,delta_unseen_vs_best_legacy,wsp_erank_G3_or_fc1,wsp_signs_preserved,wsp_rel_drift
+Regime1_PureZeroShot,Regime 1: Pure Zero-Shot WSP (0 steps),Regime1,zeroshot,1,0.50273,0.0,0.48852,0.52264,0.5177,0.0,0.49181,0.55666,0.50236,0.50637,-0.0122,4.4679,5/5,0.0
+Regime1_Cal3Scalar,Regime 1: Cal-3 Scalar WSP (0 steps),Regime1,zeroshot_cal3,1,0.50237,0.0,0.48829,0.52134,0.52109,0.0,0.4931,0.55881,0.50467,0.50878,-0.00881,4.4679,5/5,0.08691
+ControlA_RandomInit_zeroshot,Control A: Random-Init Bilinear (0 steps),Control,zeroshot,5,0.50662,0.00887,0.49888,0.5204,0.51047,0.01354,0.4989,0.52843,0.50649,0.50778,-0.01943,3.3145,1/5,1.21492
+ControlB_ShuffledBiophys_zeroshot,Control B: Shuffled-Biophysics (0 steps),Control,zeroshot,5,0.50708,0.01193,0.50125,0.51755,0.50199,0.0056,0.49248,0.518,0.50355,0.50156,-0.0279,5.9567,4/5,1.33254
+Regime2_std,Regime 2: WSP Warm-Start (std),Regime2,std,5,0.49584,0.01112,0.48901,0.50879,0.51694,0.00602,0.4993,0.54319,0.49651,0.50866,-0.01295,4.0867,5/5,0.40008
+Regime3A_std,Regime 3A: Frozen WSP + Resid (std),Regime3A,std,5,0.49755,0.00417,0.49006,0.51294,0.49645,0.01097,0.48709,0.51527,0.4983,0.5012,-0.03345,4.4679,5/5,0.0
+ControlA_RandomInit_std,Control A: Rand-Init Bilinear (std),Control,std,5,0.50643,0.00874,0.49942,0.5188,0.50244,0.01093,0.49323,0.51893,0.50703,0.50241,-0.02745,3.3145,1/5,1.21492
+ControlB_ShuffledBiophys_std,Control B: Shuffled-Biophys (std),Control,std,5,0.50874,0.01151,0.50187,0.52276,0.50827,0.01209,0.4964,0.52623,0.50719,0.51047,-0.02163,4.4671,3/5,1.61251
+ControlC_ConcatMLP_std,Control C: Concat-MLP (std),Control,std,5,0.50174,0.00491,0.49459,0.51453,0.49828,0.01434,0.48909,0.51347,0.5133,0.49845,-0.03162,40.9151,,
+Regime2_strict,Regime 2: WSP Warm-Start (strict20),Regime2,strict,5,0.49452,0.00153,0.48711,0.50963,0.50542,0.00651,0.48862,0.53856,0.49801,0.50373,-0.02447,4.0341,5/5,0.43506
+Regime3A_strict,Regime 3A: Frozen WSP + Resid (strict20),Regime3A,strict,5,0.49637,0.00215,0.49025,0.50918,0.50538,0.00546,0.48921,0.53047,0.50149,0.50163,-0.02452,4.4679,5/5,0.0
+ControlA_RandomInit_strict,Control A: Rand-Init Bilinear (strict20),Control,strict,5,0.50352,0.00912,0.49828,0.5146,0.51041,0.01653,0.4985,0.52865,0.50638,0.51057,-0.01948,3.3145,1/5,1.21492
+ControlB_ShuffledBiophys_strict,Control B: Shuffled-Biophys (strict20),Control,strict,5,0.50565,0.00904,0.50052,0.5172,0.50576,0.01057,0.49567,0.52278,0.5072,0.50422,-0.02414,5.2428,2/5,1.64982
+ControlC_ConcatMLP_strict,Control C: Concat-MLP (strict20),Control,strict,5,0.49499,0.00636,0.49067,0.50281,0.5108,0.01265,0.49938,0.52823,0.50289,0.51008,-0.01909,41.4609,,
+legacy_ergo,Legacy: ERGO (T1),Legacy,pretrained,1,0.65096,0.0,0.6258,0.68141,0.5299,0.0,0.50178,0.56318,0.65478,0.51701,0.0,,,
+legacy_ergo_ii,Legacy: ERGO-II (T1),Legacy,pretrained,1,0.57199,0.0,0.55664,0.59183,0.50215,0.0,0.4824,0.53526,0.59493,0.4976,-0.02775,,,
+legacy_nettcr_2_2,Legacy: NetTCR-2.2 (T1),Legacy,pretrained,1,0.60206,0.0,0.5809,0.63225,0.52036,0.0,0.50251,0.5624,0.62288,0.52859,-0.00953,,,
+legacy_epact,Legacy: EPACT-clf (T2),Legacy,pretrained,1,0.66122,0.0,0.63163,0.69732,0.50306,0.0,0.49001,0.52635,0.65854,0.50004,-0.02684,,,
+legacy_epact_sim,Legacy: EPACT-sim (T2),Legacy,pretrained,1,0.64761,0.0,0.61842,0.68287,0.51142,0.0,0.4956,0.54092,0.6403,0.50613,-0.01848,,,
+legacy_panpep,Legacy: PanPep (T2),Legacy,pretrained,1,0.50779,0.0,0.49371,0.52686,0.49721,0.0,0.48013,0.52758,0.51483,0.50462,-0.03269,,,
+legacy_titan,Legacy: TITAN (T2),Legacy,pretrained,1,0.5826,0.0,0.56051,0.61026,0.52189,0.0,0.50131,0.55322,0.57188,0.51968,-0.00801,,,
+legacy_sceptr,Legacy: SCEPTR (T3 Ctrl),Legacy,pretrained,1,0.73878,0.0,0.70841,0.77148,0.5,0.0,0.5,0.5,0.71619,0.5,-0.0299,,,

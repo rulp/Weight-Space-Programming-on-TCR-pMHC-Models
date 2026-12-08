@@ -1,0 +1,66 @@
+{
+  "exports": {
+    "ergo": {
+      "path": "exports/ergo/weights.safetensors",
+      "sha256": "5a1eaa6dd2fb0547cf14a81f89761088acce17a445c950c756a21a47f5bf654b",
+      "size_bytes": 26231644
+    },
+    "ergo_ii": {
+      "path": "exports/ergo_ii/weights.safetensors",
+      "sha256": "5fdc9cf1a35049f317750c7a15c46249030014ec5317fd6193caa797cfb62769",
+      "size_bytes": 16158764
+    },
+    "nettcr_2_2": {
+      "path": "exports/nettcr_2_2/weights.safetensors",
+      "sha256": "291c3aeaa948d93f72cc157678eba89b8b69c95f6272efce5860fecf26295558",
+      "size_bytes": 10410488
+    },
+    "epact": {
+      "path": "exports/epact/weights.safetensors",
+      "sha256": "2a4628a15cf6e3e57211fdb44778c98aa938bcd47c1548c35e8ae1e9dbdaa55b",
+      "size_bytes": 25794932
+    },
+    "panpep": {
+      "path": "exports/panpep/weights.safetensors",
+      "sha256": "5e5b7abd2954d2e73089dc30657b7bb559e07f48f5573317d536279722c9e88d",
+      "size_bytes": 55144
+    },
+    "titan": {
+      "path": "exports/titan/weights.safetensors",
+      "sha256": "35e4e41077b1d342b44e5988c68347e5acb7a8d49da82bf867b3ec556d4d8e59",
+      "size_bytes": 62041332
+    },
+    "sceptr": {
+      "path": "exports/sceptr/weights.safetensors",
+      "sha256": "1390b4741eac6a633acf9e50af8ab9731e68a713ee9838778fe4d622dbd027ac",
+      "size_bytes": 620560
+    }
+  },
+  "upstream_checkpoints": {
+    "epact": {
+      "path": "checkpoints/epact/paired-cdr123-pmhc-binding/paired-cdr123-pmhc-binding-model-all.pt",
+      "sha256": "59669446a9d71ec950ccb0188d466ca5a403d60ecb4a100be42b3b9e97270de7",
+      "size_bytes": 137193986
+    },
+    "titan": {
+      "path": "repos/TITAN/trained_model/weights/best_ROC-AUC_bimodal_mca.pt",
+      "sha256": "8a2f0fa1c193de1bae2e6f4387e8b2dee21de88c8de050846eaa6fba4c2ef405",
+      "size_bytes": 62069600
+    },
+    "panpep_content_memory": {
+      "path": "repos/PanPep/Requirements/Content_memory.pkl",
+      "sha256": "f7517b9a583b2a3271c1d3f8dc698adff494b348c3853278c09cbf0c26d40261",
+      "size_bytes": 17422
+    },
+    "panpep_query": {
+      "path": "repos/PanPep/Requirements/Query.pkl",
+      "sha256": "65f65a2e5abbfdb1930f1ad62d36bc43d06f323a671046616dcae75aaf4903f9",
+      "size_bytes": 1656
+    },
+    "nettcr_2_2_pan_20_tflites": {
+      "path": "repos/NetTCR-2.2/models/nettcr_2_2_pan",
+      "n_files": 0,
+      "combined_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

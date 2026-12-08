@@ -1,0 +1,435 @@
+# Structured Registry of the 8 Published TCR-pMHC Prediction Models
+# Grounded in TCR_model_review.pdf (Liao et al., Jun 2026, arXiv:2606.04994v1)
+# Designed to be both human-readable and directly parseable by Python (PyYAML)
+# to drive Idea A (WSP Auditing) and Idea B (WSP Surgical Patching).
+
+review_paper:
+  title: "New Benchmarking Shows Limited Generalization Power of TCR Antigenic Epitope Prediction Models"
+  authors: "Yiming Liao, Yiheng Li, Ning Jiang, Bo Li, Keke Chen"
+  arxiv_id: "2606.04994v1"
+  date: "2026-06-03"
+  local_file: "TCR_model_review.pdf"
+  primary_metric: "Macro pAUC_0.1 (partial ROC-AUC up to 10% FPR, averaged across epitope groups)"
+  secondary_metrics:
+    - "Global Spearman rank correlation (Fingerprinting log2 FC vs. predicted probability)"
+    - "Per-TCR Spearman rank correlation (Fingerprinting)"
+    - "Individual TCR binding-fingerprint heatmap comparison"
+  benchmarks:
+    tet_tcr_seqhd:
+      source: "Ma et al., Nature Immunology 2021"
+      groups: ["Viral (common public epitopes)", "T1D Self (few reported cognate TCRs)"]
+      deleaking: "Removed overlapping TCRs/antigens and CDR3b within Levenshtein <= 3 (eliminated 40-70% of test sequences)"
+      negatives: "Controlled shuffling: up to 5 epitope-mismatched negatives per positive with CDR3b Levenshtein > 3 from existing data"
+    immrep23:
+      source: "Nielsen et al., ImmunoInformatics 2024"
+      groups: ["Seen epitopes", "Unseen epitopes (e.g., SALPTNADLY, TSDACMM)"]
+      negatives: "Experimentally confirmed true negatives (no synthetic swapping added)"
+    fingerprinting:
+      source: "Malone et al., Nature Communications 2025"
+      scope: "21 TCRs (20 WT YLQPRTFLL-specific + 1 TCR21 isolated with 19 R5 mutants) x 172 single-AA mutations of SARS-CoV-2 epitope YLQPRTFLL"
+      target: "Quantitative pMHC tetramer binding (log2 fold-change)"
+  cross_model_conclusions:
+    - "Moderate pAUC_0.1 (~0.50-0.67) on Viral/Seen epitopes; drops to near-random (~0.50) on Self/Unseen epitopes."
+    - "All 8 models perform indistinguishably from random on Fingerprinting mutants (pAUC_0.1 0.483-0.527; no significant global Spearman correlation)."
+    - "Performance degradation is driven much more strongly by epitope novelty than by TCR novelty."
+    - "Models implicitly memorize epitope-specific features and viral dataset priors rather than learning generalizable binding rules."
+
+models:
+  - id: ergo
+    name: "ERGO"
+    full_name: "pEptide tcR matchinG predictiOn"
+    citation: "Springer et al., Frontiers in Immunology 2020"
+    repository: "https://github.com/louzounlab/ERGO"
+    framework: "PyTorch"
+    checkpoint_format: ".pt / .pth"
+    architecture_family: "concatenation_mlp"
+    sprint_priority_tier: 1
+    inputs:
+      tcr:
+        required: ["CDR3b amino acid sequence"]
+        optional: []
+      epitope_pmhc:
+        required: ["Peptide (epitope) amino acid sequence"]
+        optional: []
+      auxiliary: []
+      encoding: "Learned amino acid token embeddings (LSTM variant) or one-hot sequence vector compressed by pretrained TCR Autoencoder (AE variant)"
+    architecture:
+      tcr_encoder: "Two variants: (1) LSTM over CDR3b sequence, or (2) Pretrained unsupervised MLP Autoencoder latent vector"
+      epitope_encoder: "LSTM over peptide amino acid sequence"
+      interaction_head: "Concatenation [h_tcr; h_pep] -> 2-layer MLP (Linear -> LeakyReLU/Dropout -> Linear -> Sigmoid)"
+      approximate_scale: "Small (~50k-300k parameters depending on AE vs. LSTM variant)"
+    training_data_and_negatives:
+      datasets: ["VDJdb", "McPAS-TCR"]
+      negative_sampling: "Random TCR-epitope pairing/shuffling (internal positives re-paired)"
+    review_paper_findings:
+      tet_tcr_seqhd: "Moderate on Viral epitopes; drops to near-random (~0.50) on T1D Self epitopes"
+      immrep23: "Moderate on Seen epitopes; drops to near-random (~0.50) on Unseen epitopes"
+      fingerprinting_pauc01: 0.527
+      fingerprinting_global_spearman: -0.18
+      fingerprinting_notes: "No statistically significant global correlation; weak/inconsistent per-TCR correlations; fails on YLQ R5 mutants"
+    known_issues:
+      - "CDR3b-only input omits TCR alpha chain, CDR1/2, V/J genes, and MHC context."
+      - "Concatenation-MLP readily learns additive peptide-frequency and TCR-marginal shortcuts without requiring true cross-modality interaction."
+      - "Randomly shuffled negatives introduce false negatives and encourage memorization of epitope degree distribution."
+    wsp_profile:
+      target_tensors:
+        - "mlp.0.weight (first dense layer; cleanly partitioned into [W_tcr | W_pep] column slices)"
+        - "mlp.0.bias"
+        - "mlp.final.weight (maps hidden units to binding logit)"
+        - "peptide_lstm output projection / hidden weights"
+      idea_a_audit_focus:
+        - "Modality Energy Ratio (MER) between W_tcr and W_pep column blocks in mlp.0.weight"
+        - "Second-order TCR x Peptide cross-coupling through MLP hidden units"
+        - "Effective rank and epitope-frequency alignment of W_pep"
+      idea_b_patch_focus:
+        - "Rank-k orthogonal projection of epitope-marginal / viral-frequency directions in W_pep"
+        - "Neutralization of degenerate epitope-prior hidden biases and modality energy re-balancing"
+      wsp_feasibility: "High (cleanest PyTorch baseline; tiny fusion head; fast CPU/GPU inference)"
+
+  - id: ergo_ii
+    name: "ERGO-II"
+    full_name: "ERGO-II (Multi-feature Peptide-TCR Matching Prediction)"
+    citation: "Springer et al., Frontiers in Immunology 2021"
+    repository: "https://github.com/IdoSpringer/ERGO-II"
+    framework: "PyTorch / PyTorch Lightning"
+    checkpoint_format: ".ckpt / .pt"
+    architecture_family: "concatenation_mlp"
+    sprint_priority_tier: 1
+    inputs:
+      tcr:
+        required: ["CDR3b amino acid sequence"]
+        optional: ["CDR3a amino acid sequence", "Va gene", "Ja gene", "Vb gene", "Jb gene"]
+      epitope_pmhc:
+        required: ["Peptide amino acid sequence"]
+        optional: ["MHC allele"]
+      auxiliary: ["T-cell type (CD4/CD8)"]
+      encoding: "Learned AA embeddings (LSTM) or Autoencoder latent vectors for CDR3a/b + categorical embedding lookup tables for V/J genes, MHC, and T-cell type"
+    architecture:
+      tcr_encoder: "LSTM or pretrained Autoencoder for CDR3b (and optionally CDR3a) + categorical embeddings for Va, Ja, Vb, Jb"
+      epitope_encoder: "LSTM for peptide + categorical embedding for MHC allele"
+      interaction_head: "Concatenation [h_cdr3b; h_cdr3a; e_v; e_j; h_pep; e_mhc; e_type] -> 2-layer MLP -> Sigmoid"
+      approximate_scale: "Small-to-medium (~150k-600k parameters)"
+    training_data_and_negatives:
+      datasets: ["VDJdb", "McPAS-TCR"]
+      negative_sampling: "Internal random shuffling (plus optional external background TCR negatives)"
+    review_paper_findings:
+      tet_tcr_seqhd: "Moderate on Viral epitopes; drops to near-random (~0.50) on T1D Self epitopes"
+      immrep23: "Moderate on Seen epitopes; drops to near-random (~0.50) on Unseen epitopes"
+      fingerprinting_pauc01: 0.491
+      fingerprinting_global_spearman: -0.10
+      fingerprinting_notes: "One of three models (with NetTCR-2.2 and EPACT) showing some positive per-TCR Spearman correlations, yet predicted heatmaps fail to match experimental log2 FC binding fingerprints (Fig. 1f-g)"
+    known_issues:
+      - "Adding V/J genes, MHC allele, and T-cell type via direct concatenation introduces high-leverage categorical shortcut pathways (e.g., HLA/V-gene co-occurrence with viral epitopes)."
+      - "Missing optional features (e.g., absent alpha chain or MHC) are imputed/zeroed, creating distributional shift across datasets."
+      - "Still relies on concatenation-MLP rather than explicit pairwise residue interaction."
+    wsp_profile:
+      target_tensors:
+        - "mlp.0.weight (cleanly partitioned across CDR3b, CDR3a, V/J, Peptide, MHC, T-cell-type slices)"
+        - "mlp.0.bias and mlp.out.weight"
+        - "v_embedding.weight, j_embedding.weight, mhc_embedding.weight"
+      idea_a_audit_focus:
+        - "Exact multi-modality energy partition across [CDR3b | CDR3a | V/J | Peptide | MHC | Type] slices"
+        - "Audit whether auxiliary categorical embeddings (V/J/MHC) hijack logits relative to CDR3-Peptide cross-terms"
+        - "Compare ERGO vs. ERGO-II weight structure to measure whether added inputs improve interactive circuitry or amplify shortcuts"
+      idea_b_patch_focus:
+        - "Orthogonal projection of V/J/MHC marginal shortcut directions and epitope-frequency subspaces in mlp.0.weight"
+        - "Modality slice re-scaling to elevate CDR3a/b x Peptide coupling over categorical priors"
+      wsp_feasibility: "High (ideal paired comparison against ERGO to evaluate added input modalities)"
+
+  - id: nettcr_2_0
+    name: "NetTCR-2.0"
+    full_name: "NetTCR-2.0 (Shallow 1D-CNN for Paired TCR-Peptide Binding)"
+    citation: "Montemurro et al., Communications Biology 2021"
+    repository: "https://github.com/mnielLab/NetTCR-2.0"
+    framework: "TensorFlow / Keras"
+    checkpoint_format: ".h5 / Keras weights"
+    architecture_family: "multiscale_cnn_dense"
+    sprint_priority_tier: 1
+    inputs:
+      tcr:
+        required: ["CDR3b amino acid sequence (zero-padded to fixed length)"]
+        optional: ["CDR3a amino acid sequence (paired ab model variant)"]
+      epitope_pmhc:
+        required: ["Peptide amino acid sequence (zero-padded to fixed length)"]
+        optional: []
+      auxiliary: []
+      encoding: "Fixed BLOSUM50 substitution matrix encoding (20-dim physicochemical/evolutionary vectors per residue, zero-padded)"
+    architecture:
+      tcr_encoder: "Parallel 1D convolutional layers with kernel sizes {1, 3, 5, 7, 9} (16 filters each) -> global max-pooling per branch"
+      epitope_encoder: "Parallel 1D convolutional layers with kernel sizes {1, 3, 5, 7, 9} (16 filters each) -> global max-pooling"
+      interaction_head: "Concatenation of max-pooled filter activations across peptide + CDR3b (+ CDR3a) -> Dense(32, sigmoid) -> Dense(1, sigmoid)"
+      approximate_scale: "Very small (~20k-60k parameters per model; typically 5-fold CV ensemble)"
+    training_data_and_negatives:
+      datasets: ["IEDB", "VDJdb", "10x Genomics (focused on HLA-A*02:01 peptides)"]
+      negative_sampling: "Swapped positives + external 10x background negative TCRs"
+    review_paper_findings:
+      tet_tcr_seqhd: "Moderate on Viral epitopes; near-random on T1D Self epitopes"
+      immrep23: "Moderate on Seen epitopes; near-random on Unseen epitopes"
+      fingerprinting_pauc01: 0.509
+      fingerprinting_global_spearman: -0.12
+      fingerprinting_notes: "Near-random discrimination on YLQPRTFLL mutants; no significant global Spearman correlation"
+    known_issues:
+      - "Global max-pooling discards positional coordinates of motifs along the peptide and CDR3 loops."
+      - "Small number of distinct training peptides (heavily HLA-A*02:01 viral-biased) causes peptide conv filters to act as peptide-ID detectors."
+      - "Sigmoid hidden activations can saturate, reducing gradient flow and sensitivity to subtle single-AA mutations."
+    wsp_profile:
+      target_tensors:
+        - "conv1d_pep_k{1,3,5,7,9}/kernel (tiny BLOSUM50 motif detectors: k x 20 x 16)"
+        - "conv1d_cdr3{a,b}_k{1,3,5,7,9}/kernel"
+        - "dense_hidden/kernel (cleanly partitioned by branch & kernel size)"
+        - "dense_out/kernel and dense_out/bias"
+      idea_a_audit_focus:
+        - "Directly decode 1D-CNN filter kernels back into BLOSUM50 amino acid sequence motifs (native weight reading!)"
+        - "Identify peptide-ID memorizer filters (filters activating almost exclusively on 1-2 training viral peptides)"
+        - "Measure branch weight ratios in dense_hidden/kernel across peptide vs. CDR3a vs. CDR3b"
+      idea_b_patch_focus:
+        - "Surgical pruning / damping of viral-peptide-ID conv filters and peptide-marginal subspaces in dense_hidden/kernel"
+        - "Cross-fold consistent patching across the 5-fold CV ensemble"
+      wsp_feasibility: "Very High (ultra-compact Keras tensors; requires Keras->safetensors extraction bridge)"
+
+  - id: nettcr_2_2
+    name: "NetTCR-2.2"
+    full_name: "NetTCR-2.2 (Pan-Specific & Peptide-Specific Paired CDR1-3 CNN + TCRbase)"
+    citation: "Jensen & Nielsen, eLife 2024"
+    repository: "https://github.com/mnielLab/NetTCR-2.2"
+    framework: "TensorFlow / Keras"
+    checkpoint_format: ".h5 / Keras weights (5x5 nested CV ensemble = 25 models)"
+    architecture_family: "multiscale_cnn_dense"
+    sprint_priority_tier: 1
+    inputs:
+      tcr:
+        required: ["CDR1a", "CDR2a", "CDR3a", "CDR1b", "CDR2b", "CDR3b (zero-padded: 10 for CDR1/2, 20 for CDR3)"]
+        optional: []
+      epitope_pmhc:
+        required: ["Peptide amino acid sequence (zero-padded to 13)"]
+        optional: []
+      auxiliary: ["Optional TCRbase sequence-similarity score (hybrid mode for seen peptides)"]
+      encoding: "Fixed BLOSUM50 substitution matrix encoding (zero-padded fixed-length matrices)"
+    architecture:
+      tcr_encoder: "Per-loop parallel 1D-CNN branches (kernel sizes {1, 3, 5, 7, 9}) over all 6 CDR loops (CDR1/2/3 a & b) -> global max-pooling -> ReLU"
+      epitope_encoder: "Parallel 1D-CNN branch (kernel sizes {1, 3, 5, 7, 9}) over peptide -> global max-pooling -> ReLU"
+      interaction_head: "Concatenation of all 7 pooled branches -> Dropout -> Dense hidden layer (expanded units, ReLU) -> Dense(1, sigmoid); averaged across 25-model ensemble (+ optional TCRbase blend)"
+      approximate_scale: "Small per model (~50k-150k params); ~1.5M-3.5M total across 25-model ensemble"
+    training_data_and_negatives:
+      datasets: ["Curated paired ab TCR-pMHC dataset (VDJdb, IEDB, 10x, IMMREP22)"]
+      negative_sampling: "Controlled swapped negatives + external background TCRs; loss-scaling by peptide frequency to mitigate imbalance"
+    review_paper_findings:
+      tet_tcr_seqhd: "Strongest/among top on Viral epitopes; drops to near-random (~0.50) on T1D Self epitopes"
+      immrep23: "Highest Seen performance among all 8 models (pAUC_0.1 = 0.600); drops to near-random on Unseen epitopes"
+      fingerprinting_pauc01: 0.501
+      fingerprinting_global_spearman: -0.01
+      fingerprinting_notes: "Shows positive per-TCR Spearman correlations on some TCRs (Fig. 1e), but predicted binding fingerprint heatmaps mismatch experimental log2 FC profiles (Fig. 1h)"
+    known_issues:
+      - "Strongest Seen-vs-Unseen performance cliff: excels on seen viral epitopes (0.600) yet collapses on unseen epitopes and single-AA YLQ mutants."
+      - "Adding CDR1/2 loops can inject germline V-gene identity shortcuts alongside genuine MHC/peptide contact signal."
+      - "Optional TCRbase similarity blending inherently cannot transfer to unseen epitopes; pan-specific CNN weights must be audited independently of TCRbase."
+    wsp_profile:
+      target_tensors:
+        - "conv1d_{cdr1a,cdr2a,cdr3a,cdr1b,cdr2b,cdr3b,pep}_k*/kernel"
+        - "dense_hidden/kernel (7-way partitioned across all 6 CDR loops + peptide)"
+        - "dense_out/kernel and dense_out/bias (across 25-model ensemble)"
+      idea_a_audit_focus:
+        - "7-branch Modality Energy Ratio: quantify CDR1/2 (germline) vs. CDR3 (antigen loop) vs. Peptide dominance"
+        - "Compare NetTCR-2.0 vs. NetTCR-2.2 weight structure to diagnose how adding CDR1/2 + ReLU + loss-scaling altered shortcut geometry"
+        - "Check cross-ensemble consistency: do all 25 ensemble members share identical shortcut singular directions?"
+      idea_b_patch_focus:
+        - "Ensemble-aligned orthogonal projection of peptide-ID and CDR1/2-germline shortcut subspaces in dense_hidden/kernel"
+        - "Targeted pruning of peptide-memorizing conv filters (explicitly isolating CNN weights from TCRbase)"
+      wsp_feasibility: "High (25-model ensemble requires batching the same structured patch rule across ensemble members)"
+
+  - id: titan
+    name: "TITAN"
+    full_name: "Tcr epITope bimodal Attention Networks"
+    citation: "Weber et al., Bioinformatics (ISMB) 2021"
+    repository: "https://github.com/PaccMann/TITAN"
+    framework: "PyTorch"
+    checkpoint_format: ".pt"
+    architecture_family: "bimodal_cross_attention"
+    sprint_priority_tier: 2
+    inputs:
+      tcr:
+        required: ["TCR beta chain sequence (CDR3b or full V-region sequence)"]
+        optional: []
+      epitope_pmhc:
+        required: ["Epitope encoded as atom-level SMILES string (or amino acid sequence)"]
+        optional: []
+      auxiliary: []
+      encoding: "BLOSUM62 for TCR amino acids; learned character/token embeddings for epitope SMILES (optionally pretrained on BindingDB) or BLOSUM62 for AA epitopes"
+    architecture:
+      tcr_encoder: "Multiscale 1D convolutions over TCR sequence"
+      epitope_encoder: "Multiscale 1D convolutions over epitope SMILES (or AA) tokens"
+      interaction_head: "Bimodal Context Attention (TCR attends to epitope context; epitope attends to TCR context) -> pooled attended vectors concatenated -> Dense MLP -> Sigmoid"
+      approximate_scale: "Medium (~500k-2M parameters)"
+    training_data_and_negatives:
+      datasets: ["VDJdb + COVID-19/IMMREP subsets; optional BindingDB pretraining for SMILES"]
+      negative_sampling: "Random shuffling of positive TCR-epitope pairs"
+    review_paper_findings:
+      tet_tcr_seqhd: "Moderate on Viral epitopes; drops to near-random on T1D Self epitopes"
+      immrep23: "Moderate on Seen epitopes; drops to near-random on Unseen epitopes"
+      fingerprinting_pauc01: 0.483
+      fingerprinting_global_spearman: "NS (negative/near-zero)"
+      fingerprinting_notes: "Lowest Fingerprinting pAUC_0.1 (0.483) among the 8 models; SMILES representation fails to capture single-AA mutant affinity shifts"
+    known_issues:
+      - "Atom-level SMILES strings are very long for 9-11mer peptides (~100-150 tokens), making attention vulnerable to local chemical-backbone noise rather than residue-level sidechain contacts."
+      - "Context attention can collapse onto static, TCR-invariant epitope tokens (behaving as a weighted peptide bag-of-atoms memorizer)."
+      - "TCR beta-only input ignores alpha chain and MHC."
+    wsp_profile:
+      target_tensors:
+        - "context_attention_tcr.* (reference/context projection matrices and attention scorer)"
+        - "context_attention_epi.* (epitope-over-TCR attention projections)"
+        - "dense_layers.0.weight (concatenated attended TCR + attended Epitope fusion layer)"
+      idea_a_audit_focus:
+        - "Context-attention rank & conditioning audit: does epitope-side attention actually depend on the TCR context matrix, or does the reference-only projection dominate?"
+        - "Modality energy balance in dense_layers.0.weight between attended-TCR and attended-SMILES vectors"
+      idea_b_patch_focus:
+        - "Rescale/ablate static (TCR-invariant) attention projections and increase cross-context projection gain"
+        - "Orthogonal projection of SMILES-identity shortcut subspace in dense_layers.0.weight"
+      wsp_feasibility: "Medium-High (explicit cross-attention weights make conditioning collapse directly inspectable)"
+
+  - id: panpep
+    name: "PanPep"
+    full_name: "Pan-Peptide Meta-Learning for TCR-Antigen Binding Recognition"
+    citation: "Gao et al., Nature Machine Intelligence 2023"
+    repository: "https://github.com/bm2-lab/PanPep"
+    framework: "PyTorch"
+    checkpoint_format: ".pt / .pth"
+    architecture_family: "meta_learning_ntm"
+    sprint_priority_tier: 2
+    inputs:
+      tcr:
+        required: ["CDR3b amino acid sequence"]
+        optional: []
+      epitope_pmhc:
+        required: ["Peptide amino acid sequence"]
+        optional: []
+      auxiliary: ["Learning-setting mode flag: majority / few-shot (uses support set) vs. zero-shot (NTM memory only)"]
+      encoding: "Atchley physicochemical factor encoding / sequence tensor encoding of peptide and CDR3b"
+    architecture:
+      tcr_encoder: "ResNet / CNN sequence encoder"
+      epitope_encoder: "Sequence encoder + Disentanglement Distillation module querying an external Neural Turing Machine (NTM) memory bank"
+      interaction_head: "MAML-style meta-learner (inner-loop gradient adaptation for majority/few-shot) + NTM memory-retrieved task-specific learner weights for zero-shot peptides"
+      approximate_scale: "Medium (~500k-2M parameters including NTM memory matrix)"
+    training_data_and_negatives:
+      datasets: ["VDJdb, IEDB, McPAS-TCR, PIRD (split into majority, minority, zero-shot peptide tasks)"]
+      negative_sampling: "Control/background TCR repertoires + shuffled negatives"
+    review_paper_findings:
+      tet_tcr_seqhd: "Moderate on Viral epitopes; drops to near-random on T1D Self epitopes"
+      immrep23: "Moderate on Seen epitopes; drops to near-random on Unseen epitopes despite zero-shot NTM design"
+      fingerprinting_pauc01: 0.515
+      fingerprinting_global_spearman: "NS (near-zero)"
+      fingerprinting_notes: "Zero-shot NTM mechanism fails to translate into quantitative sensitivity for single-AA YLQ substitutions"
+    known_issues:
+      - "NTM memory slots are populated during meta-training on a small set of viral majority peptides; novel self/mutant peptides map to low-entropy/mismatched viral memory slots."
+      - "CDR3b-only input misses alpha chain, CDR1/2, and MHC."
+      - "Zero-shot vs. majority mode boundary can leak performance expectations if evaluated inconsistently."
+    wsp_profile:
+      target_tensors:
+        - "ntm.memory (external memory matrix storing peptide-task prototypes/weights)"
+        - "ntm.controller / read_head addressing weights"
+        - "meta_learner base initialization parameters (theta_0)"
+      idea_a_audit_focus:
+        - "Effective rank & spectral concentration of the NTM external memory matrix (are slots collapsed onto top viral peptides?)"
+        - "Read-head routing entropy on Viral/Seen vs. Self/Unseen vs. YLQ Fingerprinting mutants"
+        - "Direct audit of meta-learner theta_0 for TCR-marginal vs. peptide-conditional bias"
+      idea_b_patch_focus:
+        - "Surgical pruning / orthogonalization of dominant viral-prototype NTM memory slots"
+        - "Read-head temperature/sharpening calibration to prevent spurious collapse onto a single viral slot for unseen peptides"
+      wsp_feasibility: "Medium (uniquely interesting for WSP because the NTM memory matrix is itself a learned weight-retrieval table)"
+
+  - id: sceptr
+    name: "SCEPTR"
+    full_name: "Simple Contrastive Embedding of the Primary sequence of T cell Receptors"
+    citation: "Nagano et al., Cell Systems 2025 (arXiv 2024)"
+    repository: "https://github.com/yutanagano/sceptr"
+    framework: "PyTorch"
+    checkpoint_format: ".pt (bundled via pip package `sceptr`)"
+    architecture_family: "tcr_only_contrastive_transformer"
+    sprint_priority_tier: 3
+    inputs:
+      tcr:
+        required: ["Paired TCR alpha & beta CDR1, CDR2, CDR3 sequences (supports single-chain fallback)"]
+        optional: ["V/J genes (used to infer CDR1/CDR2 if not provided directly)"]
+      epitope_pmhc:
+        required: []
+        optional: ["NONE natively — epitope specificity requires external reference binder TCRs (k-NN / distance metric / linear probe)"]
+      auxiliary: []
+      encoding: "Learned amino acid + CDR-segment + position token embeddings"
+    architecture:
+      tcr_encoder: "Compact 3-layer BERT-like Transformer (self-attention) jointly pretrained with Masked Language Modeling (MLM) + Autocontrastive learning (residue deletion, chain drop, dropout augmentations)"
+      epitope_encoder: "None (TCR-only representation model)"
+      interaction_head: "Distance-based k-NN / nearest-centroid retrieval in L2-normalized embedding space (or downstream linear/SVC probe per epitope)"
+      approximate_scale: "Ultra-compact (~153,108 parameters)"
+    training_data_and_negatives:
+      datasets: ["Large unlabeled paired ab TCR repertoires (pretraining); downstream benchmark reference binders for specificity scoring"]
+      negative_sampling: "Self-supervised autocontrastive positives/negatives during pretraining; benchmark-dependent downstream"
+    review_paper_findings:
+      tet_tcr_seqhd: "Moderate on Viral epitopes (when reference binders exist); near-random on T1D Self"
+      immrep23: "Moderate on Seen; structurally unable to generalize zero-shot to truly Unseen epitopes without reference TCRs"
+      fingerprinting_pauc01: 0.506
+      fingerprinting_global_spearman: "NS (near-zero)"
+      fingerprinting_notes: "Because SCEPTR encodes only TCRs, it cannot differentiate single-AA peptide mutants of YLQPRTFLL for a fixed TCR without epitope-side supervision"
+    known_issues:
+      - "Structural limitation: has no epitope or pMHC encoder—zero-shot unseen-epitope and peptide-mutant sensitivity are fundamentally impossible in pure TCR embedding space."
+      - "Contrastive pretraining on background repertoires can over-weight germline CDR1/2 (V-gene identity) relative to hypervariable CDR3 loops."
+    wsp_profile:
+      target_tensors:
+        - "transformer.layers.{0,1,2}.self_attn.{q,k,v,out}_proj (ultra-compact ~153k total params—every single matrix is fully readable!)"
+        - "token/segment embeddings (CDR1a, CDR2a, CDR3a, CDR1b, CDR2b, CDR3b)"
+        - "downstream linear probe / centroid projection head (if evaluated with a probe)"
+      idea_a_audit_focus:
+        - "Within-TCR shortcut audit: quantify attention-head & embedding-norm allocation to germline CDR1/2 vs. antigen-contacting CDR3a/b"
+        - "Explicitly verify and document the zero-shot structural ceiling (absence of epitope pathway) in cross-model synthesis"
+      idea_b_patch_focus:
+        - "Surgical attention-head / segment-embedding re-weighting to damp germline CDR1/2 dominance and sharpen CDR3 specificity on seen-epitope / TCR-unseen retrieval"
+        - "Note: Not expected to fix unseen-epitope or fixed-TCR peptide-mutant Fingerprinting (serves as a clean theoretical negative control in Idea B!)"
+      wsp_feasibility: "High for weight reading (~153k params total), Special-Case / Negative Control for unseen-epitope patching"
+
+  - id: epact
+    name: "EPACT"
+    full_name: "Epitope-Anchored Contrastive Transfer Learning for TCR-pMHC Recognition"
+    citation: "Zhang et al., bioRxiv / Nature Computational Science pipeline 2024-2025"
+    repository: "https://github.com/zhangyumeng1sjtu/EPACT"
+    framework: "PyTorch (>= 2.0.1)"
+    checkpoint_format: ".pt / .pth (hosted on Zenodo: checkpoints/paired-cdr3-pmhc-binding, paired-cdr123-pmhc-interaction)"
+    architecture_family: "dual_plm_contrastive_coembedding"
+    sprint_priority_tier: 2
+    inputs:
+      tcr:
+        required: ["Paired TCR alpha & beta CDR3 sequences (or full CDR1, CDR2, CDR3 loops)"]
+        optional: []
+      epitope_pmhc:
+        required: ["Peptide sequence", "MHC allele / pseudo-sequence (via pMHC presentation module)"]
+        optional: []
+      auxiliary: []
+      encoding: "Custom pretrained immune sequence Transformers (MLM PLMs) for paired TCR and pMHC"
+    architecture:
+      tcr_encoder: "Pretrained paired-TCR Transformer language model"
+      epitope_encoder: "Pretrained peptide-MHC Transformer + cross-attention pMHC presentation encoder"
+      interaction_head: "MLP projection heads mapping TCR and pMHC embeddings into a shared L2-normalized epitope-anchored contrastive co-embedding space (cosine/bilinear score) + optional residue-level structural contact/distance head"
+      approximate_scale: "Large overall (dual Transformer backbones: ~10M-50M+ params), but compact projection & cross-attention heads (~100k-1M params)"
+    training_data_and_negatives:
+      datasets: ["Large unpaired TCR & pMHC pretraining corpora + paired CD8+ TCR-pMHC binding datasets + PDB structural complexes (for contact head)"]
+      negative_sampling: "In-batch / epitope-anchored contrastive negatives"
+    review_paper_findings:
+      tet_tcr_seqhd: "Moderate on Viral epitopes; drops to near-random on T1D Self epitopes"
+      immrep23: "Moderate on Seen epitopes; drops to near-random on Unseen epitopes"
+      fingerprinting_pauc01: 0.519
+      fingerprinting_global_spearman: "NS globally"
+      fingerprinting_notes: "Second-highest Fingerprinting pAUC_0.1 (0.519) and one of three models (with ERGO-II and NetTCR-2.2) showing positive per-TCR Spearman correlations on some TCRs, yet individual TCR binding patterns mismatch experiments"
+    known_issues:
+      - "Epitope-anchored contrastive loss explicitly pulls TCRs toward discrete training-epitope anchors, encouraging anisotropic 'viral islands' in the co-embedding space that poorly interpolate to novel self-epitopes or R5 single-AA mutants."
+      - "Large backbone makes full-model inspection intractable; WSP must freeze the PLM backbones and focus strictly on the contrastive projection heads and pMHC cross-attention layers."
+    wsp_profile:
+      target_tensors:
+        - "tcr_projector.* (MLP projection head into co-embedding space)"
+        - "pmhc_projector.* (MLP projection head into co-embedding space)"
+        - "pmhc_cross_attention.* (peptide-MHC interaction weights)"
+        - "binding_logit / temperature scalar"
+      idea_a_audit_focus:
+        - "Spectral anisotropy & effective rank of tcr_projector and pmhc_projector"
+        - "Alignment of top singular vectors of pmhc_projector with dominant viral epitope clusters vs. continuous physicochemical axes"
+        - "Sensitivity of pmhc_projector output to single-AA substitutions in YLQPRTFLL (Fingerprinting Jacobian/perturbation audit)"
+      idea_b_patch_focus:
+        - "Low-rank spectral whitening / viral-anchor de-clustering in pmhc_projector and tcr_projector (freezing PLM backbones)"
+        - "Surgical damping of top-k viral-island singular directions + temperature recalibration"
+      wsp_feasibility: "High (clean separation between frozen PLM backbones and compact, high-leverage contrastive projection heads)"

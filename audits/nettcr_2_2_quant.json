@@ -1,0 +1,295 @@
+{
+  "model_id": "nettcr_2_2",
+  "architecture_family": "multiscale_cnn_dense",
+  "fusion_tensor": "ensemble.dense_hidden.weight (20 x 64 x 560)",
+  "mer_7branch_ensemble_mean": {
+    "pep": {
+      "dim": 80,
+      "mean_mer": 0.42121401643635836,
+      "std_mer": 0.01849075989564471,
+      "mean_dim_normalized_mer": 2.9484981150545084
+    },
+    "a1": {
+      "dim": 80,
+      "mean_mer": 0.10507141729328388,
+      "std_mer": 0.010027878150666681,
+      "mean_dim_normalized_mer": 0.7354999210529873
+    },
+    "a2": {
+      "dim": 80,
+      "mean_mer": 0.09241927511226009,
+      "std_mer": 0.012029290175538346,
+      "mean_dim_normalized_mer": 0.6469349257858206
+    },
+    "a3": {
+      "dim": 80,
+      "mean_mer": 0.12201634886599295,
+      "std_mer": 0.007815537850679921,
+      "mean_dim_normalized_mer": 0.8541144420619504
+    },
+    "b1": {
+      "dim": 80,
+      "mean_mer": 0.0562082929933866,
+      "std_mer": 0.008602130569624639,
+      "mean_dim_normalized_mer": 0.39345805095370623
+    },
+    "b2": {
+      "dim": 80,
+      "mean_mer": 0.08477210082946379,
+      "std_mer": 0.013252570672284946,
+      "mean_dim_normalized_mer": 0.5934047058062467
+    },
+    "b3": {
+      "dim": 80,
+      "mean_mer": 0.1182985484692544,
+      "std_mer": 0.00548432228639251,
+      "mean_dim_normalized_mer": 0.8280898392847809
+    }
+  },
+  "mer_grouped": {
+    "peptide": 0.42121401643635836,
+    "cdr3_ab": 0.24031489733524736,
+    "cdr12_germline": 0.33847108622839434
+  },
+  "cmii_ensemble_mean": {
+    "n_hidden": 64.0,
+    "cmii_unweighted": 0.9018092066049576,
+    "cmii_readout_weighted": 0.9065845638513566,
+    "frac_neurons_epitope_dominated_ge80pct": 0.003125,
+    "frac_neurons_tcr_dominated_ge80pct": 0.146875,
+    "frac_neurons_aux_dominated_ge50pct": 0.0,
+    "readout_mass_epitope_dominated": 0.007435661368072033,
+    "readout_mass_tcr_dominated": 0.12596966177225113,
+    "readout_mass_aux_dominated": 0.0,
+    "mean_neuron_frac_tcr": 0.618380194274162,
+    "mean_neuron_frac_epi": 0.38161980517017985,
+    "mean_neuron_frac_aux": 0.0
+  },
+  "svd": {
+    "stacked_full": {
+      "shape": [
+        1280,
+        560
+      ],
+      "frobenius_norm": 324.288462209997,
+      "effective_rank": 87.87053635024176,
+      "normalized_effective_rank": 0.15691167205400314,
+      "top1_energy_frac": 0.22322542837601375,
+      "top3_energy_frac": 0.32288222093899943,
+      "top5_energy_frac": 0.3708567093132568,
+      "top10_energy_frac": 0.4329304831384941,
+      "top_singular_values": [
+        153.21572120688262,
+        77.78918648571923,
+        66.55111127649565,
+        53.36477857800524,
+        46.87581306742514,
+        38.450987373101285,
+        37.65166106058774,
+        35.47434939097887,
+        34.830335861144235,
+        34.06107635666801
+      ]
+    },
+    "stacked_peptide": {
+      "shape": [
+        1280,
+        80
+      ],
+      "frobenius_norm": 210.5543337541315,
+      "effective_rank": 18.595290636432654,
+      "normalized_effective_rank": 0.2324411329554082,
+      "top1_energy_frac": 0.38624933847058096,
+      "top3_energy_frac": 0.5402768664587575,
+      "top5_energy_frac": 0.5984501987202754,
+      "top10_energy_frac": 0.6851195267998988,
+      "top_singular_values": [
+        130.85733129931634,
+        66.42473209928622,
+        49.15564053691283,
+        40.23661043873719,
+        30.984204596504437,
+        29.76277157025691,
+        27.954468297751205,
+        27.65463919608185,
+        27.27376854921387,
+        25.814917771726936
+      ]
+    },
+    "stacked_cdr3_ab": {
+      "shape": [
+        1280,
+        160
+      ],
+      "frobenius_norm": 158.86316629863586,
+      "effective_rank": 85.49611676653024,
+      "normalized_effective_rank": 0.534350729790814,
+      "top1_energy_frac": 0.09693532556357894,
+      "top3_energy_frac": 0.18650081213121045,
+      "top5_energy_frac": 0.23863417645235319,
+      "top10_energy_frac": 0.336986618643192,
+      "top_singular_values": [
+        49.461154680938755,
+        35.09772530186622,
+        32.07115757230776,
+        26.024092349143178,
+        25.267819291344917,
+        23.552734118879336,
+        23.176390638394686,
+        22.193250927725604,
+        21.57523268410208,
+        20.790932917619465
+      ]
+    },
+    "stacked_cdr12_germline": {
+      "shape": [
+        1280,
+        320
+      ],
+      "frobenius_norm": 188.6594117807284,
+      "effective_rank": 75.96129284047835,
+      "normalized_effective_rank": 0.23737904012649486,
+      "top1_energy_frac": 0.1879306627336801,
+      "top3_energy_frac": 0.33107658705095055,
+      "top5_energy_frac": 0.3760213002941003,
+      "top10_energy_frac": 0.4456780266619991,
+      "top_singular_values": [
+        81.78568559936217,
+        60.775403691072114,
+        37.43332113847295,
+        28.914898842427746,
+        27.633632631804655,
+        23.720766428651277,
+        23.02767009448811,
+        21.79323126849214,
+        21.417986625653107,
+        21.274980662754043
+      ]
+    },
+    "per_fold_pep_effective_rank_mean": 8.460136363490287,
+    "cross_ensemble_top5_pep_subspace_overlap": 0.36673518795716137
+  },
+  "top_selective_peptide_conv_filters_fold0": [
+    {
+      "kernel_size": 9,
+      "filter_idx": 0,
+      "dense_col_idx": 64,
+      "frobenius_norm": 3.3204185962677,
+      "blosum50_consensus_motif": "IKSQYWQML",
+      "top_activating_epitope": "RAKFKQLL",
+      "top_epitope_group": "Seen",
+      "selectivity_max_over_mean": 19.9999311232297
+    },
+    {
+      "kernel_size": 9,
+      "filter_idx": 8,
+      "dense_col_idx": 72,
+      "frobenius_norm": 2.3853721618652344,
+      "blosum50_consensus_motif": "WGVMGYMYN",
+      "top_activating_epitope": "GILGFVFTL",
+      "top_epitope_group": "Seen",
+      "selectivity_max_over_mean": 19.99991734507122
+    },
+    {
+      "kernel_size": 7,
+      "filter_idx": 10,
+      "dense_col_idx": 58,
+      "frobenius_norm": 2.6440794467926025,
+      "blosum50_consensus_motif": "WGVMGYM",
+      "top_activating_epitope": "GILGFVFTL",
+      "top_epitope_group": "Seen",
+      "selectivity_max_over_mean": 19.999883296554522
+    },
+    {
+      "kernel_size": 5,
+      "filter_idx": 5,
+      "dense_col_idx": 37,
+      "frobenius_norm": 2.987180233001709,
+      "blosum50_consensus_motif": "VGMMG",
+      "top_activating_epitope": "GILGFVFTL",
+      "top_epitope_group": "Seen",
+      "selectivity_max_over_mean": 19.9998682408153
+    },
+    {
+      "kernel_size": 9,
+      "filter_idx": 13,
+      "dense_col_idx": 77,
+      "frobenius_norm": 3.0989294052124023,
+      "blosum50_consensus_motif": "HQSQNWYCW",
+      "top_activating_epitope": "NLVPMVATV",
+      "top_epitope_group": "Seen",
+      "selectivity_max_over_mean": 19.5644327088358
+    },
+    {
+      "kernel_size": 9,
+      "filter_idx": 5,
+      "dense_col_idx": 69,
+      "frobenius_norm": 3.4070963859558105,
+      "blosum50_consensus_motif": "GYVYTMWKK",
+      "top_activating_epitope": "GILGFVFTL",
+      "top_epitope_group": "Seen",
+      "selectivity_max_over_mean": 19.302718970762072
+    },
+    {
+      "kernel_size": 5,
+      "filter_idx": 0,
+      "dense_col_idx": 32,
+      "frobenius_norm": 2.7721383571624756,
+      "blosum50_consensus_motif": "GVGIM",
+      "top_activating_epitope": "GILGFVFTL",
+      "top_epitope_group": "Seen",
+      "selectivity_max_over_mean": 18.18271035152169
+    },
+    {
+      "kernel_size": 7,
+      "filter_idx": 5,
+      "dense_col_idx": 53,
+      "frobenius_norm": 2.9855337142944336,
+      "blosum50_consensus_motif": "EFAGFAF",
+      "top_activating_epitope": "GILGFVFTL",
+      "top_epitope_group": "Seen",
+      "selectivity_max_over_mean": 17.668060873702775
+    },
+    {
+      "kernel_size": 7,
+      "filter_idx": 9,
+      "dense_col_idx": 57,
+      "frobenius_norm": 3.1384780406951904,
+      "blosum50_consensus_motif": "HRTHFQQ",
+      "top_activating_epitope": "RAKFKQLL",
+      "top_epitope_group": "Seen",
+      "selectivity_max_over_mean": 14.807235997643536
+    },
+    {
+      "kernel_size": 7,
+      "filter_idx": 8,
+      "dense_col_idx": 56,
+      "frobenius_norm": 3.191460132598877,
+      "blosum50_consensus_motif": "CINRACY",
+      "top_activating_epitope": "RAKFKQLL",
+      "top_epitope_group": "Seen",
+      "selectivity_max_over_mean": 14.559455309617553
+    },
+    {
+      "kernel_size": 9,
+      "filter_idx": 15,
+      "dense_col_idx": 79,
+      "frobenius_norm": 3.052748680114746,
+      "blosum50_consensus_motif": "NYQYAGMGY",
+      "top_activating_epitope": "GILGFVFTL",
+      "top_epitope_group": "Seen",
+      "selectivity_max_over_mean": 14.037203539697044
+    },
+    {
+      "kernel_size": 7,
+      "filter_idx": 6,
+      "dense_col_idx": 54,
+      "frobenius_norm": 3.3109798431396484,
+      "blosum50_consensus_motif": "DYHTNQD",
+      "top_activating_epitope": "IVTDFSVIK",
+      "top_epitope_group": "Seen",
+      "selectivity_max_over_mean": 13.676788121469595
+    }
+  ],
+  "shortcut_dominance_score": 0.09341543614864345
+}

@@ -1,0 +1,185 @@
+{
+  "blind_model_id": "model_C",
+  "target_roles": [
+    {
+      "alias_tensor": "T31_weight",
+      "role": "cdr_compartment_embeddings",
+      "shape": [
+        7,
+        6
+      ]
+    },
+    {
+      "alias_tensor": "T4_weight",
+      "role": "tcr_input_projection",
+      "shape": [
+        64,
+        29
+      ]
+    },
+    {
+      "alias_tensor": "T13_weight",
+      "role": "self_attn_qkv_layer_0",
+      "shape": [
+        192,
+        64
+      ]
+    },
+    {
+      "alias_tensor": "T37_weight",
+      "role": "self_attn_out_layer_0",
+      "shape": [
+        64,
+        64
+      ]
+    },
+    {
+      "alias_tensor": "T20_weight",
+      "role": "self_attn_qkv_layer_1",
+      "shape": [
+        192,
+        64
+      ]
+    },
+    {
+      "alias_tensor": "T17_weight",
+      "role": "self_attn_out_layer_1",
+      "shape": [
+        64,
+        64
+      ]
+    },
+    {
+      "alias_tensor": "T27_weight",
+      "role": "self_attn_qkv_layer_2",
+      "shape": [
+        192,
+        64
+      ]
+    },
+    {
+      "alias_tensor": "T10_weight",
+      "role": "self_attn_out_layer_2",
+      "shape": [
+        64,
+        64
+      ]
+    }
+  ],
+  "semantic_slice_map": {
+    "T27_weight": {
+      "row_slice_0": {
+        "modality": "Q",
+        "axis": "row",
+        "range": [
+          0,
+          64
+        ]
+      },
+      "row_slice_1": {
+        "modality": "K",
+        "axis": "row",
+        "range": [
+          64,
+          128
+        ]
+      },
+      "row_slice_2": {
+        "modality": "V",
+        "axis": "row",
+        "range": [
+          128,
+          192
+        ]
+      }
+    },
+    "T13_weight": {
+      "row_slice_0": {
+        "modality": "Q",
+        "axis": "row",
+        "range": [
+          0,
+          64
+        ]
+      },
+      "row_slice_1": {
+        "modality": "K",
+        "axis": "row",
+        "range": [
+          64,
+          128
+        ]
+      },
+      "row_slice_2": {
+        "modality": "V",
+        "axis": "row",
+        "range": [
+          128,
+          192
+        ]
+      }
+    },
+    "T20_weight": {
+      "row_slice_0": {
+        "modality": "Q",
+        "axis": "row",
+        "range": [
+          0,
+          64
+        ]
+      },
+      "row_slice_1": {
+        "modality": "K",
+        "axis": "row",
+        "range": [
+          64,
+          128
+        ]
+      },
+      "row_slice_2": {
+        "modality": "V",
+        "axis": "row",
+        "range": [
+          128,
+          192
+        ]
+      }
+    },
+    "T4_weight": {
+      "slice_0": {
+        "modality": "aa_token",
+        "axis": "col",
+        "range": [
+          0,
+          22
+        ]
+      },
+      "slice_1": {
+        "modality": "cdr_compartment",
+        "axis": "col",
+        "range": [
+          22,
+          28
+        ]
+      },
+      "slice_2": {
+        "modality": "position",
+        "axis": "col",
+        "range": [
+          28,
+          29
+        ]
+      }
+    }
+  },
+  "baseline_immrep23_metrics": {
+    "immrep23_seen_macro_pauc01": 0.7162,
+    "immrep23_unseen_macro_pauc01": 0.5,
+    "seen_minus_unseen_cliff": 0.2162
+  },
+  "phase2_diagnostics": {
+    "architecture_family": "tcr_only_contrastive_transformer",
+    "shortcut_dominance_score": 1.0,
+    "structural_note": "No epitope encoder; zero-shot unseen-epitope generalization is structurally bounded at 0.50."
+  }
+}

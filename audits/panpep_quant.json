@@ -1,0 +1,351 @@
+{
+  "model_id": "panpep",
+  "architecture_family": "meta_learning_ntm",
+  "ntm_memory_svd": {
+    "shape": [
+      3,
+      1418
+    ],
+    "frobenius_norm": 20.905451547471053,
+    "effective_rank": 1.0090920425156724,
+    "normalized_effective_rank": 0.3363640141718908,
+    "top1_energy_frac": 0.998877446112708,
+    "top3_energy_frac": 1.0,
+    "top5_energy_frac": 1.0,
+    "top10_energy_frac": 1.0,
+    "top_singular_values": [
+      20.893714504730305,
+      0.6729414322569254,
+      0.19428954484037383
+    ]
+  },
+  "ntm_basis_cosine_similarity": [
+    [
+      1.0,
+      0.9986314177513123,
+      0.9981162548065186
+    ],
+    [
+      0.9986314177513123,
+      1.0000001192092896,
+      0.9954384565353394
+    ],
+    [
+      0.9981162548065186,
+      0.9954384565353394,
+      1.000000238418579
+    ]
+  ],
+  "basis_classifier_mer": {
+    "basis_0": {
+      "peptide": {
+        "dim": 224,
+        "frobenius_norm": 5.385112789688859,
+        "mer": 0.31828265724497945,
+        "dim_normalized_mer": 0.8639100696649443
+      },
+      "boundary": {
+        "dim": 32,
+        "frobenius_norm": 4.629177115043321,
+        "mer": 0.2351965583098652,
+        "dim_normalized_mer": 4.468734607887439
+      },
+      "tcr_cdr3b": {
+        "dim": 352,
+        "frobenius_norm": 6.378361884036848,
+        "mer": 0.44652078444515536,
+        "dim_normalized_mer": 0.771263173132541
+      }
+    },
+    "basis_1": {
+      "peptide": {
+        "dim": 224,
+        "frobenius_norm": 1.8478016300052116,
+        "mer": 0.3188735581839887,
+        "dim_normalized_mer": 0.8655139436422551
+      },
+      "boundary": {
+        "dim": 32,
+        "frobenius_norm": 1.587270460709758,
+        "mer": 0.2352933669102667,
+        "dim_normalized_mer": 4.470573971295067
+      },
+      "tcr_cdr3b": {
+        "dim": 352,
+        "frobenius_norm": 2.184903367507079,
+        "mer": 0.4458330749057446,
+        "dim_normalized_mer": 0.7700753112008315
+      }
+    },
+    "basis_2": {
+      "peptide": {
+        "dim": 224,
+        "frobenius_norm": 6.194050482307322,
+        "mer": 0.3131503462804472,
+        "dim_normalized_mer": 0.8499795113326424
+      },
+      "boundary": {
+        "dim": 32,
+        "frobenius_norm": 5.435171617954452,
+        "mer": 0.24111816978437636,
+        "dim_normalized_mer": 4.581245225903151
+      },
+      "tcr_cdr3b": {
+        "dim": 352,
+        "frobenius_norm": 7.389838513610439,
+        "mer": 0.4457314839351764,
+        "dim_normalized_mer": 0.769899835888032
+      }
+    }
+  },
+  "read_head_routing": {
+    "max_possible_entropy_ln3": 1.0986122886681096,
+    "seen_mean_entropy": 1.0117717110193694,
+    "unseen_mean_entropy": 1.0030662332262312,
+    "seen_mean_max_weight": 0.4768623182406792,
+    "unseen_mean_max_weight": 0.5017901701586587,
+    "per_epitope": [
+      {
+        "epitope": "SALPTNADLY",
+        "group": "Unseen",
+        "weights": [
+          0.14713843166828156,
+          0.5751713514328003,
+          0.2776902914047241
+        ],
+        "entropy": 0.9558837413787842,
+        "max_slot": 1,
+        "max_weight": 0.5751713514328003
+      },
+      {
+        "epitope": "IPSINVHHY",
+        "group": "Seen",
+        "weights": [
+          0.14802280068397522,
+          0.4547327160835266,
+          0.39724454283714294
+        ],
+        "entropy": 1.0078686475753784,
+        "max_slot": 1,
+        "max_weight": 0.4547327160835266
+      },
+      {
+        "epitope": "GLCTLVAML",
+        "group": "Seen",
+        "weights": [
+          0.13390572369098663,
+          0.3370061218738556,
+          0.5290881991386414
+        ],
+        "entropy": 0.9725971221923828,
+        "max_slot": 2,
+        "max_weight": 0.5290881991386414
+      },
+      {
+        "epitope": "RAKFKQLL",
+        "group": "Seen",
+        "weights": [
+          0.47101375460624695,
+          0.39478620886802673,
+          0.1342000663280487
+        ],
+        "entropy": 0.9910603761672974,
+        "max_slot": 0,
+        "max_weight": 0.47101375460624695
+      },
+      {
+        "epitope": "EPLPQGQLTAY",
+        "group": "Seen",
+        "weights": [
+          0.1484237015247345,
+          0.4921051859855652,
+          0.35947105288505554
+        ],
+        "entropy": 0.9998616576194763,
+        "max_slot": 1,
+        "max_weight": 0.4921051859855652
+      },
+      {
+        "epitope": "YVLDHLIVV",
+        "group": "Seen",
+        "weights": [
+          0.263513445854187,
+          0.4844905436038971,
+          0.2519959807395935
+        ],
+        "entropy": 1.049861192703247,
+        "max_slot": 1,
+        "max_weight": 0.4844905436038971
+      },
+      {
+        "epitope": "VLEETSVML",
+        "group": "Unseen",
+        "weights": [
+          0.23936501145362854,
+          0.34678539633750916,
+          0.4138495624065399
+        ],
+        "entropy": 1.0746185779571533,
+        "max_slot": 2,
+        "max_weight": 0.4138495624065399
+      },
+      {
+        "epitope": "FTDALGIDEY",
+        "group": "Unseen",
+        "weights": [
+          0.35413047671318054,
+          0.16446921229362488,
+          0.4814002811908722
+        ],
+        "entropy": 1.0164220333099365,
+        "max_slot": 2,
+        "max_weight": 0.4814002811908722
+      },
+      {
+        "epitope": "VTEHDTLLY",
+        "group": "Unseen",
+        "weights": [
+          0.20305432379245758,
+          0.2787112891674042,
+          0.518234372138977
+        ],
+        "entropy": 1.020451307296753,
+        "max_slot": 2,
+        "max_weight": 0.518234372138977
+      },
+      {
+        "epitope": "TSDACMMTMY",
+        "group": "Unseen",
+        "weights": [
+          0.13390669226646423,
+          0.4595029652118683,
+          0.4065903127193451
+        ],
+        "entropy": 0.9924590587615967,
+        "max_slot": 1,
+        "max_weight": 0.4595029652118683
+      },
+      {
+        "epitope": "GILGFVFTL",
+        "group": "Seen",
+        "weights": [
+          0.41014617681503296,
+          0.1388029158115387,
+          0.45105087757110596
+        ],
+        "entropy": 0.9987490177154541,
+        "max_slot": 2,
+        "max_weight": 0.45105087757110596
+      },
+      {
+        "epitope": "VSDGGPNLY",
+        "group": "Unseen",
+        "weights": [
+          0.13538901507854462,
+          0.5479819774627686,
+          0.31662893295288086
+        ],
+        "entropy": 0.9644736051559448,
+        "max_slot": 1,
+        "max_weight": 0.5479819774627686
+      },
+      {
+        "epitope": "NLVPMVATV",
+        "group": "Seen",
+        "weights": [
+          0.13020670413970947,
+          0.47971102595329285,
+          0.3900822401046753
+        ],
+        "entropy": 0.9850480556488037,
+        "max_slot": 1,
+        "max_weight": 0.47971102595329285
+      },
+      {
+        "epitope": "QIKVRVDMV",
+        "group": "Seen",
+        "weights": [
+          0.16769513487815857,
+          0.48680147528648376,
+          0.34550341963768005
+        ],
+        "entropy": 1.0170702934265137,
+        "max_slot": 1,
+        "max_weight": 0.48680147528648376
+      },
+      {
+        "epitope": "RPPIFIRRL",
+        "group": "Seen",
+        "weights": [
+          0.1747710406780243,
+          0.4338105320930481,
+          0.3914183974266052
+        ],
+        "entropy": 1.0342870950698853,
+        "max_slot": 1,
+        "max_weight": 0.4338105320930481
+      },
+      {
+        "epitope": "TDLGQNLLY",
+        "group": "Unseen",
+        "weights": [
+          0.15661503374576569,
+          0.5163906812667847,
+          0.32699427008628845
+        ],
+        "entropy": 0.9971553087234497,
+        "max_slot": 1,
+        "max_weight": 0.5163906812667847
+      },
+      {
+        "epitope": "IVTDFSVIK",
+        "group": "Seen",
+        "weights": [
+          0.14021585881710052,
+          0.2910350561141968,
+          0.5687490105628967
+        ],
+        "entropy": 0.955646276473999,
+        "max_slot": 2,
+        "max_weight": 0.5687490105628967
+      },
+      {
+        "epitope": "TPRVTGGGAM",
+        "group": "Seen",
+        "weights": [
+          0.2312241941690445,
+          0.3425905406475067,
+          0.42618528008461
+        ],
+        "entropy": 1.0690722465515137,
+        "max_slot": 2,
+        "max_weight": 0.42618528008461
+      },
+      {
+        "epitope": "RPHERNGFTVL",
+        "group": "Seen",
+        "weights": [
+          0.19936470687389374,
+          0.37562140822410583,
+          0.4250138998031616
+        ],
+        "entropy": 1.0529539585113525,
+        "max_slot": 2,
+        "max_weight": 0.4250138998031616
+      },
+      {
+        "epitope": "YLQPRTFLL",
+        "group": "Seen",
+        "weights": [
+          0.17594534158706665,
+          0.327597051858902,
+          0.49645763635635376
+        ],
+        "entropy": 1.0189563035964966,
+        "max_slot": 2,
+        "max_weight": 0.49645763635635376
+      }
+    ]
+  },
+  "shortcut_dominance_score": 0.485587066411972
+}

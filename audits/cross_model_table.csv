@@ -1,0 +1,8 @@
+tier,model_id,blind_model_id,architecture_family,total_params,immrep23_seen_pauc01,immrep23_unseen_pauc01,seen_unseen_gap,review_fingerprinting_pauc01,phase2_cmii,shortcut_mer_pct,tcr_cdr3_mer_pct,readout_shortcut_pct,pass1_blind_hit,pass1_n_anomalies,pass1_n_dead_blocks,pass2_top_target_tensor,pass2_top_primitive,pass2_top_est_param_frac,verification_passed
+1,ergo,model_D,concatenation_mlp,6557421,0.6548,0.517,0.1378,0.527,0.981,42.67,57.33,81.68,YES (Exact + Novel Discovery),9,0,hidden_layer.weight,orthogonal_projection,0.0006,True
+1,ergo_ii,model_G,concatenation_mlp,4038585,0.5949,0.4976,0.0973,0.491,0.691,93.3,6.7,98.7,YES (Exact + Novel Discovery),18,4,hidden_layer2.weight,orthogonal_projection,0.0037,True
+1,nettcr_2_2,model_E,multiscale_cnn_dense,1850580,0.6229,0.5286,0.0943,0.501,0.907,75.97,24.03,72.64,YES (Exact + Novel Discovery),9,1,ensemble.dense_hidden.weight,orthogonal_projection,0.0553,True
+2,epact,model_A,dual_plm_contrastive_coembedding,34308957,,,,0.519,0.979,58.62,58.62,79.78,YES (Exact + Novel Discovery),7,0,tcr_projector.3.weight,spectral_whitening,0.0076,True
+2,panpep,model_F,meta_learning_ntm,5932,0.5148,0.5046,0.0102,0.515,,68.17,31.83,99.78,YES (Exact + Novel Discovery),7,6,ntm.content_memory,spectral_whitening,0.7171,True
+2,titan,model_B,bimodal_cross_attention,15506089,,,,0.483,0.473,63.98,36.02,63.98,YES (Exact + Novel Discovery),14,23,dense_layers.dense_0.projection.weight,orthogonal_projection,0.0676,True
+3,sceptr,model_C,tcr_only_contrastive_transformer,153656,0.7162,0.5,0.2162,0.506,,49.27,48.23,49.27,YES (Exact Negative Control),12,6,_self_attention_stack._initial_projector.weight,channel_rebalance,0.0025,True

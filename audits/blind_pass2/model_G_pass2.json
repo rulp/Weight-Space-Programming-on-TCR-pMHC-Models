@@ -1,0 +1,69 @@
+{
+  "blind_model_id": "model_G",
+  "verified_shortcut_targets": [
+    {
+      "target_id": "model_G_T1",
+      "tensor": "T16_weight",
+      "slice": "slice_1",
+      "slice_or_indices": {
+        "cols": [100, 600],
+        "svd_components": [4, 0, 1, 5, 2]
+      },
+      "shortcut_type": "peptide_frequency_memorization_subspace",
+      "evidence": {
+        "frobenius_norm": 10.7356,
+        "mer": 0.3940,
+        "dim_normalized_mer": 0.7494,
+        "effective_rank": 8.4866,
+        "top5_energy_frac": 0.8092
+      },
+      "recommended_idea_b_primitive": "orthogonal_projection",
+      "estimated_param_fraction": 0.0037,
+      "confidence": "high",
+      "rationale": "Pass 1 showed the 500-dim peptide slice compresses to erank=8.49 (top-5=80.92%), and Phase 2 confirms SV4 (5.75x Seen/Unseen, rho=+0.46, |cos(T38,u_4)|=0.357), SV0 (3.17x, s=6.12), SV1 (2.39x, s=4.96), plus readout-aligned SV5 (|cos|=0.422) and SV2 (|cos|=0.440) encode VDJdb-frequency memorization (60.17% of slice energy in [4,0,1]; 75.44% in [4,0,1,5,2]). Orthogonally projecting out or damping these shortcut SVs removes the dominant Seen-peptide prior while preserving the orthogonal peptide-binding subspace."
+    },
+    {
+      "target_id": "model_G_T2",
+      "tensor": "T16_weight",
+      "slice": "slice_4",
+      "slice_or_indices": {
+        "cols": [700, 750],
+        "svd_components": [1, 0]
+      },
+      "shortcut_type": "mhc_allele_readout_shortcut",
+      "evidence": {
+        "frobenius_norm": 7.0843,
+        "mer": 0.1716,
+        "dim_normalized_mer": 3.2633,
+        "effective_rank": 7.4480,
+        "top5_energy_frac": 0.8395
+      },
+      "recommended_idea_b_primitive": "orthogonal_projection",
+      "estimated_param_fraction": 0.0004,
+      "confidence": "high",
+      "rationale": "Pass 1 identified mhc_allele slice_4 (5.26% of dims, aligned with heavy-tailed T43_weight at top5_ov=0.7222) as capturing 49.05% of T38@T16 linear readout energy (lin_dimMER=9.330, sign_coherence=4.289). Specifically, SV1 (|cos(T38,u_1)|=0.8348) and SV0 (|cos(T38,u_0)|=0.3515) alone span 82.05% of the logit readout direction; projecting out [1, 0] surgically severs the primary MHC covariate shortcut driving high CMII (0.6914) and unseen-epitope miscalibration."
+    },
+    {
+      "target_id": "model_G_T3",
+      "tensor": "T16_weight",
+      "slice": null,
+      "slice_or_indices": {
+        "cols": [0, 951],
+        "boost_cols": [[0, 100], [751, 851]],
+        "attenuate_cols": [[600, 751], [851, 951]]
+      },
+      "shortcut_type": "tcr_cdr3_suppression_and_aux_dominance",
+      "evidence": {
+        "frobenius_norm": 17.1029,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 15.4786,
+        "top5_energy_frac": 0.5890
+      },
+      "recommended_idea_b_primitive": "channel_rebalance",
+      "estimated_param_fraction": 0.0071,
+      "confidence": "high",
+      "rationale": "Across T16_weight, auxiliary modalities (vb/jb/mhc/tcell_type/va/ja, 251 dims) hold 53.90% Frobenius MER, 74.10% linear readout MER, and dominate 18/30 (60%) hidden neurons, whereas tcr_cdr3b (slice_0, dimMER=0.3978) + tcr_cdr3a (slice_6, dimMER=0.2391) collapse via destructive readout cancellation to 1.30% linear readout MER—directly causing chance Fingerprinting (0.491) and Unseen pAUC (0.4976). Channel rebalancing to upweight [0,100]+[751,851] and attenuate [600,751]+[851,951] (and analogously attenuating beta-only T11_weight slice_5 [750,751] tcell_type at 49.38x dimMER if beta-only inference is used) restores TCR-driven signal."
+    }
+  ]
+}

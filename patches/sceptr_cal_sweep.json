@@ -1,0 +1,1238 @@
+{
+  "schema_version": "1.0",
+  "run_id": "sceptr",
+  "model_id": "sceptr",
+  "score_mode": null,
+  "is_negative_control": true,
+  "selection_metric": "cal_seen",
+  "split_used": "calibration_6_only",
+  "n_candidates_evaluated": 12,
+  "n_passed_guardrails": 7,
+  "cal_baseline": {
+    "cal_seen": 0.6653767194483906,
+    "cal_unseen": 0.5,
+    "cal_overall": 0.6102511462989271,
+    "cal_gap": 0.1653767194483906,
+    "per_epitope_cal": {
+      "GLCTLVAML": 0.8848684210526315,
+      "IPSINVHHY": 0.5230263157894737,
+      "IVTDFSVIK": 0.6670247046186897,
+      "RAKFKQLL": 0.5865874363327674,
+      "SALPTNADLY": 0.5,
+      "TDLGQNLLY": 0.5
+    },
+    "pred_mean": 0.2753258968798271,
+    "pred_std": 0.2259493242782883
+  },
+  "selected_best": {
+    "patch_id": "P3_l0out_p50",
+    "improved_over_cal_baseline": true,
+    "patch_file": "patches/sceptr_best.patch.safetensors",
+    "metrics": {
+      "cal_seen": 0.666470263119396,
+      "cal_unseen": 0.5,
+      "cal_overall": 0.6109801754129306,
+      "cal_gap": 0.16647026311939594,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.8866959064327484,
+        "IPSINVHHY": 0.5230263157894737,
+        "IVTDFSVIK": 0.6670247046186896,
+        "RAKFKQLL": 0.5891341256366723,
+        "SALPTNADLY": 0.5,
+        "TDLGQNLLY": 0.5
+      },
+      "pred_mean": 0.275137015699593,
+      "pred_std": 0.2258643268016583
+    },
+    "deltas": {
+      "cal_seen": 0.001093543671005337,
+      "cal_unseen": 0.0,
+      "cal_overall": 0.000729029114003521,
+      "cal_gap": 0.001093543671005337
+    },
+    "patch_meta": {
+      "model_id": "sceptr",
+      "patch_id": "P3_l0out_p50",
+      "edited_keys": [
+        "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight"
+      ],
+      "scalar_dof": 5,
+      "effective_dof_frac": 3.2540219711563494e-05,
+      "raw_slice_params": 4096,
+      "raw_slice_param_frac": 0.026656947987712815,
+      "total_params": 153656,
+      "delta_frob_by_tensor": {
+        "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight": 0.6102723109365281
+      },
+      "rel_frob_by_tensor": {
+        "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight": 0.09856370913417525
+      },
+      "total_delta_frob": 0.6102723109365281,
+      "extra_state": {},
+      "subspace_dof": 615,
+      "subspace_dof_frac": 0.00400244702452231
+    },
+    "guardrails": {
+      "passed": true,
+      "reasons": [],
+      "is_compact_exempt": false,
+      "seen_delta_cal": 0.001093543671005337,
+      "pred_std": 0.2258643268016583,
+      "n_unique_preds": 686
+    },
+    "patch_spec": {
+      "model_id": "sceptr",
+      "patch_id": "P3_l0out_p50",
+      "group": "P3",
+      "operations": [
+        {
+          "primitive": "spectral_whitening",
+          "tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight",
+          "rows": [
+            0,
+            64
+          ],
+          "cols": [
+            0,
+            64
+          ],
+          "svd_components": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "power": 0.5,
+          "preserve_frobenius_norm": true
+        }
+      ],
+      "rationale": "Spectral whitening of Layer-0 self_attn.out_proj.weight SVs [0..4] (power=0.5)."
+    }
+  },
+  "best_unconstrained_pareto": {
+    "patch_id": "P3_l0out_p50",
+    "metrics": {
+      "cal_seen": 0.666470263119396,
+      "cal_unseen": 0.5,
+      "cal_overall": 0.6109801754129306,
+      "cal_gap": 0.16647026311939594,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.8866959064327484,
+        "IPSINVHHY": 0.5230263157894737,
+        "IVTDFSVIK": 0.6670247046186896,
+        "RAKFKQLL": 0.5891341256366723,
+        "SALPTNADLY": 0.5,
+        "TDLGQNLLY": 0.5
+      },
+      "pred_mean": 0.275137015699593,
+      "pred_std": 0.2258643268016583
+    },
+    "deltas": {
+      "cal_seen": 0.001093543671005337,
+      "cal_unseen": 0.0,
+      "cal_overall": 0.000729029114003521,
+      "cal_gap": 0.001093543671005337
+    },
+    "guardrails": {
+      "passed": true,
+      "reasons": [],
+      "is_compact_exempt": false,
+      "seen_delta_cal": 0.001093543671005337,
+      "pred_std": 0.2258643268016583,
+      "n_unique_preds": 686
+    },
+    "patch_spec": {
+      "model_id": "sceptr",
+      "patch_id": "P3_l0out_p50",
+      "group": "P3",
+      "operations": [
+        {
+          "primitive": "spectral_whitening",
+          "tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight",
+          "rows": [
+            0,
+            64
+          ],
+          "cols": [
+            0,
+            64
+          ],
+          "svd_components": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "power": 0.5,
+          "preserve_frobenius_norm": true
+        }
+      ],
+      "rationale": "Spectral whitening of Layer-0 self_attn.out_proj.weight SVs [0..4] (power=0.5)."
+    }
+  },
+  "candidates": [
+    {
+      "patch_id": "P1_germ_a25_b100",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "sceptr",
+        "patch_id": "P1_germ_a25_b100",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "_self_attention_stack._initial_projector.weight",
+            "attenuate_col_indices": [
+              22,
+              23,
+              25,
+              26
+            ],
+            "boost_col_indices": [
+              24,
+              27
+            ],
+            "alpha": 0.25,
+            "beta": 1.0
+          }
+        ],
+        "rationale": "Attenuate germline CDR1/2 cols [22,23,25,26] x0.25, boost CDR3 cols [24,27] x1.0 in _initial_projector."
+      },
+      "patch_meta": {
+        "model_id": "sceptr",
+        "patch_id": "P1_germ_a25_b100",
+        "edited_keys": [
+          "_self_attention_stack._initial_projector.weight"
+        ],
+        "scalar_dof": 2,
+        "effective_dof_frac": 1.3016087884625398e-05,
+        "raw_slice_params": 384,
+        "raw_slice_param_frac": 0.0024990888738480764,
+        "total_params": 153656,
+        "delta_frob_by_tensor": {
+          "_self_attention_stack._initial_projector.weight": 4.184240545978463
+        },
+        "rel_frob_by_tensor": {
+          "_self_attention_stack._initial_projector.weight": 0.44302940429725934
+        },
+        "total_delta_frob": 4.184240545978463,
+        "extra_state": {},
+        "subspace_dof": 2,
+        "subspace_dof_frac": 1.3016087884625398e-05
+      },
+      "metrics": {
+        "cal_seen": 0.6208690138123727,
+        "cal_unseen": 0.5,
+        "cal_overall": 0.5805793425415818,
+        "cal_gap": 0.1208690138123727,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.826388888888889,
+          "IPSINVHHY": 0.4942434210526316,
+          "IVTDFSVIK": 0.6079484425349088,
+          "RAKFKQLL": 0.5548953027730616,
+          "SALPTNADLY": 0.5,
+          "TDLGQNLLY": 0.5
+        },
+        "pred_mean": 0.6005338063884166,
+        "pred_std": 0.4048108056083948
+      },
+      "deltas": {
+        "cal_seen": -0.044507705636017914,
+        "cal_unseen": 0.0,
+        "cal_overall": -0.02967180375734524,
+        "cal_gap": -0.044507705636017914
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0445 < -0.0250"
+        ],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.044507705636017914,
+        "pred_std": 0.4048108056083948,
+        "n_unique_preds": 682
+      },
+      "eval_sec": 3.643
+    },
+    {
+      "patch_id": "P1_germ_a50_b100",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "sceptr",
+        "patch_id": "P1_germ_a50_b100",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "_self_attention_stack._initial_projector.weight",
+            "attenuate_col_indices": [
+              22,
+              23,
+              25,
+              26
+            ],
+            "boost_col_indices": [
+              24,
+              27
+            ],
+            "alpha": 0.5,
+            "beta": 1.0
+          }
+        ],
+        "rationale": "Attenuate germline CDR1/2 cols [22,23,25,26] x0.5, boost CDR3 cols [24,27] x1.0 in _initial_projector."
+      },
+      "patch_meta": {
+        "model_id": "sceptr",
+        "patch_id": "P1_germ_a50_b100",
+        "edited_keys": [
+          "_self_attention_stack._initial_projector.weight"
+        ],
+        "scalar_dof": 2,
+        "effective_dof_frac": 1.3016087884625398e-05,
+        "raw_slice_params": 384,
+        "raw_slice_param_frac": 0.0024990888738480764,
+        "total_params": 153656,
+        "delta_frob_by_tensor": {
+          "_self_attention_stack._initial_projector.weight": 2.7894936973189757
+        },
+        "rel_frob_by_tensor": {
+          "_self_attention_stack._initial_projector.weight": 0.2953529361981729
+        },
+        "total_delta_frob": 2.7894936973189757,
+        "extra_state": {},
+        "subspace_dof": 2,
+        "subspace_dof_frac": 1.3016087884625398e-05
+      },
+      "metrics": {
+        "cal_seen": 0.6208226499428294,
+        "cal_unseen": 0.5,
+        "cal_overall": 0.5805484332952197,
+        "cal_gap": 0.12082264994282943,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8464912280701755,
+          "IPSINVHHY": 0.47368421052631576,
+          "IVTDFSVIK": 0.6186895810955961,
+          "RAKFKQLL": 0.5444255800792304,
+          "SALPTNADLY": 0.5,
+          "TDLGQNLLY": 0.5
+        },
+        "pred_mean": 0.4965987904297729,
+        "pred_std": 0.34552453144914996
+      },
+      "deltas": {
+        "cal_seen": -0.04455406950556118,
+        "cal_unseen": 0.0,
+        "cal_overall": -0.029702713003707415,
+        "cal_gap": -0.04455406950556118
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0446 < -0.0250"
+        ],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.04455406950556118,
+        "pred_std": 0.34552453144914996,
+        "n_unique_preds": 684
+      },
+      "eval_sec": 3.559
+    },
+    {
+      "patch_id": "P1_germ_a50_b125",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "sceptr",
+        "patch_id": "P1_germ_a50_b125",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "_self_attention_stack._initial_projector.weight",
+            "attenuate_col_indices": [
+              22,
+              23,
+              25,
+              26
+            ],
+            "boost_col_indices": [
+              24,
+              27
+            ],
+            "alpha": 0.5,
+            "beta": 1.25
+          }
+        ],
+        "rationale": "Attenuate germline CDR1/2 cols [22,23,25,26] x0.5, boost CDR3 cols [24,27] x1.25 in _initial_projector."
+      },
+      "patch_meta": {
+        "model_id": "sceptr",
+        "patch_id": "P1_germ_a50_b125",
+        "edited_keys": [
+          "_self_attention_stack._initial_projector.weight"
+        ],
+        "scalar_dof": 2,
+        "effective_dof_frac": 1.3016087884625398e-05,
+        "raw_slice_params": 384,
+        "raw_slice_param_frac": 0.0024990888738480764,
+        "total_params": 153656,
+        "delta_frob_by_tensor": {
+          "_self_attention_stack._initial_projector.weight": 2.9296496804176972
+        },
+        "rel_frob_by_tensor": {
+          "_self_attention_stack._initial_projector.weight": 0.3101927191931066
+        },
+        "total_delta_frob": 2.9296496804176972,
+        "extra_state": {},
+        "subspace_dof": 2,
+        "subspace_dof_frac": 1.3016087884625398e-05
+      },
+      "metrics": {
+        "cal_seen": 0.6202950372282472,
+        "cal_unseen": 0.5,
+        "cal_overall": 0.5801966914854981,
+        "cal_gap": 0.12029503722824719,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8446637426900585,
+          "IPSINVHHY": 0.47368421052631576,
+          "IVTDFSVIK": 0.6186895810955961,
+          "RAKFKQLL": 0.5441426146010186,
+          "SALPTNADLY": 0.5,
+          "TDLGQNLLY": 0.5
+        },
+        "pred_mean": 0.5025172081115025,
+        "pred_std": 0.3483299264643997
+      },
+      "deltas": {
+        "cal_seen": -0.045081682220143415,
+        "cal_unseen": 0.0,
+        "cal_overall": -0.030054454813428944,
+        "cal_gap": -0.045081682220143415
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0451 < -0.0250"
+        ],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.045081682220143415,
+        "pred_std": 0.3483299264643997,
+        "n_unique_preds": 687
+      },
+      "eval_sec": 3.583
+    },
+    {
+      "patch_id": "P1_germ_a75_b125",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "sceptr",
+        "patch_id": "P1_germ_a75_b125",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "_self_attention_stack._initial_projector.weight",
+            "attenuate_col_indices": [
+              22,
+              23,
+              25,
+              26
+            ],
+            "boost_col_indices": [
+              24,
+              27
+            ],
+            "alpha": 0.75,
+            "beta": 1.25
+          }
+        ],
+        "rationale": "Attenuate germline CDR1/2 cols [22,23,25,26] x0.75, boost CDR3 cols [24,27] x1.25 in _initial_projector."
+      },
+      "patch_meta": {
+        "model_id": "sceptr",
+        "patch_id": "P1_germ_a75_b125",
+        "edited_keys": [
+          "_self_attention_stack._initial_projector.weight"
+        ],
+        "scalar_dof": 2,
+        "effective_dof_frac": 1.3016087884625398e-05,
+        "raw_slice_params": 384,
+        "raw_slice_param_frac": 0.0024990888738480764,
+        "total_params": 153656,
+        "delta_frob_by_tensor": {
+          "_self_attention_stack._initial_projector.weight": 1.6573747132465022
+        },
+        "rel_frob_by_tensor": {
+          "_self_attention_stack._initial_projector.weight": 0.17548363289310714
+        },
+        "total_delta_frob": 1.6573747132465022,
+        "extra_state": {},
+        "subspace_dof": 2,
+        "subspace_dof_frac": 1.3016087884625398e-05
+      },
+      "metrics": {
+        "cal_seen": 0.6482904379564502,
+        "cal_unseen": 0.5,
+        "cal_overall": 0.5988602919709668,
+        "cal_gap": 0.14829043795645025,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8775584795321638,
+          "IPSINVHHY": 0.4942434210526316,
+          "IVTDFSVIK": 0.6616541353383458,
+          "RAKFKQLL": 0.5597057159026598,
+          "SALPTNADLY": 0.5,
+          "TDLGQNLLY": 0.5
+        },
+        "pred_mean": 0.38292377904778524,
+        "pred_std": 0.28102505915939735
+      },
+      "deltas": {
+        "cal_seen": -0.01708628149194036,
+        "cal_unseen": 0.0,
+        "cal_overall": -0.011390854327960276,
+        "cal_gap": -0.01708628149194036
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.01708628149194036,
+        "pred_std": 0.28102505915939735,
+        "n_unique_preds": 686
+      },
+      "eval_sec": 3.592
+    },
+    {
+      "patch_id": "P2_l0Q_t15",
+      "group": "P2",
+      "patch_spec": {
+        "model_id": "sceptr",
+        "patch_id": "P2_l0Q_t15",
+        "group": "P2",
+        "operations": [
+          {
+            "primitive": "component_prune_or_temp",
+            "tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight",
+            "rows": [
+              0,
+              64
+            ],
+            "svd_components": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "temperature": 1.5
+          }
+        ],
+        "rationale": "Temperature-damp top-5 Q singular modes (rows [0:64]) of Layer-0 in_proj_weight (temp=1.5)."
+      },
+      "patch_meta": {
+        "model_id": "sceptr",
+        "patch_id": "P2_l0Q_t15",
+        "edited_keys": [
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight"
+        ],
+        "scalar_dof": 5,
+        "effective_dof_frac": 3.2540219711563494e-05,
+        "raw_slice_params": 4096,
+        "raw_slice_param_frac": 0.026656947987712815,
+        "total_params": 153656,
+        "delta_frob_by_tensor": {
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight": 12.018715091460777
+        },
+        "rel_frob_by_tensor": {
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight": 0.24582700902467194
+        },
+        "total_delta_frob": 12.018715091460777,
+        "extra_state": {},
+        "subspace_dof": 615,
+        "subspace_dof_frac": 0.00400244702452231
+      },
+      "metrics": {
+        "cal_seen": 0.6638683672747537,
+        "cal_unseen": 0.5,
+        "cal_overall": 0.6092455781831692,
+        "cal_gap": 0.16386836727475373,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8903508771929824,
+          "IPSINVHHY": 0.5024671052631579,
+          "IVTDFSVIK": 0.677765843179377,
+          "RAKFKQLL": 0.5848896434634975,
+          "SALPTNADLY": 0.5,
+          "TDLGQNLLY": 0.5
+        },
+        "pred_mean": 0.2971707787928021,
+        "pred_std": 0.23843869133799356
+      },
+      "deltas": {
+        "cal_seen": -0.0015083521736368732,
+        "cal_unseen": 0.0,
+        "cal_overall": -0.0010055681157579155,
+        "cal_gap": -0.0015083521736368732
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.0015083521736368732,
+        "pred_std": 0.23843869133799356,
+        "n_unique_preds": 686
+      },
+      "eval_sec": 3.526
+    },
+    {
+      "patch_id": "P2_l0Q_t20",
+      "group": "P2",
+      "patch_spec": {
+        "model_id": "sceptr",
+        "patch_id": "P2_l0Q_t20",
+        "group": "P2",
+        "operations": [
+          {
+            "primitive": "component_prune_or_temp",
+            "tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight",
+            "rows": [
+              0,
+              64
+            ],
+            "svd_components": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "temperature": 2.0
+          }
+        ],
+        "rationale": "Temperature-damp top-5 Q singular modes (rows [0:64]) of Layer-0 in_proj_weight (temp=2.0)."
+      },
+      "patch_meta": {
+        "model_id": "sceptr",
+        "patch_id": "P2_l0Q_t20",
+        "edited_keys": [
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight"
+        ],
+        "scalar_dof": 5,
+        "effective_dof_frac": 3.2540219711563494e-05,
+        "raw_slice_params": 4096,
+        "raw_slice_param_frac": 0.026656947987712815,
+        "total_params": 153656,
+        "delta_frob_by_tensor": {
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight": 18.028072656810764
+        },
+        "rel_frob_by_tensor": {
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight": 0.368740513938301
+        },
+        "total_delta_frob": 18.028072656810764,
+        "extra_state": {},
+        "subspace_dof": 615,
+        "subspace_dof_frac": 0.00400244702452231
+      },
+      "metrics": {
+        "cal_seen": 0.6580712293406327,
+        "cal_unseen": 0.5,
+        "cal_overall": 0.6053808195604218,
+        "cal_gap": 0.15807122934063267,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8848684210526315,
+          "IPSINVHHY": 0.4901315789473684,
+          "IVTDFSVIK": 0.6723952738990333,
+          "RAKFKQLL": 0.5848896434634975,
+          "SALPTNADLY": 0.5,
+          "TDLGQNLLY": 0.5
+        },
+        "pred_mean": 0.33771666620422397,
+        "pred_std": 0.26094727676331475
+      },
+      "deltas": {
+        "cal_seen": -0.007305490107757939,
+        "cal_unseen": 0.0,
+        "cal_overall": -0.004870326738505293,
+        "cal_gap": -0.007305490107757939
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.007305490107757939,
+        "pred_std": 0.26094727676331475,
+        "n_unique_preds": 687
+      },
+      "eval_sec": 3.572
+    },
+    {
+      "patch_id": "P2_l0Q_t30",
+      "group": "P2",
+      "patch_spec": {
+        "model_id": "sceptr",
+        "patch_id": "P2_l0Q_t30",
+        "group": "P2",
+        "operations": [
+          {
+            "primitive": "component_prune_or_temp",
+            "tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight",
+            "rows": [
+              0,
+              64
+            ],
+            "svd_components": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "temperature": 3.0
+          }
+        ],
+        "rationale": "Temperature-damp top-5 Q singular modes (rows [0:64]) of Layer-0 in_proj_weight (temp=3.0)."
+      },
+      "patch_meta": {
+        "model_id": "sceptr",
+        "patch_id": "P2_l0Q_t30",
+        "edited_keys": [
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight"
+        ],
+        "scalar_dof": 5,
+        "effective_dof_frac": 3.2540219711563494e-05,
+        "raw_slice_params": 4096,
+        "raw_slice_param_frac": 0.026656947987712815,
+        "total_params": 153656,
+        "delta_frob_by_tensor": {
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight": 24.037430221627616
+        },
+        "rel_frob_by_tensor": {
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight": 0.49165401884102544
+        },
+        "total_delta_frob": 24.037430221627616,
+        "extra_state": {},
+        "subspace_dof": 615,
+        "subspace_dof_frac": 0.00400244702452231
+      },
+      "metrics": {
+        "cal_seen": 0.6544779467389672,
+        "cal_unseen": 0.5,
+        "cal_overall": 0.6029852978259781,
+        "cal_gap": 0.1544779467389672,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8848684210526315,
+          "IPSINVHHY": 0.49835526315789475,
+          "IVTDFSVIK": 0.6348012889366272,
+          "RAKFKQLL": 0.5998868138087153,
+          "SALPTNADLY": 0.5,
+          "TDLGQNLLY": 0.5
+        },
+        "pred_mean": 0.3983413184271945,
+        "pred_std": 0.2936161291494882
+      },
+      "deltas": {
+        "cal_seen": -0.01089877270942341,
+        "cal_unseen": 0.0,
+        "cal_overall": -0.007265848472948977,
+        "cal_gap": -0.01089877270942341
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.01089877270942341,
+        "pred_std": 0.2936161291494882,
+        "n_unique_preds": 687
+      },
+      "eval_sec": 3.573
+    },
+    {
+      "patch_id": "P3_l0out_p25",
+      "group": "P3",
+      "patch_spec": {
+        "model_id": "sceptr",
+        "patch_id": "P3_l0out_p25",
+        "group": "P3",
+        "operations": [
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight",
+            "rows": [
+              0,
+              64
+            ],
+            "cols": [
+              0,
+              64
+            ],
+            "svd_components": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "power": 0.25,
+            "preserve_frobenius_norm": true
+          }
+        ],
+        "rationale": "Spectral whitening of Layer-0 self_attn.out_proj.weight SVs [0..4] (power=0.25)."
+      },
+      "patch_meta": {
+        "model_id": "sceptr",
+        "patch_id": "P3_l0out_p25",
+        "edited_keys": [
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight"
+        ],
+        "scalar_dof": 5,
+        "effective_dof_frac": 3.2540219711563494e-05,
+        "raw_slice_params": 4096,
+        "raw_slice_param_frac": 0.026656947987712815,
+        "total_params": 153656,
+        "delta_frob_by_tensor": {
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight": 0.8821001704355784
+        },
+        "rel_frob_by_tensor": {
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight": 0.14246601569157766
+        },
+        "total_delta_frob": 0.8821001704355784,
+        "extra_state": {},
+        "subspace_dof": 615,
+        "subspace_dof_frac": 0.00400244702452231
+      },
+      "metrics": {
+        "cal_seen": 0.6663287803802902,
+        "cal_unseen": 0.5,
+        "cal_overall": 0.6108858535868601,
+        "cal_gap": 0.1663287803802902,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8866959064327484,
+          "IPSINVHHY": 0.5230263157894737,
+          "IVTDFSVIK": 0.6670247046186896,
+          "RAKFKQLL": 0.588568194680249,
+          "SALPTNADLY": 0.5,
+          "TDLGQNLLY": 0.5
+        },
+        "pred_mean": 0.2751456737291113,
+        "pred_std": 0.22586782728553986
+      },
+      "deltas": {
+        "cal_seen": 0.0009520609318995898,
+        "cal_unseen": 0.0,
+        "cal_overall": 0.0006347072879330229,
+        "cal_gap": 0.0009520609318995898
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": 0.0009520609318995898,
+        "pred_std": 0.22586782728553986,
+        "n_unique_preds": 686
+      },
+      "eval_sec": 3.537
+    },
+    {
+      "patch_id": "P3_l0out_p50",
+      "group": "P3",
+      "patch_spec": {
+        "model_id": "sceptr",
+        "patch_id": "P3_l0out_p50",
+        "group": "P3",
+        "operations": [
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight",
+            "rows": [
+              0,
+              64
+            ],
+            "cols": [
+              0,
+              64
+            ],
+            "svd_components": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "power": 0.5,
+            "preserve_frobenius_norm": true
+          }
+        ],
+        "rationale": "Spectral whitening of Layer-0 self_attn.out_proj.weight SVs [0..4] (power=0.5)."
+      },
+      "patch_meta": {
+        "model_id": "sceptr",
+        "patch_id": "P3_l0out_p50",
+        "edited_keys": [
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight"
+        ],
+        "scalar_dof": 5,
+        "effective_dof_frac": 3.2540219711563494e-05,
+        "raw_slice_params": 4096,
+        "raw_slice_param_frac": 0.026656947987712815,
+        "total_params": 153656,
+        "delta_frob_by_tensor": {
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight": 0.6102723109365281
+        },
+        "rel_frob_by_tensor": {
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight": 0.09856370913417525
+        },
+        "total_delta_frob": 0.6102723109365281,
+        "extra_state": {},
+        "subspace_dof": 615,
+        "subspace_dof_frac": 0.00400244702452231
+      },
+      "metrics": {
+        "cal_seen": 0.666470263119396,
+        "cal_unseen": 0.5,
+        "cal_overall": 0.6109801754129306,
+        "cal_gap": 0.16647026311939594,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8866959064327484,
+          "IPSINVHHY": 0.5230263157894737,
+          "IVTDFSVIK": 0.6670247046186896,
+          "RAKFKQLL": 0.5891341256366723,
+          "SALPTNADLY": 0.5,
+          "TDLGQNLLY": 0.5
+        },
+        "pred_mean": 0.275137015699593,
+        "pred_std": 0.2258643268016583
+      },
+      "deltas": {
+        "cal_seen": 0.001093543671005337,
+        "cal_unseen": 0.0,
+        "cal_overall": 0.000729029114003521,
+        "cal_gap": 0.001093543671005337
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": 0.001093543671005337,
+        "pred_std": 0.2258643268016583,
+        "n_unique_preds": 686
+      },
+      "eval_sec": 3.652
+    },
+    {
+      "patch_id": "P3_l0out_p70",
+      "group": "P3",
+      "patch_spec": {
+        "model_id": "sceptr",
+        "patch_id": "P3_l0out_p70",
+        "group": "P3",
+        "operations": [
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight",
+            "rows": [
+              0,
+              64
+            ],
+            "cols": [
+              0,
+              64
+            ],
+            "svd_components": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "power": 0.7,
+            "preserve_frobenius_norm": true
+          }
+        ],
+        "rationale": "Spectral whitening of Layer-0 self_attn.out_proj.weight SVs [0..4] (power=0.7)."
+      },
+      "patch_meta": {
+        "model_id": "sceptr",
+        "patch_id": "P3_l0out_p70",
+        "edited_keys": [
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight"
+        ],
+        "scalar_dof": 5,
+        "effective_dof_frac": 3.2540219711563494e-05,
+        "raw_slice_params": 4096,
+        "raw_slice_param_frac": 0.026656947987712815,
+        "total_params": 153656,
+        "delta_frob_by_tensor": {
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight": 0.3767168431668809
+        },
+        "rel_frob_by_tensor": {
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight": 0.06084269053410645
+        },
+        "total_delta_frob": 0.3767168431668809,
+        "extra_state": {},
+        "subspace_dof": 615,
+        "subspace_dof_frac": 0.00400244702452231
+      },
+      "metrics": {
+        "cal_seen": 0.6663287803802902,
+        "cal_unseen": 0.5,
+        "cal_overall": 0.6108858535868601,
+        "cal_gap": 0.1663287803802902,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8866959064327484,
+          "IPSINVHHY": 0.5230263157894737,
+          "IVTDFSVIK": 0.6670247046186896,
+          "RAKFKQLL": 0.588568194680249,
+          "SALPTNADLY": 0.5,
+          "TDLGQNLLY": 0.5
+        },
+        "pred_mean": 0.27517699997781986,
+        "pred_std": 0.2258832970641982
+      },
+      "deltas": {
+        "cal_seen": 0.0009520609318995898,
+        "cal_unseen": 0.0,
+        "cal_overall": 0.0006347072879330229,
+        "cal_gap": 0.0009520609318995898
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": 0.0009520609318995898,
+        "pred_std": 0.2258832970641982,
+        "n_unique_preds": 686
+      },
+      "eval_sec": 3.536
+    },
+    {
+      "patch_id": "C1_P1_germ_a75_b125__PLUS__P2_l0Q_t15",
+      "group": "COMBO",
+      "patch_spec": {
+        "model_id": "sceptr",
+        "patch_id": "C1_P1_germ_a75_b125__PLUS__P2_l0Q_t15",
+        "group": "COMBO",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "_self_attention_stack._initial_projector.weight",
+            "attenuate_col_indices": [
+              22,
+              23,
+              25,
+              26
+            ],
+            "boost_col_indices": [
+              24,
+              27
+            ],
+            "alpha": 0.75,
+            "beta": 1.25
+          },
+          {
+            "primitive": "component_prune_or_temp",
+            "tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight",
+            "rows": [
+              0,
+              64
+            ],
+            "svd_components": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "temperature": 1.5
+          }
+        ],
+        "rationale": "Combined best Cal-6 P1 germline (P1_germ_a75_b125) + P2 Layer-0 Q (P2_l0Q_t15)."
+      },
+      "patch_meta": {
+        "model_id": "sceptr",
+        "patch_id": "C1_P1_germ_a75_b125__PLUS__P2_l0Q_t15",
+        "edited_keys": [
+          "_self_attention_stack._initial_projector.weight",
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight"
+        ],
+        "scalar_dof": 7,
+        "effective_dof_frac": 4.555630759618889e-05,
+        "raw_slice_params": 4480,
+        "raw_slice_param_frac": 0.02915603686156089,
+        "total_params": 153656,
+        "delta_frob_by_tensor": {
+          "_self_attention_stack._initial_projector.weight": 1.6573747132465022,
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight": 12.018715091460777
+        },
+        "rel_frob_by_tensor": {
+          "_self_attention_stack._initial_projector.weight": 0.17548363289310714,
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight": 0.24582700902467194
+        },
+        "total_delta_frob": 12.132452488669221,
+        "extra_state": {},
+        "subspace_dof": 617,
+        "subspace_dof_frac": 0.004015463112406935
+      },
+      "metrics": {
+        "cal_seen": 0.6343976540814402,
+        "cal_unseen": 0.5,
+        "cal_overall": 0.5895984360542935,
+        "cal_gap": 0.13439765408144022,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8775584795321638,
+          "IPSINVHHY": 0.4901315789473684,
+          "IVTDFSVIK": 0.6240601503759399,
+          "RAKFKQLL": 0.5458404074702886,
+          "SALPTNADLY": 0.5,
+          "TDLGQNLLY": 0.5
+        },
+        "pred_mean": 0.3920654944527233,
+        "pred_std": 0.2872204755508696
+      },
+      "deltas": {
+        "cal_seen": -0.030979065366950387,
+        "cal_unseen": 0.0,
+        "cal_overall": -0.020652710244633554,
+        "cal_gap": -0.030979065366950387
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0310 < -0.0250"
+        ],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.030979065366950387,
+        "pred_std": 0.2872204755508696,
+        "n_unique_preds": 687
+      },
+      "eval_sec": 3.537
+    },
+    {
+      "patch_id": "C2_P1_germ_a75_b125__PLUS__P2_l0Q_t15__PLUS__P3_l0out_p50",
+      "group": "COMBO",
+      "patch_spec": {
+        "model_id": "sceptr",
+        "patch_id": "C2_P1_germ_a75_b125__PLUS__P2_l0Q_t15__PLUS__P3_l0out_p50",
+        "group": "COMBO",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "_self_attention_stack._initial_projector.weight",
+            "attenuate_col_indices": [
+              22,
+              23,
+              25,
+              26
+            ],
+            "boost_col_indices": [
+              24,
+              27
+            ],
+            "alpha": 0.75,
+            "beta": 1.25
+          },
+          {
+            "primitive": "component_prune_or_temp",
+            "tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight",
+            "rows": [
+              0,
+              64
+            ],
+            "svd_components": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "temperature": 1.5
+          },
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight",
+            "rows": [
+              0,
+              64
+            ],
+            "cols": [
+              0,
+              64
+            ],
+            "svd_components": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "power": 0.5,
+            "preserve_frobenius_norm": true
+          }
+        ],
+        "rationale": "Combined best Cal-6 P1 + P2 + P3 (P1_germ_a75_b125, P2_l0Q_t15, P3_l0out_p50)."
+      },
+      "patch_meta": {
+        "model_id": "sceptr",
+        "patch_id": "C2_P1_germ_a75_b125__PLUS__P2_l0Q_t15__PLUS__P3_l0out_p50",
+        "edited_keys": [
+          "_self_attention_stack._initial_projector.weight",
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight",
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight"
+        ],
+        "scalar_dof": 12,
+        "effective_dof_frac": 7.809652730775239e-05,
+        "raw_slice_params": 8576,
+        "raw_slice_param_frac": 0.0558129848492737,
+        "total_params": 153656,
+        "delta_frob_by_tensor": {
+          "_self_attention_stack._initial_projector.weight": 1.6573747132465022,
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight": 12.018715091460777,
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight": 0.6102723109365281
+        },
+        "rel_frob_by_tensor": {
+          "_self_attention_stack._initial_projector.weight": 0.17548363289310714,
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.in_proj_weight": 0.24582700902467194,
+          "_self_attention_stack._standard_stack._self_attention_stack.layers.0.self_attn.out_proj.weight": 0.09856370913417525
+        },
+        "total_delta_frob": 12.14779139116703,
+        "extra_state": {},
+        "subspace_dof": 1232,
+        "subspace_dof_frac": 0.008017910136929245
+      },
+      "metrics": {
+        "cal_seen": 0.6386060888347982,
+        "cal_unseen": 0.5,
+        "cal_overall": 0.5924040592231988,
+        "cal_gap": 0.1386060888347982,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8775584795321638,
+          "IPSINVHHY": 0.4942434210526316,
+          "IVTDFSVIK": 0.6348012889366272,
+          "RAKFKQLL": 0.5478211658177702,
+          "SALPTNADLY": 0.5,
+          "TDLGQNLLY": 0.5
+        },
+        "pred_mean": 0.3909064826420358,
+        "pred_std": 0.2865831701462273
+      },
+      "deltas": {
+        "cal_seen": -0.026770630613592417,
+        "cal_unseen": 0.0,
+        "cal_overall": -0.01784708707572824,
+        "cal_gap": -0.026770630613592417
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0268 < -0.0250"
+        ],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.026770630613592417,
+        "pred_std": 0.2865831701462273,
+        "n_unique_preds": 687
+      },
+      "eval_sec": 3.606
+    }
+  ],
+  "fold_dedup_ablations": null,
+  "elapsed_sec": 46.98
+}

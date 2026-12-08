@@ -1,0 +1,385 @@
+{
+  "blind_model_id": "model_B",
+  "target_roles": [
+    {
+      "alias_tensor": "T86_weight",
+      "role": "fusion_input_projection",
+      "shape": [
+        2048,
+        3130
+      ]
+    },
+    {
+      "alias_tensor": "T8_bias",
+      "role": "fusion_hidden_bias",
+      "shape": [
+        2048
+      ]
+    },
+    {
+      "alias_tensor": "T40_weight",
+      "role": "logit_readout",
+      "shape": [
+        1,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T25_weight",
+      "role": "context_attn_ligand_ref_proj_0",
+      "shape": [
+        256,
+        32
+      ]
+    },
+    {
+      "alias_tensor": "T92_weight",
+      "role": "context_attn_ligand_ctx_proj_0",
+      "shape": [
+        256,
+        26
+      ]
+    },
+    {
+      "alias_tensor": "T39_weight",
+      "role": "context_attn_ligand_alpha_proj_0",
+      "shape": [
+        1,
+        256
+      ]
+    },
+    {
+      "alias_tensor": "T101_weight",
+      "role": "context_attn_ligand_ref_proj_1",
+      "shape": [
+        256,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T3_weight",
+      "role": "context_attn_ligand_ctx_proj_1",
+      "shape": [
+        256,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T102_weight",
+      "role": "context_attn_ligand_alpha_proj_1",
+      "shape": [
+        1,
+        256
+      ]
+    },
+    {
+      "alias_tensor": "T95_weight",
+      "role": "context_attn_ligand_ref_proj_2",
+      "shape": [
+        256,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T97_weight",
+      "role": "context_attn_ligand_ctx_proj_2",
+      "shape": [
+        256,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T44_weight",
+      "role": "context_attn_ligand_alpha_proj_2",
+      "shape": [
+        1,
+        256
+      ]
+    },
+    {
+      "alias_tensor": "T107_weight",
+      "role": "context_attn_ligand_ref_proj_3",
+      "shape": [
+        256,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T106_weight",
+      "role": "context_attn_ligand_ctx_proj_3",
+      "shape": [
+        256,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T61_weight",
+      "role": "context_attn_ligand_alpha_proj_3",
+      "shape": [
+        1,
+        256
+      ]
+    },
+    {
+      "alias_tensor": "T9_weight",
+      "role": "context_attn_receptor_ref_proj_0",
+      "shape": [
+        256,
+        26
+      ]
+    },
+    {
+      "alias_tensor": "T82_weight",
+      "role": "context_attn_receptor_ctx_proj_0",
+      "shape": [
+        256,
+        32
+      ]
+    },
+    {
+      "alias_tensor": "T60_weight",
+      "role": "context_attn_receptor_alpha_proj_0",
+      "shape": [
+        1,
+        256
+      ]
+    },
+    {
+      "alias_tensor": "T27_weight",
+      "role": "context_attn_receptor_ref_proj_1",
+      "shape": [
+        256,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T11_weight",
+      "role": "context_attn_receptor_ctx_proj_1",
+      "shape": [
+        256,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T63_weight",
+      "role": "context_attn_receptor_alpha_proj_1",
+      "shape": [
+        1,
+        256
+      ]
+    },
+    {
+      "alias_tensor": "T94_weight",
+      "role": "context_attn_receptor_ref_proj_2",
+      "shape": [
+        256,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T37_weight",
+      "role": "context_attn_receptor_ctx_proj_2",
+      "shape": [
+        256,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T51_weight",
+      "role": "context_attn_receptor_alpha_proj_2",
+      "shape": [
+        1,
+        256
+      ]
+    },
+    {
+      "alias_tensor": "T26_weight",
+      "role": "context_attn_receptor_ref_proj_3",
+      "shape": [
+        256,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T110_weight",
+      "role": "context_attn_receptor_ctx_proj_3",
+      "shape": [
+        256,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T89_weight",
+      "role": "context_attn_receptor_alpha_proj_3",
+      "shape": [
+        1,
+        256
+      ]
+    }
+  ],
+  "semantic_slice_map": {
+    "T86_weight": {
+      "slice_0": {
+        "modality": "epitope_smiles_raw",
+        "axis": "col",
+        "range": [
+          0,
+          32
+        ]
+      },
+      "slice_1": {
+        "modality": "epitope_smiles_conv0",
+        "axis": "col",
+        "range": [
+          32,
+          544
+        ]
+      },
+      "slice_2": {
+        "modality": "epitope_smiles_conv1",
+        "axis": "col",
+        "range": [
+          544,
+          1056
+        ]
+      },
+      "slice_3": {
+        "modality": "epitope_smiles_conv2",
+        "axis": "col",
+        "range": [
+          1056,
+          1568
+        ]
+      },
+      "slice_4": {
+        "modality": "tcr_blosum_raw",
+        "axis": "col",
+        "range": [
+          1568,
+          1594
+        ]
+      },
+      "slice_5": {
+        "modality": "tcr_conv0",
+        "axis": "col",
+        "range": [
+          1594,
+          2106
+        ]
+      },
+      "slice_6": {
+        "modality": "tcr_conv1",
+        "axis": "col",
+        "range": [
+          2106,
+          2618
+        ]
+      },
+      "slice_7": {
+        "modality": "tcr_conv2",
+        "axis": "col",
+        "range": [
+          2618,
+          3130
+        ]
+      }
+    }
+  },
+  "baseline_immrep23_metrics": null,
+  "phase2_diagnostics": {
+    "architecture_family": "bimodal_cross_attention",
+    "shortcut_dominance_score": 0.5270294547080994,
+    "cmii": {
+      "n_hidden": 2048,
+      "cmii_unweighted": 0.47297054529190063,
+      "cmii_readout_weighted": 0.472970527527818,
+      "frac_neurons_epitope_dominated_ge80pct": 0.02001953125,
+      "frac_neurons_tcr_dominated_ge80pct": 0.0,
+      "frac_neurons_aux_dominated_ge50pct": 0.0,
+      "readout_mass_epitope_dominated": 0.020019531249999993,
+      "readout_mass_tcr_dominated": 0.0,
+      "readout_mass_aux_dominated": 0.0,
+      "mean_neuron_frac_tcr": 0.18904183331358543,
+      "mean_neuron_frac_epi": 0.3138109609300628,
+      "mean_neuron_frac_aux": 0.0
+    },
+    "context_attention_audit": {
+      "ligand": [
+        {
+          "block": 0,
+          "ref_frobenius": 0.05970387184195385,
+          "ctx_frobenius": 0.9647687881624996,
+          "ref_to_ctx_norm_ratio": 0.06188412454311044,
+          "ref_effective_rank": 1.4325034119069615,
+          "ctx_effective_rank": 1.0358665947086607,
+          "alpha_norm": 0.8495849370956421
+        },
+        {
+          "block": 1,
+          "ref_frobenius": 0.48103424989743593,
+          "ctx_frobenius": 2.6483075540085688,
+          "ref_to_ctx_norm_ratio": 0.1816383634028178,
+          "ref_effective_rank": 1.7422135589296697,
+          "ctx_effective_rank": 1.2115025392411252,
+          "alpha_norm": 1.6667554378509521
+        },
+        {
+          "block": 2,
+          "ref_frobenius": 0.11412723943637891,
+          "ctx_frobenius": 3.178711577471253e-05,
+          "ref_to_ctx_norm_ratio": 3590.3615869159817,
+          "ref_effective_rank": 1.0328108558783409,
+          "ctx_effective_rank": 1.0,
+          "alpha_norm": 0.2412094920873642
+        },
+        {
+          "block": 3,
+          "ref_frobenius": 0.17568404094807602,
+          "ctx_frobenius": 1e-09,
+          "ref_to_ctx_norm_ratio": 175684040.948076,
+          "ref_effective_rank": 1.0000000000001863,
+          "ctx_effective_rank": 0.0,
+          "alpha_norm": 0.21833932399749756
+        }
+      ],
+      "receptor": [
+        {
+          "block": 0,
+          "ref_frobenius": 0.5041519912382717,
+          "ctx_frobenius": 1.1783001749872322,
+          "ref_to_ctx_norm_ratio": 0.4278638007023419,
+          "ref_effective_rank": 1.003075174930265,
+          "ctx_effective_rank": 1.0000791626575651,
+          "alpha_norm": 1.048110008239746
+        },
+        {
+          "block": 1,
+          "ref_frobenius": 0.6215738375918953,
+          "ctx_frobenius": 0.011036052864690138,
+          "ref_to_ctx_norm_ratio": 56.32211490945476,
+          "ref_effective_rank": 1.0000000000011031,
+          "ctx_effective_rank": 1.0000000000010099,
+          "alpha_norm": 0.796844482421875
+        },
+        {
+          "block": 2,
+          "ref_frobenius": 5.161290370350609e-07,
+          "ctx_frobenius": 1e-09,
+          "ref_to_ctx_norm_ratio": 516.1290370350608,
+          "ref_effective_rank": 1.0,
+          "ctx_effective_rank": 0.0,
+          "alpha_norm": 2.0750139810843393e-06
+        },
+        {
+          "block": 3,
+          "ref_frobenius": 1e-09,
+          "ctx_frobenius": 1e-09,
+          "ref_to_ctx_norm_ratio": 1.0,
+          "ref_effective_rank": 0.0,
+          "ctx_effective_rank": 0.0,
+          "alpha_norm": 0.0
+        }
+      ]
+    }
+  }
+}

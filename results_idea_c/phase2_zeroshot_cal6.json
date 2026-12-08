@@ -1,0 +1,124 @@
+{
+  "physics_verification": {
+    "all_physics_checks_passed": true,
+    "bulge_to_anchor_ratio": 153.43,
+    "cdr3a_peptide_com": 3.723,
+    "cdr3b_peptide_com": 5.456,
+    "erank": {
+      "G_cdr3_pep": 4.468,
+      "G_cdr12_mhc": 14.064,
+      "C_cdr3": 5.393,
+      "C_mhc": 5.303
+    },
+    "top1_energy_frac": {
+      "G_cdr3_pep": 0.3995,
+      "G_cdr12_mhc": 0.1897,
+      "C_cdr3": 0.3091,
+      "C_mhc": 0.2807
+    }
+  },
+  "wsp_audit_zeroshot": {
+    "model_class": "GlassBoxTCRpMHC",
+    "erank": {
+      "G_cdr3_pep": 4.4679,
+      "G_cdr12_mhc": 14.0641,
+      "C_cdr3": 5.3926,
+      "C_mhc": 5.3034
+    },
+    "top1_energy_frac": {
+      "G_cdr3_pep": 0.3995,
+      "G_cdr12_mhc": 0.1897,
+      "C_cdr3": 0.3091,
+      "C_mhc": 0.2807
+    },
+    "branch_mer": {
+      "cdr3a_in_G3": 0.4984,
+      "cdr3b_in_G3": 0.5016,
+      "pep_bulge_in_G3": 0.9659,
+      "pep_anchors_in_G3": 0.0001,
+      "cdr3_pep_branch_share": 0.9477,
+      "cdr12_mhc_branch_share": 0.0523,
+      "w_cdr3": 1.0,
+      "w_mhc": 0.25,
+      "eta_mj": 0.5
+    },
+    "biophysical_sign_checks": {
+      "salt_bridge_C00_lt_0": true,
+      "hydrophobic_C11_gt_0": true,
+      "aromatic_C22_gt_0": true,
+      "steric_clash_C33_lt_0": true,
+      "hbond_C45_gt_0": true
+    },
+    "biophysical_signs_preserved": "5/5"
+  },
+  "Regime1_PureZeroShot_Cal6": {
+    "cal_seen_pauc01": 0.5015317672060335,
+    "cal_unseen_pauc01": 0.47803392779469334,
+    "cal_all6_pauc01": 0.4936991540689202,
+    "per_epitope": {
+      "GLCTLVAML": {
+        "group": "Seen",
+        "pauc01": 0.47368421052631576
+      },
+      "IPSINVHHY": {
+        "group": "Seen",
+        "pauc01": 0.47368421052631576
+      },
+      "IVTDFSVIK": {
+        "group": "Seen",
+        "pauc01": 0.564983888292159
+      },
+      "RAKFKQLL": {
+        "group": "Seen",
+        "pauc01": 0.4937747594793435
+      },
+      "SALPTNADLY": {
+        "group": "Unseen",
+        "pauc01": 0.47368421052631576
+      },
+      "TDLGQNLLY": {
+        "group": "Unseen",
+        "pauc01": 0.4823836450630709
+      }
+    }
+  },
+  "Regime1_Cal3Scalar_Cal6": {
+    "selected_scalars": {
+      "w_cdr3": 0.5,
+      "w_mhc": 0.25,
+      "eta_mj": 0.0
+    },
+    "metrics": {
+      "cal_seen_pauc01": 0.5098388702892023,
+      "cal_unseen_pauc01": 0.47803392779469334,
+      "cal_all6_pauc01": 0.49923722279103266,
+      "per_epitope": {
+        "GLCTLVAML": {
+          "group": "Seen",
+          "pauc01": 0.47368421052631576
+        },
+        "IPSINVHHY": {
+          "group": "Seen",
+          "pauc01": 0.4777960526315789
+        },
+        "IVTDFSVIK": {
+          "group": "Seen",
+          "pauc01": 0.5918367346938775
+        },
+        "RAKFKQLL": {
+          "group": "Seen",
+          "pauc01": 0.4960384833050368
+        },
+        "SALPTNADLY": {
+          "group": "Unseen",
+          "pauc01": 0.47368421052631576
+        },
+        "TDLGQNLLY": {
+          "group": "Unseen",
+          "pauc01": 0.4823836450630709
+        }
+      }
+    },
+    "n_grid_candidates": 75
+  }
+}

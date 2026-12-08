@@ -1,0 +1,548 @@
+{
+  "blind_model_id": "model_E",
+  "target_roles": [
+    {
+      "alias_tensor": "T482_weight",
+      "role": "ensemble_fusion_input_projection",
+      "shape": [
+        20,
+        64,
+        560
+      ]
+    },
+    {
+      "alias_tensor": "T89_weight",
+      "role": "fusion_input_projection",
+      "shape": [
+        64,
+        560
+      ]
+    },
+    {
+      "alias_tensor": "T1268_weight",
+      "role": "logit_readout",
+      "shape": [
+        1,
+        64
+      ]
+    },
+    {
+      "alias_tensor": "T649_weight",
+      "role": "blosum50_conv_pep_k1",
+      "shape": [
+        16,
+        1,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T885_weight",
+      "role": "blosum50_conv_pep_k3",
+      "shape": [
+        16,
+        3,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T197_weight",
+      "role": "blosum50_conv_pep_k5",
+      "shape": [
+        16,
+        5,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T376_weight",
+      "role": "blosum50_conv_pep_k7",
+      "shape": [
+        16,
+        7,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T1168_weight",
+      "role": "blosum50_conv_pep_k9",
+      "shape": [
+        16,
+        9,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T1101_weight",
+      "role": "blosum50_conv_a1_k1",
+      "shape": [
+        16,
+        1,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T426_weight",
+      "role": "blosum50_conv_a1_k3",
+      "shape": [
+        16,
+        3,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T670_weight",
+      "role": "blosum50_conv_a1_k5",
+      "shape": [
+        16,
+        5,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T1045_weight",
+      "role": "blosum50_conv_a1_k7",
+      "shape": [
+        16,
+        7,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T136_weight",
+      "role": "blosum50_conv_a1_k9",
+      "shape": [
+        16,
+        9,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T720_weight",
+      "role": "blosum50_conv_a2_k1",
+      "shape": [
+        16,
+        1,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T1138_weight",
+      "role": "blosum50_conv_a2_k3",
+      "shape": [
+        16,
+        3,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T129_weight",
+      "role": "blosum50_conv_a2_k5",
+      "shape": [
+        16,
+        5,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T1383_weight",
+      "role": "blosum50_conv_a2_k7",
+      "shape": [
+        16,
+        7,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T143_weight",
+      "role": "blosum50_conv_a2_k9",
+      "shape": [
+        16,
+        9,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T1279_weight",
+      "role": "blosum50_conv_a3_k1",
+      "shape": [
+        16,
+        1,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T521_weight",
+      "role": "blosum50_conv_a3_k3",
+      "shape": [
+        16,
+        3,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T352_weight",
+      "role": "blosum50_conv_a3_k5",
+      "shape": [
+        16,
+        5,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T683_weight",
+      "role": "blosum50_conv_a3_k7",
+      "shape": [
+        16,
+        7,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T1434_weight",
+      "role": "blosum50_conv_a3_k9",
+      "shape": [
+        16,
+        9,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T1217_weight",
+      "role": "blosum50_conv_b1_k1",
+      "shape": [
+        16,
+        1,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T1387_weight",
+      "role": "blosum50_conv_b1_k3",
+      "shape": [
+        16,
+        3,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T425_weight",
+      "role": "blosum50_conv_b1_k5",
+      "shape": [
+        16,
+        5,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T737_weight",
+      "role": "blosum50_conv_b1_k7",
+      "shape": [
+        16,
+        7,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T566_weight",
+      "role": "blosum50_conv_b1_k9",
+      "shape": [
+        16,
+        9,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T42_weight",
+      "role": "blosum50_conv_b2_k1",
+      "shape": [
+        16,
+        1,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T886_weight",
+      "role": "blosum50_conv_b2_k3",
+      "shape": [
+        16,
+        3,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T323_weight",
+      "role": "blosum50_conv_b2_k5",
+      "shape": [
+        16,
+        5,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T525_weight",
+      "role": "blosum50_conv_b2_k7",
+      "shape": [
+        16,
+        7,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T785_weight",
+      "role": "blosum50_conv_b2_k9",
+      "shape": [
+        16,
+        9,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T134_weight",
+      "role": "blosum50_conv_b3_k1",
+      "shape": [
+        16,
+        1,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T1124_weight",
+      "role": "blosum50_conv_b3_k3",
+      "shape": [
+        16,
+        3,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T1232_weight",
+      "role": "blosum50_conv_b3_k5",
+      "shape": [
+        16,
+        5,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T1364_weight",
+      "role": "blosum50_conv_b3_k7",
+      "shape": [
+        16,
+        7,
+        20
+      ]
+    },
+    {
+      "alias_tensor": "T901_weight",
+      "role": "blosum50_conv_b3_k9",
+      "shape": [
+        16,
+        9,
+        20
+      ]
+    }
+  ],
+  "semantic_slice_map": {
+    "T89_weight": {
+      "slice_0": {
+        "modality": "pep",
+        "axis": "col",
+        "range": [
+          0,
+          80
+        ]
+      },
+      "slice_1": {
+        "modality": "a1",
+        "axis": "col",
+        "range": [
+          80,
+          160
+        ]
+      },
+      "slice_2": {
+        "modality": "a2",
+        "axis": "col",
+        "range": [
+          160,
+          240
+        ]
+      },
+      "slice_3": {
+        "modality": "a3",
+        "axis": "col",
+        "range": [
+          240,
+          320
+        ]
+      },
+      "slice_4": {
+        "modality": "b1",
+        "axis": "col",
+        "range": [
+          320,
+          400
+        ]
+      },
+      "slice_5": {
+        "modality": "b2",
+        "axis": "col",
+        "range": [
+          400,
+          480
+        ]
+      },
+      "slice_6": {
+        "modality": "b3",
+        "axis": "col",
+        "range": [
+          480,
+          560
+        ]
+      }
+    },
+    "T482_weight": {
+      "slice_0": {
+        "modality": "pep",
+        "axis": "col",
+        "range": [
+          0,
+          80
+        ]
+      },
+      "slice_1": {
+        "modality": "a1",
+        "axis": "col",
+        "range": [
+          80,
+          160
+        ]
+      },
+      "slice_2": {
+        "modality": "a2",
+        "axis": "col",
+        "range": [
+          160,
+          240
+        ]
+      },
+      "slice_3": {
+        "modality": "a3",
+        "axis": "col",
+        "range": [
+          240,
+          320
+        ]
+      },
+      "slice_4": {
+        "modality": "b1",
+        "axis": "col",
+        "range": [
+          320,
+          400
+        ]
+      },
+      "slice_5": {
+        "modality": "b2",
+        "axis": "col",
+        "range": [
+          400,
+          480
+        ]
+      },
+      "slice_6": {
+        "modality": "b3",
+        "axis": "col",
+        "range": [
+          480,
+          560
+        ]
+      }
+    }
+  },
+  "baseline_immrep23_metrics": {
+    "immrep23_seen_macro_pauc01": 0.6229,
+    "immrep23_unseen_macro_pauc01": 0.5286,
+    "seen_minus_unseen_cliff": 0.0943
+  },
+  "phase2_diagnostics": {
+    "architecture_family": "multiscale_cnn_dense",
+    "shortcut_dominance_score": 0.09341543614864345,
+    "cmii_ensemble_mean": {
+      "n_hidden": 64.0,
+      "cmii_unweighted": 0.9018092066049576,
+      "cmii_readout_weighted": 0.9065845638513566,
+      "frac_neurons_epitope_dominated_ge80pct": 0.003125,
+      "frac_neurons_tcr_dominated_ge80pct": 0.146875,
+      "frac_neurons_aux_dominated_ge50pct": 0.0,
+      "readout_mass_epitope_dominated": 0.007435661368072033,
+      "readout_mass_tcr_dominated": 0.12596966177225113,
+      "readout_mass_aux_dominated": 0.0,
+      "mean_neuron_frac_tcr": 0.618380194274162,
+      "mean_neuron_frac_epi": 0.38161980517017985,
+      "mean_neuron_frac_aux": 0.0
+    },
+    "top_selective_peptide_conv_filters_fold0": [
+      {
+        "kernel_size": 9,
+        "filter_idx": 0,
+        "dense_col_idx": 64,
+        "frobenius_norm": 3.3204185962677,
+        "blosum50_consensus_motif": "IKSQYWQML",
+        "top_activating_epitope": "RAKFKQLL",
+        "top_epitope_group": "Seen",
+        "selectivity_max_over_mean": 19.9999311232297
+      },
+      {
+        "kernel_size": 9,
+        "filter_idx": 8,
+        "dense_col_idx": 72,
+        "frobenius_norm": 2.3853721618652344,
+        "blosum50_consensus_motif": "WGVMGYMYN",
+        "top_activating_epitope": "GILGFVFTL",
+        "top_epitope_group": "Seen",
+        "selectivity_max_over_mean": 19.99991734507122
+      },
+      {
+        "kernel_size": 7,
+        "filter_idx": 10,
+        "dense_col_idx": 58,
+        "frobenius_norm": 2.6440794467926025,
+        "blosum50_consensus_motif": "WGVMGYM",
+        "top_activating_epitope": "GILGFVFTL",
+        "top_epitope_group": "Seen",
+        "selectivity_max_over_mean": 19.999883296554522
+      },
+      {
+        "kernel_size": 5,
+        "filter_idx": 5,
+        "dense_col_idx": 37,
+        "frobenius_norm": 2.987180233001709,
+        "blosum50_consensus_motif": "VGMMG",
+        "top_activating_epitope": "GILGFVFTL",
+        "top_epitope_group": "Seen",
+        "selectivity_max_over_mean": 19.9998682408153
+      },
+      {
+        "kernel_size": 9,
+        "filter_idx": 13,
+        "dense_col_idx": 77,
+        "frobenius_norm": 3.0989294052124023,
+        "blosum50_consensus_motif": "HQSQNWYCW",
+        "top_activating_epitope": "NLVPMVATV",
+        "top_epitope_group": "Seen",
+        "selectivity_max_over_mean": 19.5644327088358
+      },
+      {
+        "kernel_size": 9,
+        "filter_idx": 5,
+        "dense_col_idx": 69,
+        "frobenius_norm": 3.4070963859558105,
+        "blosum50_consensus_motif": "GYVYTMWKK",
+        "top_activating_epitope": "GILGFVFTL",
+        "top_epitope_group": "Seen",
+        "selectivity_max_over_mean": 19.302718970762072
+      }
+    ]
+  }
+}

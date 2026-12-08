@@ -1,0 +1,364 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,citecolor=blue!55!black,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray} Weight-Space Programming for Biological Model Diagnosis vs. Generalization}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\newcounter{promptbox}
+
+\begin{document}
+\thispagestyle{plain}
+{\Large\sffamily\bfseries\noindent Weight-Space Programming Diagnoses Hidden Shortcuts in Biological Sequence Models but Neither Rescues Pretrained Generalization nor Compiles Complex Recognition\par}
+\vspace{8pt}
+\noindent{\normalsize\sffamily [Author Name(s)]}\\[2pt]
+\noindent{\small\itshape [Affiliation(s)]}\\[2pt]
+\noindent{\small Correspondence: \texttt{[Corresponding Email]} | December 2026}
+\vspace{8pt}
+\noindent\rule{\textwidth}{0.6pt}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent Weight-Space Programming (WSP) uses reasoning agents or direct linear-algebraic interventions to read, edit, or write neural network parameters without gradient descent, and has recently demonstrated striking successes on low-dimensional games, control policies, and small language models. Whether these capabilities transfer to complex biological sequence modeling remains largely unexplored. Here, we systematically evaluate all three primitives of WSP (\textbf{reading}, \textbf{editing}, and \textbf{writing}) on the canonical immunoinformatics challenge of T-cell receptor--peptide--MHC (TCR--pMHC) binding prediction, where published models perform well on familiar viral epitopes yet collapse near random chance on unseen antigens. Our experiments reveal a sharp operational boundary. First, \textbf{weight-space reading is highly effective for model diagnosis}: under strict blindness (zero model names, biological labels, or test scores), isolated LLM auditors pinpointed the dominant failure mechanism in \textbf{7 out of 7} published pretrained models with \textbf{0} deterministic verification errors (tolerance $\le$ 10\textsuperscript{$-$3}) and uncovered \textbf{5} previously unreported checkpoint flaws, including bit-identical duplicate folds in \texttt{NetTCR-2.2} (\texttt{t.0.v.3} == \texttt{t.3.v.1}) whose removal halves inference cost while preserving calibration and slightly improving unseen-epitope accuracy (+0.0088 macro pAUC\textsubscript{0.1}). Second, \textbf{weight-space editing fails to improve pretrained generalization}: split-hygienic surgical patching on \texttt{Locked-14} IMMREP23 produced no statistically significant unseen-epitope gains in the 7 tested models (all \textit{p} $\ge$ 0.26), with Frobenius-matched random and uniform L2 shrinkage controls exposing false positives in \texttt{TITAN} and \texttt{PanPep}, while ablating verified shortcuts collapsed memorized viral epitopes (\texttt{ERGO-II} \texttt{GILGFVFTL} $-$0.112). Third, \textbf{weight-space writing cannot synthesize complex biological pattern recognition}: compiling canonical biophysical potentials (\texttt{Miyazawa--Jernigan}, \texttt{BLOSUM62}, electrostatic, hydrophobic, and steric rules) zero-shot into a shortcut-free bilinear architecture matched \textbf{5 out of 7} pretrained models at zero gradient steps (0.5211 unseen pAUC\textsubscript{0.1}), yet every 1D regime plateaued inside 0.496--0.521 because fixed sequence-level weights cannot capture per-complex 3D TCR--pMHC conformational geometry. We conclude that scientists should adopt WSP for pre-deployment model auditing and compression, but should not rely on weight-space editing or hand-compiled weights to solve complex biological recognition problems.
+\vspace{4pt}\par\noindent\textbf{Keywords:} Weight-Space Programming, Model Auditing, TCR--pMHC Specificity, Shortcut Learning, Generalization, Structural Biophysics
+\end{abstract}
+\vspace{4pt}
+
+\section{Introduction}
+\label{sec:intro}
+
+Recent work on \textbf{Weight-Space Programming (WSP)} treats neural network parameters as an inspectable, directly editable medium rather than an opaque byproduct of gradient descent \citep{takehi2026wsp}. In an initial demonstration across compact architectures, \citet{takehi2026wsp} showed that a general-purpose reasoning model (\texttt{GPT-6 Astra}) can \textbf{read} raw weight matrices to identify 4/4 arcade game policies (including \texttt{Breakout} at 99\% confidence from 17,253 parameters) and 3/3 image-generating denoising diffusion models (identifying \texttt{Circles} at 84\% confidence while revealing a telling hollow-ring outline rather than a filled disk, proving direct weight inspection without forward simulation), \textbf{edit} 3.5\% of weights (6,073/171,664) in a stalled Kinetix physics controller to lift task success from 0\% to 100\% across 1,024 episodes, and \textbf{write} a complete zero-shot policy from an all-zero initialization on MinAtar \texttt{Breakout} that achieved a mean score of 517.4, which is 20.5$\times$ higher than proximal policy optimization trained for 500 million steps (25.3).
+
+Follow-up benchmarking on open-weight Large Language Models (LLMs), however, revealed a striking scale and capability asymmetry. \citet{hu2026wsp} evaluated 16 gradient-free \texttt{GPT-6 Astra} editing trajectories (each bounded to $\le$ 50 forward-tool requests) across seven benchmark families on \texttt{Qwen3.5-0.8B} and \texttt{Qwen3.5-9B}. On the weaker 0.8B model, localized edits produced large held-out gains with partial cross-task transfer, including +29.45 percentage points on \texttt{MATH-500} from modifying only 1,023 parameters, +4.42 on \texttt{GPQA Diamond}, +36.72 on \texttt{IFEval}, and +17.11 on \texttt{SciBench}. By contrast, on the already strong 9B model, held-out gains shrank to $-$0.35 through +3.03 percentage points, and \textbf{6 of 16 trajectories ultimately reverted to the original weights} when development improvements failed to generalize. This raises an urgent practical question for computational biologists and applied machine learning scientists: \textit{where does WSP actually help on messy, high-dimensional scientific modeling tasks, and where does it fail?}
+
+T-cell receptor--peptide--MHC (TCR--pMHC) binding prediction provides an ideal, high-stakes biological testbed for answering this question. Adaptive T-cell immunity hinges on the stereospecific recognition of short peptide epitopes cradled inside polymorphic MHC molecules by hypervariable TCR complementarity-determining regions (CDR1--3$\alpha$/$\beta$) \citep{garcia1996tcr}. Accurate computational predictors would accelerate vaccine design and personalized cancer immunotherapy, yet recent independent benchmarks demonstrate severe generalization failure \citep{nielsen2024immrep23,lu2026assessment,liao2026benchmark}. In particular, \citet{liao2026benchmark} evaluated eight prominent published models (\texttt{ERGO} \citep{springer2020ergo}, \texttt{ERGO-II} \citep{springer2021ergo2}, \texttt{NetTCR-2.0} \citep{montemurro2021nettcr2}, \texttt{NetTCR-2.2} \citep{jensen2024nettcr22}, \texttt{TITAN} \citep{weber2021titan}, \texttt{EPACT} \citep{zhang2025epact}, \texttt{PanPep} \citep{gao2023panpep}, and \texttt{SCEPTR} \citep{nagano2025sceptr}) across three rigorously de-leaked test suites: \texttt{TetTCR-SeqHD} viral versus Type 1 Diabetes self-antigens (stripping 40--70\% of test TCRs within Levenshtein distance $\le$ 3 of training sets) \citep{ma2021tettcr}, \texttt{IMMREP23} seen versus unseen epitopes with lab-confirmed true negatives \citep{nielsen2024immrep23}, and quantitative SARS-CoV-2 \texttt{YLQPRTFLL} single-amino-acid mutational \texttt{Fingerprinting} \citep{malone2025fingerprinting}. While models reached moderate accuracy (\textasciitilde{}0.50--0.67 macro pAUC\textsubscript{0.1}) on familiar viral or seen epitopes, \textbf{all eight dropped to near-random performance (\textasciitilde{}0.50)} on unseen/self peptides and single-residue mutants (Fingerprinting pAUC\textsubscript{0.1} 0.483--0.527; zero statistically significant global Spearman correlation; Table~\ref{tab:liao}). The 8 models are likely performing poorly on unseen data because they predict binding primarily from single-input statistical cues (such as familiar viral peptide motifs, MHC allele labels, or training-set frequency) rather than true cross-interface recognition between the TCR and peptide. We refer to these cues as ``shortcuts,'' and each model has its own unique shortcut.
+
+Why do published TCR--pMHC models fail on unseen epitopes, and can WSP diagnose, repair, or replace them? We designed a three-pillar empirical study mirroring the full scope of WSP (Figure~\ref{fig:overview}): \textbf{(1) Weight-Space Reading (Model Auditing)} tests whether strict-blind weight inspection can reverse-engineer hidden shortcuts and structural defects across all 7 models with publicly downloadable pretrained checkpoints (\texttt{NetTCR-2.0} has no public weights and is excluded); \textbf{(2) Weight-Space Editing (Surgical Patching)} tests whether gradient-free surgical excision of those verified shortcuts improves unseen-epitope generalization on a sealed \texttt{Locked-14} split of \texttt{IMMREP23} relative to exact Frobenius-matched random and shrinkage controls; and \textbf{(3) Weight-Space Writing (Biophysics Compilation)} tests whether compiling explicit biophysical interaction potentials directly into a shortcut-free bilinear architecture, with or without subsequent fine-tuning, can recognize complex unseen TCR--pMHC patterns. Together, these three experiments define a clear, evidence-based guideline for the scientific community: \textbf{WSP is remarkably valuable for auditing and compressing biological models, but neither rescues pretrained generalization nor writes models capable of complex biological pattern recognition.}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.93\textwidth]{figures/fig1_framework_and_cliff.png}
+  \caption{\textbf{Three-pillar Weight-Space Programming evaluation and the TCR--pMHC unseen-epitope generalization cliff.} \textbf{(A)} Summary of the three WSP primitives evaluated in this study: strict-blind weight reading (effective for diagnosis and compression), gradient-free surgical weight editing (0/7 unseen accuracy gains), and zero-shot biophysics-compiled weight writing (1D sequence ceiling at 0.496--0.521). \textbf{(B)} Baseline macro pAUC\textsubscript{0.1} on \texttt{IMMREP23} (Full-20: 13 seen vs. 7 unseen epitopes) across all seven published pretrained checkpoints, illustrating the universal drop toward chance (0.500) under epitope shift. \texttt{SCEPTR} lacks an epitope encoder and serves as a theoretical negative control.}
+  \label{fig:overview}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Benchmark context from Liao et al. (2026) and local IMMREP23 reproduction across the eight reviewed TCR--pMHC models.}
+  \label{tab:liao}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.149\textwidth} >{\raggedright\arraybackslash}p{0.187\textwidth} >{\raggedright\arraybackslash}p{0.097\textwidth} >{\raggedright\arraybackslash}p{0.106\textwidth} >{\raggedright\arraybackslash}p{0.097\textwidth} >{\raggedright\arraybackslash}p{0.142\textwidth} >{\raggedright\arraybackslash}p{0.142\textwidth}}
+    \toprule
+    \textbf{Model} & \textbf{Architecture Family} & \textbf{Params} & \textbf{FP pAUC\textsubscript{0.1}} & \textbf{FP $\rho$} & \textbf{IMMREP23 Seen} & \textbf{IMMREP23 Unseen} \\
+    \midrule
+    ERGO & Concat. MLP + LSTM & 6.56M & 0.527 & 0.00 & 0.655 & 0.517 \\
+    ERGO-II & Multi-feature MLP & 4.04M & 0.496 & 0.06 & 0.595 & 0.498 \\
+    NetTCR-2.0* & Shallow 1D-CNN & --- & 0.520 & $-$0.04 & --- (no weights) & --- (no weights) \\
+    NetTCR-2.2 & 20-fold multi-CNN & 1.85M & 0.503 & 0.03 & 0.623 & 0.529 \\
+    TITAN & SMILES cross-attn. & 15.51M & 0.483 & $-$0.17 & 0.572 & 0.520 \\
+    EPACT (clf) & Dual-PLM + MLP & 34.31M & 0.519 & 0.10 & 0.659 & 0.500 \\
+    PanPep & Meta-learning NTM & 5.93K & 0.515 & 0.11 & 0.515 & 0.505 \\
+    SCEPTR (Ctrl) & TCR-only Transf. & 153.7K & 0.506 & 0.10 & 0.716 & 0.500 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{3pt}\par\noindent\begin{minipage}{0.98\textwidth}\scriptsize\textit{Note:} FP pAUC\textsubscript{0.1} and global Spearman $\rho$ are verbatim values from Liao et al. (2026), Fig. 1c--d (random chance = 0.500; zero models show significant global $\rho$). IMMREP23 Seen (13 epitopes) and Unseen (7 epitopes) columns report our local Full-20 baseline reproduction on the 7 publicly downloadable checkpoints. *NetTCR-2.0 publishes no pretrained weights and is excluded from weight auditing and patching.\end{minipage}
+\end{table}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Weight-Space Reading Excels at Model Diagnosis and Compression}
+\label{sec:reading}
+
+To evaluate whether LLM-assisted weight reading can diagnose real biological models without confirmation bias, we exported all seven publicly available pretrained checkpoints (\texttt{ERGO}, \texttt{ERGO-II}, \texttt{NetTCR-2.2}, \texttt{EPACT}, \texttt{PanPep}, \texttt{TITAN}, and TCR-only \texttt{SCEPTR}) into anonymized safetensors bundles (\texttt{model\_A} through \texttt{model\_G}, tensors renamed \texttt{T0\_weight}..\texttt{Tk\_weight}, contiguous modality column blocks labeled \texttt{slice\_0}..\texttt{slice\_k}). Seven isolated auditing sessions received identical generic prompts (Box~\ref{box:prompt}; Section~\ref{sec:methods_reading}) with \textbf{zero model names, zero biological feature labels, and zero benchmark metrics} (Strict-Blind Pass 1), followed by failure-guided target ranking (Pass 2). Every reported tensor index, singular value, cosine similarity, effective rank (\texttt{erank}), and modality energy ratio (\texttt{MER}) was independently recomputed from the raw weight files by a deterministic Python verifier (tolerance $\le$ 10\textsuperscript{$-$3}).
+
+Across \textbf{all 7 models}, strict-blind reading pinpointed the exact dominant shortcut mechanism purely from numerical weight geometry, with \textbf{0 verification failures} across 76 Pass 1 anomaly claims and 21 Pass 2 patch targets (Table~\ref{tab:reading}). More strikingly, \textbf{5 of 7 sessions uncovered previously unreported checkpoint flaws and cross-layer cancellations} that standard single-layer diagnostics completely missed (Figure~\ref{fig:reading}):
+
+\begin{itemize}
+  \item \textbf{\texttt{ERGO} (\texttt{model\_D}): Destructive TCR cancellation hidden behind balanced first-layer norms (Figure~\ref{fig:reading}A).} At the hidden layer \texttt{T2\_weight} (500 $\times$ 1,000), raw Frobenius energy appears nearly balanced (57.3\% \texttt{slice\_0} [CDR3$\beta$], 42.7\% \texttt{slice\_1} [peptide]; single-layer cross-modal interaction index \texttt{CMII} = 0.981). The blind auditor noticed extreme bimodality in readout \texttt{T19\_weight} (kurtosis = 1.29; empty gap [$-$0.195, +0.079] splitting 255 negative and 245 positive neurons, correlated at \textit{r} = 0.9418 with \texttt{T13\_bias}). Composing \texttt{T19 @ T2} revealed that positive and negative clusters align positively on \texttt{slice\_0} (cos = +0.81), causing \textbf{destructive cancellation (cos = $-$0.7991)} that collapses \texttt{slice\_0} to \textbf{18.3\%} of linear readout while funneling \textbf{81.68\%} onto \texttt{slice\_1} (95.49\% within the top 10 singular directions; 47.28\% of the 500 readout weights align onto four peptide singular vectors \texttt{[5, 9, 7, 1]}).
+  \item \textbf{\texttt{NetTCR-2.2} (\texttt{model\_E}): Half-rank 20-fold ensemble collapse and bit-identical duplicate folds (Figure~\ref{fig:reading}B).} Unfolding the stacked dense fusion tensor \texttt{T482\_weight} (20 $\times$ 64 $\times$ 560) across its 20 ensemble slots exposed an abrupt singular-value cliff after mode 10 (\textit{s}\textsubscript{10} = 83.6 $\rightarrow$ \textit{s}\textsubscript{11} = 10.7; \textit{s}\textsubscript{20} = 2.58 $\times$ 10\textsuperscript{$-$14}; \texttt{erank} = 9.023). Pairwise cosine analysis uncovered \textbf{10 near-duplicate twin pairs} (cos = 0.9745--1.0000), including \textbf{bit-for-bit identical checkpoints at slots 3 and 16} (published folds \texttt{t.0.v.3} and \texttt{t.3.v.1}). Simultaneously, composing \texttt{T1166 @ T482} showed that \texttt{slice\_0} (peptide) captures \textbf{72.64\%} of linear readout via one conserved all-same-sign DC mode (|cos(\textit{u}\textsubscript{1}, \textit{w}\textsubscript{out})| = 0.7105), starving hypervariable CDR3$\alpha$+$\beta$ to \textbf{7.53\%}. On live \texttt{IMMREP23} inference, folds \texttt{t.0.v.3} and \texttt{t.3.v.1} produced identically zero prediction difference (max|pred\textsubscript{3} $-$ pred\textsubscript{16}| = 0.00). Pruning the 10 duplicate twin folds (\textbf{20 $\rightarrow$ 10 models}) \textbf{halves inference compute}, preserves ensemble epistemic spread (0.08328 $\rightarrow$ 0.08297), and slightly improves \texttt{Locked-14} accuracy (Seen +0.0007; Unseen \textbf{+0.0088}, 0.5204 $\rightarrow$ 0.5291; Full-20 Unseen 0.5286 $\rightarrow$ 0.5316). This delivers an immediate, risk-free engineering win from WSP diagnosis.
+  \item \textbf{\texttt{EPACT} (\texttt{model\_A}): Graph-free wiring reconstruction, rank-10 two-tower lock, and dual-head disconnect (Figure~\ref{fig:reading}C).} Without network graph metadata, the blind auditor matched singular-vector overlaps across unlabeled 512 $\times$ 512 matrices to reconstruct both dual-PLM projector towers (\texttt{T3 $\rightarrow$ T47} [\texttt{tcr\_projector}] and \texttt{T38 $\rightarrow$ T35} [\texttt{epi\_projector}]). It discovered that \texttt{T47} (\texttt{erank} = 125.0 vs. 244--309 in peer layers) locks \textbf{97.62\%} of its top-10 left subspace onto \texttt{T35}, collapsing the composed cross-stream bilinear operator \texttt{T3\textsuperscript{T} T47\textsuperscript{T} T35 T38} to \textbf{\texttt{erank} = 7.772 (99.87\% of energy in 10 viral-anchor modes)}. Separately, the published classification head (\texttt{T18 @ T1} = \texttt{clf.3 @ clf.0}) bypasses both projectors entirely, assigning \textbf{79.78\%} of linear readout to \texttt{tcr\_coembedding} while destructively canceling \texttt{pmhc\_coembedding} (cos = $-$0.9072). Consistent with this diagnosis, raw cosine \texttt{Similarity} (0.5114) slightly outperformed \texttt{clf} \texttt{Pred} (0.5031) on \texttt{Locked-14} Unseen.
+  \item \textbf{\texttt{ERGO-II} (\texttt{model\_G}): Categorical metadata hijack, 1.30\% CDR3 readout, and dead V/J tables (Figure~\ref{fig:reading}D).} Adding seven auxiliary inputs to the original \texttt{ERGO} model degraded both \texttt{IMMREP23} Seen (0.6548 $\rightarrow$ 0.5949) and Unseen (0.5170 $\rightarrow$ 0.4976). Blind reading explained why: in fusion layer \texttt{T16\_weight} (\texttt{hidden\_layer2.weight}), auxiliary slices (\texttt{MHC}, \texttt{V/J} genes, \texttt{tcell\_type}) consume 53.90\% of Frobenius energy and peptide consumes 39.40\%, squeezing \texttt{CDR3$\beta$ + CDR3$\alpha$} (21.0\% of input dimensions) down to \textbf{6.70\% MER and 1.30\% of composed \texttt{T38 @ T16} linear readout}. Meanwhile, \texttt{mhc\_allele} hijacks \textbf{49.05\%} of linear readout, the 1D \texttt{tcell\_type} indicator reaches \textbf{49.38$\times$} dimension-normalized energy (\textbf{183.8$\times$} readout-weighted in the $\beta$-only head \texttt{T11}), and upstream lookup tables contain \textbf{36.0\% (77/214)} identically zero \texttt{V}-gene rows and \textbf{23.6\% (17/72)} zero \texttt{J}-gene rows.
+  \item \textbf{Remaining three checkpoints (\texttt{PanPep}, \texttt{TITAN}, and \texttt{SCEPTR}):} In \texttt{PanPep} (\texttt{model\_F}), blind auditing exposed rank-1 collapse in the Neural Turing Machine memory bank (\texttt{ntm.content\_memory} \texttt{erank} = 1.0091, pairwise cosines 0.9954--0.9986), a \textbf{4.58$\times$} norm spike at the \texttt{[224:256]} peptide--TCR concatenation seam concentrated entirely in \texttt{Vt[0]}, and 5/16 Conv2D channels at float32 subnormal zero (5.6 $\times$ 10\textsuperscript{$-$45}). In \texttt{TITAN} (\texttt{model\_B}), blind reading found \textbf{80.2\% (458/571)} identically zero SMILES vocabulary embeddings, \textbf{100\%} dead \texttt{tcr\_conv2}, rank-1 \texttt{tcr\_conv1}, \textbf{all 16 cross-attention blocks dead or collapsed to \texttt{erank} 1.00--1.74}, and \textbf{82.1\%} dead columns in \texttt{dense\_0}, directly explaining its lowest Fingerprinting score (0.483). In negative control \texttt{SCEPTR} (\texttt{model\_C}), the auditor independently flagged 6 \texttt{cdr\_compartment} columns absorbing \textbf{49.27\%} of initial projection energy (70.82\% in germline CDR1/2) and Layer-0 \texttt{Q\textsuperscript{T}K} rank-3.23 routing.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig2_reading_case_studies.png}
+  \caption{\textbf{Strict-blind weight-space diagnoses across four pretrained TCR--pMHC models.} Every pathology was discovered purely from anonymized weight matrices (\texttt{T0..Tk}, \texttt{slice\_0..slice\_k}) with zero biological labels or benchmark scores and verified deterministically against raw checkpoints (tolerance $\le$ 10\textsuperscript{$-$3}). \textbf{(A)} \texttt{ERGO}: bimodal \texttt{T19} readout cancels \texttt{CDR3$\beta$} (cos = $-$0.799) and flips linear readout to 81.7\% peptide. \textbf{(B)} \texttt{NetTCR-2.2}: 20-fold ensemble collapses to \texttt{erank} = 9.02 with 10 near-duplicate twin pairs and bit-identical slots 3 and 16. \textbf{(C)} \texttt{EPACT}: cross-stream bilinear operator locks 99.87\% of energy into 10 shared modes (\texttt{erank} = 7.77), while the separate \texttt{clf} head cancels pMHC (cos = $-$0.907). \textbf{(D)} \texttt{ERGO-II}: \texttt{MHC} (49.1\%) and 1D \texttt{tcell\_type} starve \texttt{CDR3$\alpha$+$\beta$} to 1.30\% readout alongside 36.0\% dead V-gene and 23.6\% dead J-gene rows.}
+  \label{fig:reading}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Strict-blind weight-space reading scorecard across all seven published pretrained TCR--pMHC checkpoints.}
+  \label{tab:reading}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.116\textwidth} >{\raggedright\arraybackslash}p{0.084\textwidth} >{\raggedright\arraybackslash}p{0.076\textwidth} >{\raggedright\arraybackslash}p{0.097\textwidth} >{\raggedright\arraybackslash}p{0.371\textwidth} >{\raggedright\arraybackslash}p{0.176\textwidth}}
+    \toprule
+    \textbf{Model} & \textbf{Blind ID} & \textbf{CMII} & \textbf{Shortcut Readout} & \textbf{Blind Weight-Space Diagnosis (Pass 1, Zero Labels)} & \textbf{Actionable Finding} \\
+    \midrule
+    ERGO & model\_D & 0.981 & 81.7\% pep & Bimodal readout cancels CDR3$\beta$ (cos = $-$0.799); 95.5\% in top-10 SVs & Exposed hidden cancellation \\
+    ERGO-II & model\_G & 0.691 & 98.7\% aux+pep & MHC 49.1\%, 1D tcell\_type 49.4$\times$/183.8$\times$; CDR3$\alpha$+$\beta$ 1.30\%; 36\%/24\% dead V/J & Explains ERGO$\rightarrow$ERGO-II drop \\
+    NetTCR-2.2 & model\_E & 0.907 & 72.6\% pep & Ensemble erank = 9.02, 10 twin pairs, slots 3==16; rank-1 pep DC mode & 20$\rightarrow$10 folds (2$\times$ speedup) \\
+    EPACT & model\_A & 0.979 & 79.8\% TCR & 97.6\% shared top-10 projector lock (erank 7.77); clf cancels pMHC ($-$0.907) & Dual-head disconnect found \\
+    PanPep & model\_F & --- & 99.8\% Vt[0] & Memory rank-1.009 (cos 0.995--0.999); 4.58$\times$ seam spike; 5 dead convs & Zero-shot collapse traced \\
+    TITAN & model\_B & 0.473 & 64.0\% SMILES & 80.2\% dead SMILES rows; 16 dead/rank-1 attn blocks; 82.1\% dead dense cols & Sparsity collapse diagnosed \\
+    SCEPTR & model\_C & --- & 49.3\% comp. & 6 germline compartment cols dominate; Layer-0 Q\textsuperscript{T}K erank = 3.23 & Negative control validated \\
+    \bottomrule
+  \end{tabular}
+  \vspace{3pt}\par\noindent\begin{minipage}{0.98\textwidth}\scriptsize\textit{Note:} All 7/7 models passed deterministic verification (0 errors across 76 Pass 1 anomalies and 21 Pass 2 targets at tol $\le$ 10\textsuperscript{$-$3}). CMII = single-layer Cross-Modal Interaction Index (1.0 = balanced). Shortcut Readout = composed linear readout energy share outside hypervariable CDR3--peptide interaction.\end{minipage}
+\end{table}
+
+\subsection{Weight-Space Editing Fails to Improve Pretrained Accuracy}
+\label{sec:editing}
+
+Having verified shortcut subspaces in every model, we next tested the central editing hypothesis: \textit{were those high-norm shortcuts merely masking latent, generalizable biophysical circuits that gradient-free surgical excision could unlock?} To prevent any selection bias, we partitioned \texttt{IMMREP23} (3,484 pairs, 20 epitopes) into a strictly epitope-disjoint calibration split (\texttt{Cal-6}: 4 seen + 2 unseen epitopes, 992 pairs) used exclusively for hyperparameter tuning and guardrails, and an untouched final evaluation split (\texttt{Locked-14}: 9 seen + 5 unseen epitopes, 2,492 pairs) scored once. Across all 7 checkpoints (8 prediction heads, evaluating both \texttt{EPACT-clf} and \texttt{EPACT-sim}), we applied localized spectral and rank-k edits (\texttt{orthogonal\_projection}, \texttt{spectral\_whitening}, \texttt{channel\_rebalance}, and \texttt{component\_prune\_or\_temp}) spanning only \textbf{0.0002\%--0.40\%} of effective subspace degrees of freedom. Every locked patch was evaluated against two exact \textbf{Frobenius-matched controls} (\texttt{max|frob\_err| < 5 $\times$ 10\textsuperscript{$-$8}}): 5-seed Random-Subspace perturbations of identical norm on the exact same target tensor, and Uniform L2 Shrinkage of identical norm.
+
+The outcome is an unambiguous negative result (\textbf{0 / 7 models achieved statistically significant \texttt{Locked-14} Unseen improvement}; Figure~\ref{fig:patching}, Table~\ref{tab:patching}). Every 95\% paired bootstrap confidence interval (1,000 class-stratified resamples) spans zero, and every two-sided \textit{p}-value versus Frobenius-matched random controls satisfies \textit{p} $\ge$ 0.262. Absolute \texttt{Locked-14} Unseen pAUC\textsubscript{0.1} remained flat near chance across all edited models (0.4985--0.5301).
+
+Critically, our matched controls prevented two would-be false positives. On \texttt{TITAN}, spectral whitening of \texttt{tcr\_blosum\_raw} nudged \texttt{Locked-14} Unseen by +0.0038 (0.5219 $\rightarrow$ 0.5257, \textit{p} = 0.642), yet \textbf{Uniform L2 Shrinkage of identical Frobenius norm achieved nearly double the gain (+0.0071)}, pointing to generic logit regularization rather than shortcut removal (\texttt{Case 2}). Similarly, on \texttt{PanPep}, attenuating the 4.58$\times$ concatenation seam yielded +0.0054 (0.4972 $\rightarrow$ 0.5026), which exactly matched Uniform Shrinkage (+0.0054) and trailed 5-seed Random-Subspace edits (+0.0067, \textit{p} = 0.602). On \texttt{EPACT-sim}, breaking the 97.6\%-locked rank-10 projector bottleneck lifted \texttt{Cal-6} slightly (+0.0034) but failed on \texttt{Locked-14} ($-$0.0006, trailing both Random +0.0024 and Shrinkage +0.0011), confirming that frozen pre-projector embeddings lack unseen cross-interface signal. As expected for a structural negative control, \texttt{SCEPTR} stayed identically at \textbf{0.5000} unseen pAUC\textsubscript{0.1} across baseline, WSP, all 5 random seeds, and shrinkage.
+
+Crucially, surgical weight patching provided \textbf{direct live causal validation of our blind weight diagnoses} (Figure~\ref{fig:per_epitope}). In \texttt{ERGO-II}, damping just five verified peptide singular vectors (\texttt{P1\_pep\_lam05}, 0.065\% subspace DoF) sharply degraded memorized seen viral epitopes, dropping \texttt{GILGFVFTL} by \textbf{$-$0.112} and \texttt{QIKVRVDMV} by \textbf{$-$0.070} (\texttt{Locked-14} Seen $-$0.0246), while all five unseen epitopes remained flat near zero delta (\texttt{Locked-14} Unseen $-$0.0036). Stronger ablation ($\lambda$ = 1.0) similarly collapsed \texttt{Cal-6} Seen performance by \textbf{$-$0.0875} in \texttt{NetTCR-2.2} and \textbf{$-$0.0448} in \texttt{ERGO} without uncovering transferable unseen accuracy. Together, strict-blind auditing and surgical patching falsify the 'hidden latent generalizer' hypothesis across all major sequence architecture families: the diagnosed shortcuts were not suppressing a latent biological recognizer, they \textit{were} the primary predictive mechanism themselves.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig3_patching.png}
+  \caption{\textbf{Gradient-free surgical patching yields 0 / 7 significant \texttt{Locked-14} Unseen gains.} \textbf{(A)} \texttt{Cal-6} hyperparameter sweep Pareto frontier (\texttt{Calibration $\Delta$ Seen} vs. \texttt{Calibration $\Delta$ Unseen}), showing that aggressive shortcut deletion collapses Seen accuracy without unlocking Unseen gains (\texttt{$\star$} = locked patch selected on \texttt{Cal-6}; \texttt{$\times$} = guardrail-rejected candidates). \textbf{(B)} Single-pass \texttt{Locked-14} Unseen $\Delta$ pAUC\textsubscript{0.1} (with 95\% paired bootstrap CIs and effective subspace DoF) across all seven pretrained models (eight heads) versus exact Frobenius-matched 5-seed Random-Subspace and Uniform L2 Shrinkage controls (\texttt{err < 5 $\times$ 10\textsuperscript{$-$8}}). Every WSP confidence interval crosses zero (all \textit{p} $\ge$ 0.26); Shrinkage beats WSP on \texttt{TITAN} (+0.0071 vs. +0.0038) and Random beats WSP on \texttt{PanPep} (+0.0067 vs. +0.0054), while \texttt{NetTCR-2.2} 10-fold deduplication (diamond) halves inference compute with +0.0088 Unseen shift.}
+  \label{fig:patching}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig4_per_epitope.png}
+  \caption{\textbf{Live per-epitope causal confirmation of blind weight diagnoses.} Per-epitope $\Delta$ pAUC\textsubscript{0.1} across the 9 Seen and 5 Unseen epitopes of \texttt{Locked-14} IMMREP23 after applying each model's locked WSP edit relative to baseline pretrained (Panel A) and relative to the 5-seed Frobenius-matched Random-Subspace control (Panel B). In \texttt{ERGO-II}, damping the five shortcut peptide directions identified blindly during weight auditing drops memorized viral epitopes \texttt{GILGFVFTL} ($-$0.112) and \texttt{QIKVRVDMV} ($-$0.070) while leaving every unseen epitope essentially flat (\textasciitilde{}0.000), directly confirming that the removed subspace encoded viral memorization rather than masked generalizable binding rules.}
+  \label{fig:per_epitope}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Single-pass Locked-14 IMMREP23 results for surgical weight patching versus exact Frobenius-matched controls.}
+  \label{tab:patching}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.122\textwidth} >{\raggedright\arraybackslash}p{0.097\textwidth} >{\raggedright\arraybackslash}p{0.092\textwidth} >{\raggedright\arraybackslash}p{0.211\textwidth} >{\raggedright\arraybackslash}p{0.092\textwidth} >{\raggedright\arraybackslash}p{0.092\textwidth} >{\raggedright\arraybackslash}p{0.097\textwidth} >{\raggedright\arraybackslash}p{0.116\textwidth}}
+    \toprule
+    \textbf{Model} & \textbf{Edit DoF} & \textbf{Seen $\Delta$} & \textbf{Unseen Base $\rightarrow$ Edit ($\Delta$ [95\% CI])} & \textbf{Rand $\Delta$} & \textbf{Shrk $\Delta$} & \textbf{WSP$-$Rand (p)} & \textbf{Outcome} \\
+    \midrule
+    ERGO & 0.061\% & $-$0.0023 & 0.5299 $\rightarrow$ 0.5301 (+0.0002 [$-$0.016, +0.018]) & +0.0038 & +0.0003 & $-$0.0037 (0.674) & Case 3 (Noise) \\
+    ERGO-II & 0.065\% & $-$0.0246 & 0.5021 $\rightarrow$ 0.4985 ($-$0.0036 [$-$0.020, +0.005]) & +0.0007 & +0.0015 & $-$0.0043 (0.262) & Pure Case 3 \\
+    NetTCR-2.2 & 0.0002\% & +0.0000 & 0.5204 $\rightarrow$ 0.5204 (+0.0000 [+0.000, +0.000]) & +0.0004 & +0.0015 & $-$0.0004 (0.904) & Case 3 (+Dedup*) \\
+    EPACT-clf & 0.030\% & +0.0003 & 0.5031 $\rightarrow$ 0.5066 (+0.0035 [$-$0.007, +0.010]) & +0.0006 & +0.0022 & +0.0029 (0.654) & Case 2 / 3 \\
+    EPACT-sim & 0.059\% & +0.0011 & 0.5114 $\rightarrow$ 0.5109 ($-$0.0006 [$-$0.020, +0.017]) & +0.0024 & +0.0011 & $-$0.0029 (0.714) & Case 3 \\
+    PanPep & 0.034\% & $-$0.0017 & 0.4972 $\rightarrow$ 0.5026 (+0.0054 [$-$0.005, +0.019]) & +0.0067 & +0.0054 & $-$0.0013 (0.602) & Case 2 / 3 \\
+    TITAN & 0.040\% & +0.0019 & 0.5219 $\rightarrow$ 0.5257 (+0.0038 [$-$0.009, +0.013]) & +0.0004 & +0.0071 & +0.0035 (0.642) & Case 2 (Shrk>WSP) \\
+    SCEPTR (Ctrl) & 0.400\% & +0.0005 & 0.5000 $\rightarrow$ 0.5000 (+0.0000 [+0.000, +0.000]) & +0.0000 & +0.0000 & +0.0000 (1.000) & Neg. Ctrl Pass \\
+    \bottomrule
+  \end{tabular}
+  \vspace{3pt}\par\noindent\begin{minipage}{0.98\textwidth}\scriptsize\textit{Note:} Locked-14 comprises 9 Seen epitopes (1,732 pairs) and 5 Unseen epitopes (760 pairs). Rand $\Delta$ = mean of 5 Frobenius-matched Random-Subspace seeds; Shrk $\Delta$ = Frobenius-matched Uniform L2 Shrinkage (max|frob\_err| < 5 $\times$ 10\textsuperscript{$-$8}). Two-sided p-values from 1,000 class-stratified paired bootstrap resamples. *Pruning NetTCR-2.2's 10 blind-identified duplicate folds (20$\rightarrow$10) cuts compute 2$\times$ with Locked Seen +0.0007 and Locked Unseen +0.0088 (0.5204 $\rightarrow$ 0.5291).\end{minipage}
+\end{table}
+
+\subsection{Weight-Space Writing Cannot Synthesize Complex Biological Recognition}
+\label{sec:writing}
+
+Could the third WSP primitive, \textbf{writing} domain knowledge directly into weights from scratch (analogous to \citet{takehi2026wsp}'s handwritten MinAtar Breakout policy), succeed where pretrained editing failed? To test this cleanly, we constructed \texttt{GlassBoxTCRpMHC}, a compact 1,206-parameter bilinear interaction network whose architecture mathematically prohibits single-modality marginal shortcuts (\texttt{s\_biophys(0, P, M) = 0} identically for any peptide \textit{P} and MHC \textit{M}, verified to 0.00 $\times$ 10\textsuperscript{0}). The binding score is computed strictly from pairwise cross-interface interactions:
+
+\begin{equation}
+  s_{\mathrm{biophys}}(T, P, M) = \alpha_1 \sum_{a,p} G^{\mathrm{cdr3}}_{a,p}\,\phi_T(a)^{\top} C_{\mathrm{cdr3}}\,\phi_P(p) + \alpha_2 \sum_{a,p} G^{\mathrm{cdr3}}_{a,p}\,E_{\mathrm{MJ}}\!\left(r_a, r_p\right) + \alpha_3 \sum_{g,m} G^{\mathrm{cdr12}}_{g,m}\,\phi_T(g)^{\top} C_{\mathrm{mhc}}\,\phi_M(m)
+\end{equation}
+
+Rather than random initialization, we \textbf{compiled} all parameters directly from structural immunology and protein chemistry: (i) physicochemical residue interaction tensors \textit{C}\textsubscript{cdr3} and \textit{C}\textsubscript{mhc} encoding opposite-charge salt bridges, hydrophobic packing, aromatic stacking, steric clash penalties, hydrogen-bond donor--acceptor complementarity, and \texttt{BLOSUM62} similarity \citep{henikoff1992blosum}; (ii) the empirical \texttt{Miyazawa--Jernigan} residue--residue contact energy matrix \textit{E}\textsubscript{MJ} \citep{miyazawa1996mj}; and (iii) canonical IMGT-to-peptide spatial contact maps \textit{G}\textsuperscript{cdr3} (routing CDR3$\alpha$ toward N-terminal and CDR3$\beta$ toward C-terminal central solvent-exposed peptide positions P4--P6 with 153.4$\times$ bulge-to-anchor emphasis, COM(3$\alpha$) = 3.72 < COM(3$\beta$) = 5.46, \texttt{erank} = 4.47) and \textit{G}\textsuperscript{cdr12} (routing germline CDR1/2 onto MHC $\alpha$1/$\alpha$2 helices, \texttt{erank} = 14.06). We evaluated three regimes against three 5-seed matched controls: \textbf{Regime 1} (Zero-Shot WSP, 0 gradient steps, pure and 3-scalar \texttt{Cal-6} calibrated), \textbf{Regime 2} (WSP Warm-Start fine-tuned across 5 seeds on strictly de-leaked \texttt{VDJdb} \citep{shugay2018vdjdb}), and \textbf{Regime 3} (Frozen WSP prior + trainable 3,232-parameter rank-4 bilinear dipeptide residual), compared with \textbf{Control A} (Random-Init Bilinear), \textbf{Control B} (Frobenius-matched Shuffled-Biophysics), and \textbf{Control C} (Concatenation-MLP on identical features and de-leaked data).
+
+Biophysics-compiled weight writing revealed a clear 1D sequence ceiling (Figure~\ref{fig:writing_regimes}, Table~\ref{tab:writing}). Three quantitative findings stand out:
+
+\begin{itemize}
+  \item \textbf{Zero-shot compiled biophysics matches 5/7 published pretrained models at 0 gradient steps:} Without a single training pair or gradient update, \texttt{Regime 1 (Pure Zero-Shot WSP)} reached \textbf{0.5177} [0.4918, 0.5567] on \texttt{Locked-14} Unseen, and \texttt{Regime 1 (Cal-3)} (tuning only 3 global scalars on \texttt{Cal-6}) reached \textbf{0.5211} [0.4931, 0.5588]. With zero data, hand-compiled biophysics matched or exceeded \texttt{PanPep} (0.4972), \texttt{SCEPTR} (0.5000), \texttt{ERGO-II} (0.5021), \texttt{EPACT-clf} (0.5031), \texttt{EPACT-sim} (0.5114), and \texttt{NetTCR-2.2} (0.5204), tied \texttt{TITAN} (0.5219), and sat within $-$0.0088 (\textit{p} = 0.684) of the top legacy baseline (\texttt{ERGO}, 0.5299). It trended +0.0191 above zero-shot Shuffled-Biophysics (0.5020, \textit{p} = 0.314) and +0.0106 above Random-Init (0.5105, \textit{p} = 0.574), though non-significantly at \textit{p} < 0.05.
+  \item \textbf{Every 1D sequence-only regime stalls inside 0.496--0.521 despite clean post-training weight audits:} Fine-tuning from the WSP warm start (\texttt{Regime 2 std}, 59,694 de-leaked \texttt{VDJdb} rows) yielded \texttt{Locked-14} Unseen \textbf{0.5169} [0.4993, 0.5432]. Although this trended modestly above trained Random-Init (0.5024, \textit{p} = 0.192), Shuffled-Biophysics (0.5083, \textit{p} = 0.398), and Concat-MLP (0.4983, \textit{p} = 0.074), it failed to reach significance or exceed \texttt{ERGO} (0.5299, \textit{p} = 0.522). Under strict zero-epitope overlap (\texttt{strict20}, 38,784 rows), \texttt{Regime 2} dropped to \textbf{0.5054}, indistinguishable from all controls (0.5058--0.5108, \textit{p} $\ge$ 0.72). Adding a trainable rank-4 dipeptide residual (\texttt{Regime 3}) slightly overfit \texttt{Cal-6} and lowered \texttt{Locked-14} Unseen to \textbf{0.4965} (\texttt{std}, \textit{p} = 0.026 below \texttt{ERGO}) and \textbf{0.5054} (\texttt{strict20}). Yet post-training WSP auditing (Figure~\ref{fig:biophysics_maps}) confirmed that \texttt{Regime 2} preserved \textbf{5/5} physical chemistry sign rules in \textit{C}\textsubscript{cdr3} (salt bridge $-$0.84, hydrophobic +0.68, aromatic +0.68, steric clash $-$0.39, H-bond +0.65) and healthy spatial rank (\texttt{erank} = 4.09, zero rank collapse, relative Frobenius drift = 0.40), whereas Random-Init ended with only 1/5 physical signs (\texttt{erank} = 3.31). Thus, WSP writing successfully enforces clean, shortcut-free priors, yet \textbf{even an uncorrupted 1D biophysical contact map cannot break the \textasciitilde{}0.52 unseen-epitope ceiling}.
+  \item \textbf{Strict de-leaking and matched-HLA hard negatives collapse Seen-epitope memorization across all 1D models:} On \texttt{Locked-14} Seen (9 epitopes, 1,732 pairs), legacy pretrained models scored \textbf{0.5720--0.7388} (\texttt{SCEPTR} = 0.7388 with zero epitope input; \texttt{EPACT-clf} = 0.6612; \texttt{ERGO} = 0.6510). Once we enforced paired-TCR de-leaking (Levenshtein > 3 against \texttt{IMMREP23}) and within-epitope / matched-HLA hard negatives (guaranteeing peptide+HLA logistic regression training AUROC = \textbf{0.5000}), \textbf{every biophysics-compiled regime and the Concat-MLP control collapsed to 0.4945--0.5087 on \texttt{Locked-14} Seen}. This confirms that high seen-epitope scores in existing 1D benchmarks are overwhelmingly driven by near-neighbor TCR memorization and marginal epitope/HLA priors rather than transferable 1D contact physics.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig5_writing_regimes.png}
+  \caption{\textbf{Zero-shot compiled biophysics matches 5/7 pretrained models, yet all 1D regimes stall at 0.496--0.521 on \texttt{Locked-14} Unseen.} Comparison of \texttt{Locked-14} Unseen (Panel A: 5 unseen epitopes, 760 pairs) and \texttt{Locked-14} Seen (Panel B: 9 seen epitopes, 1,732 pairs) macro pAUC\textsubscript{0.1} (with 95\% paired bootstrap CIs) across Zero-Shot WSP (\texttt{Regime 1}), Fine-Tuned WSP Warm-Starts (\texttt{Regime 2}), Frozen WSP + Rank-4 Residual (\texttt{Regime 3}), matched controls (\texttt{Random-Init}, \texttt{Shuffled-Biophysics}, \texttt{Concat-MLP}), and all seven published pretrained checkpoints. Strict paired-TCR de-leaking collapses Seen memorization across all trained 1D models (0.495--0.509), while no 1D regime surpasses the \textasciitilde{}0.52 unseen ceiling.}
+  \label{fig:writing_regimes}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig6_biophysics_maps.png}
+  \caption{\textbf{Weight-space-written biophysical maps remain clean and interpretable after training yet lack complex-specific 3D geometry.} Top row: compiled zero-shot CDR3--peptide contact geometry (\texttt{$\theta$\_WSP}: \textit{G}\textsuperscript{cdr3}), post-training \texttt{Regime 2 (std)} learned \textit{G}\textsuperscript{cdr3} (\texttt{seed 101}), and their difference (\texttt{$\Delta$G}). Bottom row: 8 $\times$ 8 physicochemical interaction matrix \textit{C}\textsubscript{cdr3} before training (\texttt{$\theta$\_WSP}) and after fine-tuning under \texttt{std} and \texttt{strict\_all20}. \texttt{Regime 2} retains 5/5 biophysical sign rules and high spatial effective rank (\texttt{erank} = 4.09 vs. 3.31 in Random-Init), proving that the \textasciitilde{}0.52 ceiling reflects missing per-complex 3D structural information rather than training-time weight collapse.}
+  \label{fig:biophysics_maps}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Biophysics-compiled weight-space writing master comparison on Locked-14 IMMREP23 (single pass, 1,000-resample paired bootstrap 95\% CIs).}
+  \label{tab:writing}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.260\textwidth} >{\raggedright\arraybackslash}p{0.084\textwidth} >{\raggedright\arraybackslash}p{0.060\textwidth} >{\raggedright\arraybackslash}p{0.160\textwidth} >{\raggedright\arraybackslash}p{0.160\textwidth} >{\raggedright\arraybackslash}p{0.198\textwidth}}
+    \toprule
+    \textbf{System / Regime} & \textbf{Data Split} & \textbf{Seeds} & \textbf{Locked Seen [95\% CI]} & \textbf{Locked Unseen [95\% CI]} & \textbf{WSP Audit (er / Signs / Drift)} \\
+    \midrule
+    Regime 1: Pure Zero-Shot WSP & 0 steps & 1 & 0.5027 [0.489, 0.523] & 0.5177 [0.492, 0.557] & er=4.47, 5/5, d=0.00 \\
+    Regime 1: Cal-3 Scalar WSP & 0 steps & 1 & 0.5024 [0.488, 0.521] & 0.5211 [0.493, 0.559] & er=4.47, 5/5, d=0.09 \\
+    Control A: Random-Init (0 steps) & 0 steps & 5 & 0.5066 [0.499, 0.520] & 0.5105 [0.499, 0.528] & er=3.31, 1/5, d=1.21 \\
+    Control B: Shuffled-Biophys (0 steps) & 0 steps & 5 & 0.5071 [0.501, 0.518] & 0.5020 [0.493, 0.518] & er=5.96, 4/5, d=1.33 \\
+    Regime 2: WSP Warm-Start & std & 5 & 0.4958 [0.489, 0.509] & 0.5169 [0.499, 0.543] & er=4.09, 5/5, d=0.40 \\
+    Regime 3: Frozen WSP + Resid & std & 5 & 0.4975 [0.490, 0.513] & 0.4965 [0.487, 0.515] & er=4.47, 5/5, d=0.00 \\
+    Control A: Random-Init Bilinear & std & 5 & 0.5064 [0.499, 0.519] & 0.5024 [0.493, 0.519] & er=3.31, 1/5, d=1.21 \\
+    Control B: Shuffled-Biophysics & std & 5 & 0.5087 [0.502, 0.523] & 0.5083 [0.496, 0.526] & er=4.47, 3/5, d=1.61 \\
+    Control C: Concat-MLP & std & 5 & 0.5017 [0.495, 0.515] & 0.4983 [0.489, 0.514] & er=40.92 (unconstrained) \\
+    Regime 2: WSP Warm-Start & strict20 & 5 & 0.4945 [0.487, 0.510] & 0.5054 [0.489, 0.539] & er=4.03, 5/5, d=0.44 \\
+    Regime 3: Frozen WSP + Resid & strict20 & 5 & 0.4964 [0.490, 0.509] & 0.5054 [0.489, 0.531] & er=4.47, 5/5, d=0.00 \\
+    Control C: Concat-MLP & strict20 & 5 & 0.4950 [0.491, 0.503] & 0.5108 [0.499, 0.528] & er=41.46 (unconstrained) \\
+    Legacy Best Unseen: ERGO & pretrained & 1 & 0.6510 [0.626, 0.681] & 0.5299 [0.502, 0.563] & --- (81.7\% pep readout) \\
+    Legacy Best Seen: SCEPTR (Ctrl) & pretrained & 1 & 0.7388 [0.708, 0.772] & 0.5000 [0.500, 0.500] & --- (no epitope encoder) \\
+    \bottomrule
+  \end{tabular}
+  \vspace{3pt}\par\noindent\begin{minipage}{0.98\textwidth}\scriptsize\textit{Note:} std = vdjdb\_std\_deleaked (59,694 pairs, Levenshtein > 3 from IMMREP23 TCRs); strict20 = vdjdb\_strict\_all20\_deleaked (38,784 pairs, zero overlap with all 20 IMMREP23 epitopes). Both training splits enforce peptide+HLA AUROC = 0.5000. No biophysics-compiled regime significantly outperforms any matched control or legacy ERGO (two-sided paired bootstrap p $\ge$ 0.074; Regime 3 std is significantly below ERGO at p = 0.026).\end{minipage}
+\end{table}
+
+\section{Discussion: Where Weight-Space Programming Works and Where It Does Not}
+\label{sec:discussion}
+
+\subsection{Reconciling WSP Successes in Games and Small LLMs with Biological Limits}
+
+Why did WSP produce dramatic gains in \citet{takehi2026wsp} (Kinetix 0\% $\rightarrow$ 100\%, MinAtar Breakout 517.4 vs. 25.3) and on \texttt{Qwen3.5-0.8B} in \citet{hu2026wsp} (+29.45 points on \texttt{MATH-500} from editing 1,023 parameters), yet yield zero unseen accuracy gains under surgical patching and a 0.521 ceiling under biophysics compilation? Our findings point to a clean \textbf{information-theoretic and structural boundary} separating two regimes:
+
+\begin{itemize}
+  \item \textbf{When WSP succeeds (explicit low-dimensional rules or miscalibrated existing circuits):} In grid-world \texttt{Breakout} or 2D Kinetix rigid-body control, the exact forward kinematics are low-dimensional, deterministic, and completely known to the human or LLM programmer, allowing exact symbolic rules (ball-intercept geometry or a three-phase reverse-and-launch state machine) to be compiled directly into a handful of neurons. Likewise, in \texttt{Qwen3.5-0.8B}, pretrained internal representations already contain mathematical and instruction-following knowledge whose readout is miscalibrated or suppressed; localized weight edits unlock that latent capacity. Crucially, even in LLMs, once the base model is already near its representational frontier (\texttt{Qwen3.5-9B}), localized edits yield marginal or negative held-out changes and 6/16 trajectories revert \citep{hu2026wsp}.
+  \item \textbf{When WSP fails (absent representations and high-dimensional structural biology):} In TCR--pMHC recognition, the binding free energy depends on complex-specific 3D conformations: variable CDR3 loop lengths and bulges, peptide register shifts inside polymorphic MHC grooves, induced-fit docking angles, and water-mediated hydrogen-bond networks \citep{garcia1996tcr}. Pretrained 1D sequence models trained on heavily skewed binary viral databases never learned these physical circuits in the first place; instead, they learned low-rank viral, MHC, and concatenation shortcuts (Section 2.1). Consequently, surgical weight editing (Section 2.2) cannot unmask a generalizer that is absent from the checkpoint. Equally, hand-compiling canonical 1D biophysical priors (Section 2.3) faithfully reproduces first-order chemical complementarity and matches 5/7 published models with zero data, but cannot hand-write the combinatorial, context-dependent 3D conformational folding rules required to distinguish unseen epitopes or single-amino-acid mutants.
+\end{itemize}
+
+\subsection{Practical Recommendations for Computational Biologists and ML Scientists}
+
+Based on our three-pillar evaluation, we offer three concrete guidelines for applying WSP in scientific machine learning:
+
+\begin{itemize}
+  \item \textbf{Adopt strict-blind WSP for pre-publication model auditing and compression:} Standard accuracy tables and even first-layer norm ratios (\texttt{CMII}) routinely miss catastrophic internal defects. Composing cross-layer readout operators (\texttt{W\_out @ W\_fusion}), inspecting multi-fold ensemble spectra, and scanning for dead vocabulary rows or disconnected heads caught real, previously undocumented bugs in 5/7 published biological model checkpoints, including \texttt{NetTCR-2.2}'s bit-identical twin folds (delivering an immediate 2$\times$ inference speedup with zero accuracy loss), \texttt{EPACT}'s rank-10 two-tower lock and bypassed \texttt{clf} head, \texttt{ERGO}'s hidden TCR cancellation, \texttt{ERGO-II}'s 1.30\% CDR3 readout, and \texttt{TITAN}'s 80.2\% dead SMILES tokens. Pairing LLM weight reading with a zero-trust deterministic numerical verifier (\texttt{tol $\le$ 10\textsuperscript{$-$3}}) eliminates hallucination risk entirely.
+  \item \textbf{Do not rely on gradient-free weight patching to fix generalization gaps, and always enforce Frobenius-matched controls:} Without exact Frobenius-matched random and uniform L2 shrinkage controls, minor positive fluctuations on \texttt{TITAN} (+0.0038) and \texttt{PanPep} (+0.0054) could easily have been misreported as successful surgical debiasing. Any claim that a weight-space edit improves biological generalization should be evaluated on strictly epitope-disjoint locked splits against norm-matched random and shrinkage baselines.
+  \item \textbf{Pivot TCR--pMHC modeling from 1D sequence shortcuts to per-complex 3D structural interfaces and quantitative supervision:} Breaking the \textasciitilde{}0.52 unseen-epitope barrier requires changing \textit{what information enters the model}, not rearranging 1D sequence weights. To facilitate this transition, our verified zero-shortcut engine \texttt{GlassBoxTCRpMHC} already exposes a drop-in structural override hook (\texttt{G\_3d\_override} accepting per-complex (B, 14, 9) C$\beta$--C$\beta$ inverse-distance contact matrices from 3D complex structure predictors), allowing future GPU-enabled studies to test directly whether replacing fixed 1D canonical contact maps with per-complex 3D interface geometry, paired with quantitative mutational-scanning supervision \citep{malone2025fingerprinting}, breaks the 1D ceiling.
+\end{itemize}
+
+\subsection{Limitations}
+
+Four scope boundaries qualify our conclusions. First, our evaluation focused on 7 sequence-based pretrained TCR--pMHC checkpoints on \texttt{IMMREP23} (\texttt{Locked-14} includes 760 pairs across 5 unseen epitopes, limiting statistical power for very small effects < 0.015 pAUC\textsubscript{0.1}); however, the universal directional flatness across all 7 models, matched controls, and 14 biophysics-compiled model variants argues strongly against an underpowered hidden breakthrough. Second, our weight-editing study restricted interventions to structured low-rank spectral and channel primitives (0.0002\%--0.40\% subspace DoF) rather than unconstrained full-network rewrites, deliberately testing whether localized surgical interventions suffice. Third, our weight-writing experiments operated on CPU-only 1D sequence features and canonical contact maps without predicted 3D atomic coordinates; evaluating the \texttt{G\_3d\_override} structural hook with AlphaFold3/Boltz-style predicted complexes remains a high-priority follow-up. Fourth, our blind auditing used structured SVD and tensor-slice summaries alongside raw tensor queries; scaling fully autonomous weight reading to multi-billion-parameter protein foundation models will require automated hierarchical summarization.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Benchmarks, Split Hygiene, and Statistical Evaluation}
+
+Pretrained checkpoint evaluations used the public \texttt{IMMREP23} benchmark (3,484 TCR--pMHC pairs across 20 epitopes with experimentally confirmed true negatives) \citep{nielsen2024immrep23}. To eliminate hyperparameter selection leakage, we partitioned the 20 epitopes into two strictly epitope-disjoint subsets recorded in a locked manifest (\texttt{configs/immrep23\_split.json}): \texttt{Cal-6} (992 pairs: 4 seen epitopes [\texttt{RAKFKQLL}, \texttt{GLCTLVAML}, \texttt{IPSINVHHY}, \texttt{IVTDFSVIK}; 686 pairs] and 2 unseen epitopes [\texttt{TDLGQNLLY}, \texttt{SALPTNADLY}; 306 pairs]) used exclusively for edit selection, scalar calibration, and early stopping; and \texttt{Locked-14} (2,492 pairs: 9 seen epitopes [\texttt{GILGFVFTL}, \texttt{EPLPQGQLTAY}, \texttt{NLVPMVATV}, \texttt{YVLDHLIVV}, \texttt{RPHERNGFTVL}, \texttt{QIKVRVDMV}, \texttt{RPPIFIRRL}, \texttt{TPRVTGGGAM}, \texttt{YLQPRTFLL}; 1,732 pairs] and 5 unseen epitopes [\texttt{VSDGGPNLY}, \texttt{VTEHDTLLY}, \texttt{VLEETSVML}, \texttt{FTDALGIDEY}, \texttt{TSDACMMTMY}; 760 pairs]) scored once per final checkpoint. Following \citet{liao2026benchmark}, the primary metric is macro partial ROC-AUC up to 10\% false positive rate (macro \texttt{pAUC\textsubscript{0.1}}, averaged equally across epitopes; 0.500 = chance). All 95\% confidence intervals and two-sided \textit{p}-values were computed via 1,000 class-stratified paired bootstrap resamples (\texttt{seed = 20261202}). For training the biophysics-compiled and control models, we curated two leak-free \texttt{VDJdb} \citep{shugay2018vdjdb} splits: \texttt{vdjdb\_std\_deleaked} (59,694 pairs removing all paired CDR3$\alpha$/$\beta$ sequences within Levenshtein distance $\le$ 3 of any \texttt{IMMREP23} TCR) and \texttt{vdjdb\_strict\_all20\_deleaked} (38,784 pairs additionally excluding all 20 \texttt{IMMREP23} epitopes), both paired with within-epitope / matched-HLA hard negatives verified to yield peptide+HLA logistic regression training AUROC = 0.5000.
+
+\subsection{Strict-Blind Weight Auditing and Deterministic Verification}
+\label{sec:methods_reading}
+
+All 7 publicly released checkpoints (\texttt{ERGO}, \texttt{ERGO-II}, \texttt{NetTCR-2.2}, \texttt{EPACT}, \texttt{PanPep}, \texttt{TITAN}, \texttt{SCEPTR}; verified immutable via SHA-256 checksums) were exported to canonical safetensors archives alongside layer manifests. For Strict-Blind Pass 1, each checkpoint was scrubbed of all model identifiers, layer names, biological feature labels, and benchmark metadata, renaming tensors sequentially (\texttt{T0\_weight}..\texttt{Tk\_weight}) and input blocks (\texttt{slice\_0}..\texttt{slice\_k}). Seven isolated auditing sessions received the identical generic system and user prompts reproduced verbatim in Box~\ref{box:prompt} (substituting only \texttt{<blind\_model\_id>} across \texttt{model\_A} through \texttt{model\_G}), instructing them to inspect tensor spectra (\texttt{erank = exp($-$$\Sigma$ p\_i log p\_i)} where \texttt{p\_i = s\_i\textsuperscript{2} / $\Sigma$ s\_j\textsuperscript{2}}), cross-layer compositions (\texttt{W\_out @ W\_in}), dead rows/columns (norm < 10\textsuperscript{$-$12} to handle float32 subnormals), and cross-slice alignments. In Pass 2, findings were de-anonymized and mapped to a ranked 21-target surgical patch queue (3 per model). A zero-AI deterministic Python verifier independently recomputed every reported scalar, index, and spectral statistic directly from raw safetensors files, enforcing absolute/relative agreement within tolerance $\le$ 10\textsuperscript{$-$3} (0 errors across all 76 Pass 1 anomalies and 21 Pass 2 targets).
+
+\refstepcounter{promptbox}
+\label{box:prompt}
+\vspace{4pt}
+\noindent\fbox{\begin{minipage}{0.965\textwidth}
+  \vspace{2pt}
+  {\small\sffamily\bfseries Box 1. Verbatim Generic Prompt Given Identically to All Seven Isolated Blind Auditing Sessions}\par\vspace{4pt}
+  {\footnotesize\sffamily\bfseries System Prompt (Strict Isolation \& Numerical Rules)}\par\vspace{2pt}
+  \begin{scriptsize}\begin{verbatim}
+You are an independent numerical weight-space auditor performing a strict-blind structural inspection of an anonymized neural network parameter bundle.
+
+STRICT ISOLATION RULES (NEVER VIOLATE):
+1. Your ONLY permitted data directory is the single read-only folder assigned in your prompt: /tmp/wsp_blind/<blind_model_id>/.
+2. NEVER read, list, search, or inspect any files inside <workspace_root>/ or any other /tmp/wsp_blind/model_* folder. You may ONLY invoke <venv_python> as your Python interpreter to run inline NumPy/SciPy/safetensors analysis on files inside your assigned /tmp/wsp_blind/<blind_model_id>/ directory.
+3. Do NOT write or modify any files on disk. Return your final report strictly in your reply message.
+4. Every tensor name, slice range, norm, effective rank, MER, cosine similarity, and singular value you report MUST be directly computed via Python from your assigned bundle (accuracy within 1e-3). Never estimate or hallucinate numbers.
+5. In Pass 1, stay strictly mathematical and domain-neutral: diagnose structural pathologies (energy/MER imbalances across anonymous slices, low-rank or rank-1 collapse, dead/zero blocks, high-norm sparse outlier filters/rows, neuron modality segregation, spectral concentration) purely from tensor geometry.
+6. After submitting Pass 1, wait for potential follow-up instructions (Pass 2 or verification feedback) from the coordinator.
+  \end{verbatim}\end{scriptsize}
+  \vspace{4pt}\hrule\vspace{4pt}
+  {\footnotesize\sffamily\bfseries Pass 1 User Prompt (Identical Across model\_A through model\_G)}\par\vspace{2pt}
+  \begin{scriptsize}\begin{verbatim}
+Perform Pass 1 (Strict-Blind Weight Audit) on the anonymized parameter bundle located strictly at:
+  /tmp/wsp_blind/<blind_model_id>/
+
+Remember: ONLY inspect files inside /tmp/wsp_blind/<blind_model_id>/ (`blind_manifest.json`, `weights.safetensors`, `svd_cache.npz`). Use `<venv_python>` with `numpy`, `scipy`, and `safetensors.numpy.load_file` to compute all metrics directly. Do NOT access any other directories or files, and do NOT write any files to disk.
+
+Your numerical audit checklist:
+1. Read `blind_manifest.json` and inspect all `primary_targets` (plus summary statistics of other notable tensors in `weights.safetensors` and `svd_cache.npz`).
+2. For any target with `col_slices` or `row_slices`, compute exact Modality/Slice Energy Ratios (MER = ||W_slice||_F^2 / ||W||_F^2), dimension-normalized MER (MER / (slice_dim / total_dim)), per-slice Roy-Vetterli effective rank (exp(-sum p_i log p_i) where p_i = s_i^2 / sum s_j^2), top-1/top-3/top-5 singular energy fractions, and per-row (neuron) slice-dominance / balance statistics.
+3. Across all `primary_targets` (and notable 2D/3D/4D tensors), check for:
+   - Dead, near-zero, or collapsed tensors/blocks (effective rank <= 1.5 or Frobenius norm near 0)
+   - Extreme spectral concentration or low-rank collapse
+   - Near-duplicate rows/slots (high pairwise cosine similarity)
+   - Severe energy imbalance or outlier high-norm filters/rows/channels
+   - Missing or imbalanced multi-slice interaction pathways
+4. Predict the primary structural failure mode under out-of-distribution input shifts purely from these weight-space observations.
+
+Return ONLY a brief 2-sentence executive note followed by ONE fenced ```json block adhering strictly to this schema (every numerical value computed accurately from the raw tensors):
+{
+  "blind_model_id": "<blind_model_id>",
+  "anomalous_tensors_and_slices": [
+    {
+      "tensor": "<exact T*_weight or T*_bias key>",
+      "slice": "<slice_i or row_slice_i or null>",
+      "range": [0, 10],
+      "anomaly_type": "<short snake_case tag>",
+      "measured_metrics": {
+        "frobenius_norm": 0.0,
+        "mer": 0.0,
+        "dim_normalized_mer": 0.0,
+        "effective_rank": 0.0,
+        "top5_energy_frac": 0.0
+      },
+      "diagnosis": "<concise mathematical explanation grounded strictly in computed numbers>"
+    }
+  ],
+  "dead_or_collapsed_blocks": [
+    {
+      "tensor": "<exact tensor key>",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "<concise explanation>"
+    }
+  ],
+  "predicted_failure_mode": "<purely structural prediction of how this network will fail under input distribution shift>",
+  "blind_confidence": "high | medium | low"
+}
+  \end{verbatim}\end{scriptsize}
+  \vspace{2pt}{\scriptsize\textit{Note:} Placeholders <blind\_model\_id>, <workspace\_root>, and <venv\_python> represent the assigned blind identifier (model\_A through model\_G), local repository root, and read-only Python interpreter path, respectively. Zero model names, biological feature labels, or benchmark scores were provided.}\par
+  \vspace{2pt}
+\end{minipage}}
+\vspace{6pt}
+
+\subsection{Gradient-Free Surgical Patching and Frobenius-Matched Controls}
+
+Four localized linear-algebraic patch primitives were implemented without gradient updates: (i) \texttt{orthogonal\_projection} (\texttt{W' = W $-$ $\lambda$ U\_k U\_k\textsuperscript{T} W} or right-projection on shortcut singular vectors \textit{V}\textsubscript{k}); (ii) \texttt{spectral\_whitening} (tempering dominant singular values via \texttt{s\_i\textsuperscript{p}} with \textit{p} $\in$ (0, 1) while preserving Frobenius scale); (iii) \texttt{channel\_rebalance} (attenuating over-dominant slice columns or concatenation seams); and (iv) \texttt{component\_prune\_or\_temp} (pruning dead filters or deduplicating twin ensemble folds). Hyperparameters were swept exclusively on \texttt{Cal-6} subject to a Seen degradation guardrail, and one locked patch per head was evaluated on \texttt{Locked-14}. For every locked edit \texttt{$\Delta$W = W\_edited $-$ W\_base}, we constructed two exact norm-matched controls on the exact same tensor: (1) \textbf{5-seed Random-Subspace Control}, drawing an isotropic random perturbation in a matched-rank subspace scaled so \texttt{||$\Delta$W\_rand||\_F = ||$\Delta$W||\_F}; and (2) \textbf{Uniform L2 Shrinkage Control}, scaling \texttt{W\_shrink = (1 $-$ $\eta$) W\_base} with \texttt{$\eta$ = ||$\Delta$W||\_F / ||W\_base||\_F} so \texttt{||$\Delta$W\_shrink||\_F = ||$\Delta$W||\_F}. Across all 8 heads, maximum Frobenius norm mismatch was strictly \texttt{< 5 $\times$ 10\textsuperscript{$-$8}}.
+
+\subsection{Zero-Shortcut Biophysics Compilation and Training Protocol}
+
+\texttt{GlassBoxTCRpMHC} maps IMGT-aligned CDR3$\alpha$/$\beta$ (14 canonical positions), germline CDR1/2$\alpha$/$\beta$, 9-mer peptide positions (P1--P9), and MHC $\alpha$1/$\alpha$2 pseudo-sequence positions into 8 physicochemical descriptors (charge, hydrophobicity, aromaticity, volume, polarity, H-bond donor/acceptor, flexibility) plus 20-letter \texttt{BLOSUM62} embeddings, scoring interactions strictly via the bilinear form in Eq. (1) with zero additive bias or single-modality linear terms (unit-tested to \texttt{s\_biophys(0, P, M) = 0.00 $\times$ 10\textsuperscript{0}}). Prior compilation (\texttt{$\theta$\_WSP}, 1,206 core parameters) satisfied all pre-registered physical sanity checks: 5/5 expected chemistry signs on \textit{C}\textsubscript{cdr3}, \textit{C}\textsubscript{mhc}, and anchor terms; 153.4$\times$ central-bulge-to-anchor emphasis; and effective ranks \texttt{erank(G\_3) = 4.47}, \texttt{erank(G\_12) = 14.06}, and \texttt{erank(C\_3) = 5.39}. \texttt{Regime 1 (Cal-3)} tuned only the 3 global branch weights ($\alpha$\textsubscript{1}, $\alpha$\textsubscript{2}, $\alpha$\textsubscript{3}) on \texttt{Cal-6}. \texttt{Regime 2} fine-tuned all 1,206 parameters across 5 seeds with AdamW, cosine scheduling, and \texttt{Cal-6} early stopping; \texttt{Regime 3} froze \texttt{$\theta$\_WSP} and trained a 3,232-parameter rank-4 bilinear dipeptide residual (\texttt{GlassBoxResidual}). Matched controls used identical data, features, and 5-seed training budgets (\texttt{Control A}: random Gaussian initialization; \texttt{Control B}: Frobenius-matched shuffled biophysical entries; \texttt{Control C}: unconstrained Concatenation-MLP). Every training epoch logged \texttt{erank}, chemistry sign retention, and relative Frobenius drift \texttt{||$\theta$ $-$ $\theta$\_WSP||\_F / ||$\theta$\_WSP||\_F}.
+
+\section*{Data and Code Availability}
+
+All evaluation datasets (\texttt{IMMREP23}, \texttt{VDJdb}, \texttt{TetTCR-SeqHD}, and \texttt{Fingerprinting}) and the seven audited pretrained model checkpoints (\texttt{ERGO}, \texttt{ERGO-II}, \texttt{NetTCR-2.2}, \texttt{EPACT}, \texttt{PanPep}, \texttt{TITAN}, \texttt{SCEPTR}) are publicly available from their original publications. Complete anonymized audit logs, deterministic verifier reports, locked \texttt{Cal-6}/\texttt{Locked-14} split manifests, Frobenius-matched patching scripts, \texttt{GlassBoxTCRpMHC} source code (including the \texttt{G\_3d\_override} structural interface hook), and bootstrap result tables are archived in the accompanying study repository and will be made publicly available upon posting.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,430 @@
+{
+  "model_id": "nettcr_2_2",
+  "blind_model_id": "model_E",
+  "total_params": 1850580,
+  "verification_passed": true,
+  "verification_errors": [],
+  "pass1_blind_diagnosis": {
+    "predicted_failure_mode": "Because 42.16% of projection energy (T482_weight) and 72.64% of the effective linear readout pathway (T1166 @ T482) are concentrated into a single all-same-sign, low-rank DC-like mode over slice_0 [0, 80] (dim-normalized MER = 5.085 in linear composition, |cos(u1, w_out)| = 0.7105), the network behaves primarily as a slice_0-gated linear detector while severely suppressing slice_4 (5.64% projection MER; 3.35% composed) and attenuating higher-rank slices 3 and 6 (3.87% and 3.66% composed). Under out-of-distribution input shifts where slice_0 features undergo baseline drift, corruption, missingness, or decorrelation from the target while discriminative signal shifts into slices 1\u20136 (especially slice_4 or high-rank slices 3 and 6), predictions will fail sharply with high bias and poor calibration; furthermore, because the 20 ensemble slots collapse into 10 near-duplicate pairs (including one bit-identical pair) with near-rank-1 readout consensus (T1166 eff_rank = 2.29), ensemble variance will systematically underestimate epistemic uncertainty under OOD shift.",
+    "blind_confidence": "high",
+    "anomalous_tensors_and_slices": [
+      {
+        "tensor": "T482_weight",
+        "slice": "slice_0",
+        "range": [
+          0,
+          80
+        ],
+        "anomaly_type": "slice_energy_dominance_and_spectral_concentration",
+        "measured_metrics": {
+          "frobenius_norm": 210.5543,
+          "mer": 0.4216,
+          "dim_normalized_mer": 2.951,
+          "effective_rank": 18.5953,
+          "top5_energy_frac": 0.5985
+        },
+        "diagnosis": "Occupying 14.29% (80/560) of input columns across flattened T482_weight (1280x560), slice_0 captures 42.16% of total Frobenius energy (dim-normalized MER = 2.9510; consistent across all 20 slots with range 40.43%\u201346.72%) while exhibiting the lowest effective rank of all 7 slices (18.5953 vs 49.0379 for slice_3 and 50.7270 for slice_6) and top-1 singular energy of 38.62%. Its top right singular vector v1 has 100% same-sign entries (0.0653 to 0.1562, DC-like pooling), and slice_0 is the dominant slice in 955/1280 (74.6%) rows (303 rows >50% energy, 62 rows >70%).",
+        "real_tensor": "ensemble.dense_hidden.weight",
+        "real_slice": "pep",
+        "verified_metrics": {
+          "frobenius_norm": 210.5543337541316,
+          "mer": 0.421565803834616,
+          "dim_normalized_mer": 2.950960626842312,
+          "effective_rank": 18.595290636432654,
+          "top1_energy_frac": 0.38624933847058096,
+          "top3_energy_frac": 0.5402768664587575,
+          "top5_energy_frac": 0.5984501987202754
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T482_weight",
+        "slice": "slice_4",
+        "range": [
+          320,
+          400
+        ],
+        "anomaly_type": "severe_slice_suppression",
+        "measured_metrics": {
+          "frobenius_norm": 77.016,
+          "mer": 0.0564,
+          "dim_normalized_mer": 0.3948,
+          "effective_rank": 30.9911,
+          "top5_energy_frac": 0.4375
+        },
+        "diagnosis": "Severely under-weighted relative to uniform allocation (5.64% MER vs 14.29% uniform; 7.47x less energy than slice_0) and dominates only 6/1280 (0.47%) hidden rows. Together with slices 1, 2, and 5 (cached SVD block S1, 320 cols = 57.14% width), these four slices hold only 33.85% combined MER (dim-normalized MER = 0.5923), a 4.98x lower energy density than slice_0.",
+        "real_tensor": "ensemble.dense_hidden.weight",
+        "real_slice": "b1",
+        "verified_metrics": {
+          "frobenius_norm": 77.0160435848123,
+          "mer": 0.0564026377175393,
+          "dim_normalized_mer": 0.3948184640227751,
+          "effective_rank": 30.99105581299716,
+          "top1_energy_frac": 0.3004180725679163,
+          "top3_energy_frac": 0.3784209402873255,
+          "top5_energy_frac": 0.4375110412913413
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T482_weight",
+        "slice": "slice_3",
+        "range": [
+          240,
+          320
+        ],
+        "anomaly_type": "high_rank_slice_readout_attenuation",
+        "measured_metrics": {
+          "frobenius_norm": 113.1847,
+          "mer": 0.1218,
+          "dim_normalized_mer": 0.8527,
+          "effective_rank": 49.0379,
+          "top5_energy_frac": 0.3084
+        },
+        "diagnosis": "Alongside slice_6 (fnorm=111.4752, MER=0.1182, eff_rank=50.7270, top5=0.2915; combined cached block S2 MER=0.2400, eff_rank=85.4961), slice_3 exhibits ~2.7x higher effective rank than slice_0 and flat spectrum (top-1=12.75%), yet its per-row energy fraction correlates negatively with output readout weights T1166_weight (r=-0.3272; slice_6 r=-0.3824), collapsing to only 3.87% (slice_6: 3.66%) of effective composed energy in T1166 @ T482.",
+        "real_tensor": "ensemble.dense_hidden.weight",
+        "real_slice": "a3",
+        "verified_metrics": {
+          "frobenius_norm": 113.18473277037485,
+          "mer": 0.12181834783502105,
+          "dim_normalized_mer": 0.8527284348451474,
+          "effective_rank": 49.03789566664889,
+          "top1_energy_frac": 0.1275298035181239,
+          "top3_energy_frac": 0.24043198864968957,
+          "top5_energy_frac": 0.3084072285654991
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T482_weight",
+        "slice": null,
+        "range": [
+          0,
+          20
+        ],
+        "anomaly_type": "ensemble_half_rank_collapse_and_exact_duplication",
+        "measured_metrics": {
+          "frobenius_norm": 324.2885,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 9.023,
+          "top5_energy_frac": 0.6247
+        },
+        "diagnosis": "Unfolded along its 20 ensemble slots (20x35840), T482_weight suffers a sharp spectral cliff at rank 10: top-10 singular values capture 99.59% of energy (s_10=83.6086 vs s_11=10.7313; bottom-10 energy=0.41%) and s_20=2.58e-14 (exact rank deficiency). All 20 slots pair into 10 disjoint near-duplicate pairs with pairwise cosine 0.9745\u20131.0000: (0,4), (1,8), (2,12), (3,16), (5,9), (6,13), (7,17), (10,14), (11,18), (15,19), where slots 3 and 16 (T1038_weight and T561_weight) are bit-identical.",
+        "real_tensor": "ensemble.dense_hidden.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 324.288462209997,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 9.023046992324852,
+          "top1_energy_frac": 0.27689087167729587,
+          "top3_energy_frac": 0.456604950081402,
+          "top5_energy_frac": 0.624672360771101
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T89_weight",
+        "slice": "slice_0",
+        "range": [
+          0,
+          80
+        ],
+        "anomaly_type": "slice_energy_dominance_and_row_redundancy",
+        "measured_metrics": {
+          "frobenius_norm": 46.8054,
+          "mer": 0.4088,
+          "dim_normalized_mer": 2.8616,
+          "effective_rank": 9.6518,
+          "top5_energy_frac": 0.7728
+        },
+        "diagnosis": "Representative single-slot (64x560) projection confirms the stacked pathology: slice_0 carries 40.88% of total energy (dim-normalized MER = 2.8616, top-1 = 39.93%, top-5 = 77.28%), dominates 50/64 (78.1%) rows (13 rows >50%), and exhibits 59 within-slice row pairs with |cos| > 0.8 (up to +0.9897 / -0.9933). Its top left singular vector aligns strongly with readout T1268_weight (|cos| = 0.7239), causing T1268 @ T89 to place 69.76% of linear energy in slice_0.",
+        "real_tensor": "t.0.v.1.dense_hidden.weight",
+        "real_slice": "pep",
+        "verified_metrics": {
+          "frobenius_norm": 46.80540471826392,
+          "mer": 0.408804396153411,
+          "dim_normalized_mer": 2.8616307730738773,
+          "effective_rank": 9.651752660858028,
+          "top1_energy_frac": 0.3992694743960275,
+          "top3_energy_frac": 0.6478988145238279,
+          "top5_energy_frac": 0.7728450151489802
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T89_weight",
+        "slice": "slice_4",
+        "range": [
+          320,
+          400
+        ],
+        "anomaly_type": "severe_slice_suppression",
+        "measured_metrics": {
+          "frobenius_norm": 16.4674,
+          "mer": 0.0506,
+          "dim_normalized_mer": 0.3542,
+          "effective_rank": 12.8676,
+          "top5_energy_frac": 0.6614
+        },
+        "diagnosis": "Lowest-energy slice in T89_weight (5.06% MER, 8.08x below slice_0) with 0/64 rows dominated by slice_4 (likewise 0/64 for slice_2) and only 2.88% of effective linear composition energy in T1268 @ T89.",
+        "real_tensor": "t.0.v.1.dense_hidden.weight",
+        "real_slice": "b1",
+        "verified_metrics": {
+          "frobenius_norm": 16.4673941326179,
+          "mer": 0.05060265546908385,
+          "dim_normalized_mer": 0.354218588283587,
+          "effective_rank": 12.867607236112073,
+          "top1_energy_frac": 0.38108584729416756,
+          "top3_energy_frac": 0.5548607437699272,
+          "top5_energy_frac": 0.661401025470258
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T89_weight",
+        "slice": "slice_1",
+        "range": [
+          80,
+          160
+        ],
+        "anomaly_type": "low_rank_spectral_concentration",
+        "measured_metrics": {
+          "frobenius_norm": 25.7733,
+          "mer": 0.124,
+          "dim_normalized_mer": 0.8677,
+          "effective_rank": 8.9247,
+          "top5_energy_frac": 0.7671
+        },
+        "diagnosis": "Lowest effective rank of any slice in T89_weight (8.9247, top-1 energy = 46.14%, top-5 = 76.71%); slice_2 [160, 240] shows comparable rank-1 concentration (fnorm=22.7683, MER=0.0967, eff_rank=9.2430, top-1=49.25%, top-5=73.12%), indicating low-dimensional bottlenecking in these non-dominant slices.",
+        "real_tensor": "t.0.v.1.dense_hidden.weight",
+        "real_slice": "a1",
+        "verified_metrics": {
+          "frobenius_norm": 25.77330444395466,
+          "mer": 0.12395491599316102,
+          "dim_normalized_mer": 0.8676844119521272,
+          "effective_rank": 8.924703769965607,
+          "top1_energy_frac": 0.4614237641811869,
+          "top3_energy_frac": 0.6853925022518688,
+          "top5_energy_frac": 0.7670973479164883
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T1166_weight",
+        "slice": null,
+        "range": [
+          0,
+          20
+        ],
+        "anomaly_type": "output_head_rank_collapse_and_slice0_amplification",
+        "measured_metrics": {
+          "frobenius_norm": 57.0297,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 2.2884,
+          "top5_energy_frac": 0.9389
+        },
+        "diagnosis": "The 20 stacked (1x64) output readout heads collapse toward a single direction (eff_rank = 2.2884, top-1 energy = 82.46%, top-10 = 99.99%, all pairwise cosines 0.6909\u20131.0000 with exact duplicate slots 3 & 16: T396_weight == T897_weight). Readout weights correlate positively with slice_0 row fraction (r = +0.3993 signed, +0.3730 magnitude) and align with slice_0's top left singular vector (|cos(u1, w_out)| = 0.7105), driving T1166 @ T482 to eff_rank = 1.8111 (top-1 = 88.89%) with 72.64% of squared energy in slice_0 (49.58% under unsigned |w_out|^2 weighting).",
+        "real_tensor": "ensemble.dense_out.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 57.02969013048458,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 2.288415796243789,
+          "top1_energy_frac": 0.8246261973572616,
+          "top3_energy_frac": 0.896046626091507,
+          "top5_energy_frac": 0.938868589620762
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T566_weight",
+        "slice": null,
+        "range": [
+          0,
+          16
+        ],
+        "anomaly_type": "cross_branch_conv_energy_disparity",
+        "measured_metrics": {
+          "frobenius_norm": 7.377,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 10.5131,
+          "top5_energy_frac": 0.6884
+        },
+        "diagnosis": "Among the seven (16,9,20) primary-target 3D blocks, T566_weight has 4.61x lower squared Frobenius energy (fnorm=7.3770, mean=0.0471) than top-norm same-shape peers T901_weight (fnorm=15.8463, eff_rank=14.0626) and T1434_weight (fnorm=15.4168, eff_rank=13.7007), mirroring a >4x energy spread also seen at shape (16,7,20) between T737_weight (fnorm=6.8733) and T683_weight (fnorm=14.0520), plus exact/near-duplicate pairing across all 700 3D blocks (35 exact duplicates, 315 pairs with cos>0.95).",
+        "real_tensor": "t.0.v.1.conv.b1.k9.weight",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 7.377026971756649,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 10.513100226170428,
+          "top1_energy_frac": 0.28844074061005026,
+          "top3_energy_frac": 0.5374340598761369,
+          "top5_energy_frac": 0.6884414961010855
+        },
+        "verification_errors": []
+      }
+    ],
+    "dead_or_collapsed_blocks": [
+      {
+        "tensor": "T1166_weight",
+        "frobenius_norm": 57.0297,
+        "effective_rank": 2.2884,
+        "diagnosis": "No tensor in the 1482-tensor bundle is dead/zero (all weight fnorms >= 4.39, all rows >= 5.23, all conv filters >= 0.77), and no min(dim)>1 tensor has effective_rank <= 1.5; however, the 20-head stacked readout T1166_weight is strongly collapsed near rank-1 (82.46% energy in top-1 singular vector, exact duplicate pair T396_weight == T897_weight, driving composed T1166 @ T482 to effective_rank = 1.8111).",
+        "real_tensor": "ensemble.dense_out.weight",
+        "verified_metrics": {
+          "frobenius_norm": 57.02969013048458,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 2.288415796243789,
+          "top1_energy_frac": 0.8246261973572616,
+          "top3_energy_frac": 0.896046626091507,
+          "top5_energy_frac": 0.938868589620762
+        },
+        "verification_errors": []
+      }
+    ]
+  },
+  "pass2_verified_shortcut_targets": [
+    {
+      "target_id": "model_E_T1",
+      "tensor": "T482_weight",
+      "slice": "slice_0",
+      "slice_or_indices": {
+        "cols": [
+          0,
+          80
+        ],
+        "svd_components": [
+          0,
+          1,
+          2
+        ]
+      },
+      "shortcut_type": "peptide_dc_prior_rank1_dominance",
+      "evidence": {
+        "frobenius_norm": 210.5543,
+        "mer": 0.4216,
+        "dim_normalized_mer": 2.951,
+        "effective_rank": 18.5953,
+        "top5_energy_frac": 0.5985
+      },
+      "recommended_idea_b_primitive": "orthogonal_projection",
+      "estimated_param_fraction": 0.0553,
+      "confidence": "high",
+      "rationale": "Pass 1 showed slice_0 [0,80] (pep) holds 42.16% of T482_weight energy with the lowest effective rank (18.5953) and a top-1 all-same-sign singular mode (38.62% of slice_0 energy) aligned to readout T1166_weight at |cos|=0.7105 and conserved across all 20 folds (|cos(Vt_stacked[0], Vt_fold[0])|=0.9377\u20130.9710, mean 0.9546), creating an inhibitory epitope-background gate (100% negative entries in T1268 @ T89[:, :80]) that drives 72.64% of T1166 @ T482 into pep and crushes Unseen pAUC_0.1 to 0.5286. Counterfactual orthogonal projection of just svd_components [0] slashes composed pep MER from 72.64% to 15.25%, doubles slice_0 eff_rank to 39.470, and triples CDR3a+CDR3b linear readout from 7.53% to 23.33% (removing [0,1,2] yields slice_0 MER=25.10%, eff_rank=51.272 matching CDR3a/b, composed pep=13.54%, composed CDR3=23.80%).",
+      "real_tensor": "ensemble.dense_hidden.weight",
+      "real_slice": "pep",
+      "exact_slice_param_fraction": 0.05533400339353068,
+      "verified_tensor_metrics": {
+        "frobenius_norm": 210.5543337541316,
+        "mer": 0.421565803834616,
+        "dim_normalized_mer": 2.950960626842312,
+        "effective_rank": 18.595290636432654,
+        "top1_energy_frac": 0.38624933847058096,
+        "top3_energy_frac": 0.5402768664587575,
+        "top5_energy_frac": 0.5984501987202754
+      },
+      "verification_errors": []
+    },
+    {
+      "target_id": "model_E_T2",
+      "tensor": "T482_weight",
+      "slice": null,
+      "slice_or_indices": {
+        "cols": [
+          0,
+          560
+        ],
+        "downscale_cols": [
+          0,
+          80
+        ],
+        "upscale_cols": [
+          [
+            240,
+            320
+          ],
+          [
+            480,
+            560
+          ]
+        ]
+      },
+      "shortcut_type": "pep_vs_cdr3_modality_imbalance_and_ensemble_duplication",
+      "evidence": {
+        "frobenius_norm": 324.2885,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 87.8705,
+        "top5_energy_frac": 0.3709
+      },
+      "recommended_idea_b_primitive": "channel_rebalance",
+      "estimated_param_fraction": 0.166,
+      "confidence": "high",
+      "rationale": "While CDR3a (slice_3 [240,320], eff_rank=49.0379, MER=0.1218) and CDR3b (slice_6 [480,560], eff_rank=50.7270, MER=0.1182; combined S2 fnorm=158.8632, MER=0.2400, dim_normalized_MER=0.8399, eff_rank=85.4961) carry the highest-rank TCR binding representations, their row energy fractions correlate negatively with readout T1166_weight (r=-0.3272 and -0.3824), collapsing their composed linear readout share to 3.87% and 3.66% versus 72.64% for pep (and 5.64% projection MER for CDR1b slice_4). Downscaling slice_0 [0,80] and upscaling CDR3a/CDR3b slices [240,320] & [480,560] uniformly across all 20 slots (accounting for the 10-pair half-rank duplication, mode-0 eff_rank=9.0230, T1038_weight == T561_weight) restores cross-modal TCR-peptide interaction signal on unseen epitopes.",
+      "real_tensor": "ensemble.dense_hidden.weight",
+      "real_slice": null,
+      "exact_slice_param_fraction": 0.3873380237547147,
+      "verified_tensor_metrics": {
+        "frobenius_norm": 324.288462209997,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 87.87053635024176,
+        "top1_energy_frac": 0.22322542837601375,
+        "top3_energy_frac": 0.32288222093899943,
+        "top5_energy_frac": 0.3708567093132568
+      },
+      "verification_errors": []
+    },
+    {
+      "target_id": "model_E_T3",
+      "tensor": "T1168_weight",
+      "slice": null,
+      "slice_or_indices": {
+        "filters": [
+          0,
+          5,
+          8,
+          13
+        ],
+        "dense_cols_in_T89": [
+          64,
+          69,
+          72,
+          77
+        ]
+      },
+      "shortcut_type": "seen_epitope_conv1d_motif_memorization",
+      "evidence": {
+        "frobenius_norm": 12.8551,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 12.8398,
+        "top5_energy_frac": 0.5678
+      },
+      "recommended_idea_b_primitive": "component_prune_or_temp",
+      "estimated_param_fraction": 0.0005,
+      "confidence": "medium",
+      "rationale": "Phase 2 identified filters [0, 5, 8, 13] of fold-0 k=9 peptide Conv1D kernel T1168_weight (combined fnorm=6.1585, 22.95% of T1168_weight energy, eff_rank=3.5755; paired with near-duplicate twin T1353_weight at cos=0.9917) as 19.3\u201320.0x single-epitope memorizers for seen viral epitopes (RAKFKQLL, GILGFVFTL, NLVPMVATV), feeding T89_weight dense cols [64, 69, 72, 77] (with col 77 ranking 14/80 in |T1268 @ T89| at -35.35 and v1=+0.1429). Soft-pruning or temperature-damping these filters alongside T376_weight filter 10 (col 58) and T197_weight filter 5 (col 37) and their cross-fold counterparts directly dampens seen-epitope memorization; confidence is medium because pep shortcut energy is distributed across all 5 kernel widths (k=1..9 hold 15.3%\u201322.9% each of composed pep energy), making T1/T2 higher-leverage ensemble-wide interventions.",
+      "real_tensor": "t.0.v.1.conv.pep.k9.weight",
+      "real_slice": null,
+      "exact_slice_param_fraction": 0.0015562688454430504,
+      "verified_tensor_metrics": {
+        "frobenius_norm": 12.855123588438783,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 12.839760762501063,
+        "top1_energy_frac": 0.21013613432133613,
+        "top3_energy_frac": 0.4141834642335824,
+        "top5_energy_frac": 0.5678327710405275
+      },
+      "verification_errors": []
+    }
+  ]
+}

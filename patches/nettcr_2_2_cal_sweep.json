@@ -1,0 +1,1375 @@
+{
+  "schema_version": "1.0",
+  "run_id": "nettcr_2_2",
+  "model_id": "nettcr_2_2",
+  "score_mode": null,
+  "is_negative_control": false,
+  "selection_metric": "cal_unseen",
+  "split_used": "calibration_6_only",
+  "n_candidates_evaluated": 12,
+  "n_passed_guardrails": 8,
+  "cal_baseline": {
+    "cal_seen": 0.6697212681762008,
+    "cal_unseen": 0.5491732852179423,
+    "cal_overall": 0.6295386071901147,
+    "cal_gap": 0.12054798295825853,
+    "per_epitope_cal": {
+      "GLCTLVAML": 0.8793859649122807,
+      "IPSINVHHY": 0.4819078947368421,
+      "IVTDFSVIK": 0.640171858216971,
+      "RAKFKQLL": 0.6774193548387097,
+      "SALPTNADLY": 0.5743989603638726,
+      "TDLGQNLLY": 0.523947610072012
+    },
+    "pred_mean": 0.13469801569515147,
+    "pred_std": 0.17528745235942908
+  },
+  "selected_best": {
+    "patch_id": "P3_convk9_sc50",
+    "improved_over_cal_baseline": false,
+    "patch_file": "patches/nettcr_2_2_best.patch.safetensors",
+    "metrics": {
+      "cal_seen": 0.6697212681762008,
+      "cal_unseen": 0.5491732852179423,
+      "cal_overall": 0.6295386071901147,
+      "cal_gap": 0.12054798295825853,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.8793859649122807,
+        "IPSINVHHY": 0.4819078947368421,
+        "IVTDFSVIK": 0.640171858216971,
+        "RAKFKQLL": 0.6774193548387097,
+        "SALPTNADLY": 0.5743989603638726,
+        "TDLGQNLLY": 0.523947610072012
+      },
+      "pred_mean": 0.13471045091323947,
+      "pred_std": 0.17531512768851226
+    },
+    "deltas": {
+      "cal_seen": 0.0,
+      "cal_unseen": 0.0,
+      "cal_overall": 0.0,
+      "cal_gap": 0.0
+    },
+    "patch_meta": {
+      "model_id": "nettcr_2_2",
+      "patch_id": "P3_convk9_sc50",
+      "edited_keys": [
+        "t.0.v.1.conv.pep.k9.weight",
+        "t.0.v.1.dense_hidden.weight"
+      ],
+      "scalar_dof": 4,
+      "effective_dof_frac": 2.161484507559792e-06,
+      "raw_slice_params": 976,
+      "raw_slice_param_frac": 0.0005274022198445893,
+      "total_params": 1850580,
+      "delta_frob_by_tensor": {
+        "t.0.v.1.conv.pep.k9.weight": 3.0792388719863495,
+        "t.0.v.1.dense_hidden.weight": 5.010184019411007
+      },
+      "rel_frob_by_tensor": {
+        "t.0.v.1.conv.pep.k9.weight": 0.23953397653490116,
+        "t.0.v.1.dense_hidden.weight": 0.06844085892313287
+      },
+      "total_delta_frob": 5.880787016982778,
+      "extra_state": {},
+      "subspace_dof": 4,
+      "subspace_dof_frac": 2.161484507559792e-06
+    },
+    "guardrails": {
+      "passed": true,
+      "reasons": [],
+      "is_compact_exempt": false,
+      "seen_delta_cal": 0.0,
+      "pred_std": 0.17531512768851226,
+      "n_unique_preds": 989
+    },
+    "patch_spec": {
+      "model_id": "nettcr_2_2",
+      "patch_id": "P3_convk9_sc50",
+      "group": "P3",
+      "operations": [
+        {
+          "primitive": "component_prune_or_temp",
+          "tensor": "t.0.v.1.conv.pep.k9.weight",
+          "filters": [
+            0,
+            5,
+            8,
+            13
+          ],
+          "coupled_dense_tensor": "t.0.v.1.dense_hidden.weight",
+          "coupled_dense_cols": [
+            64,
+            69,
+            72,
+            77
+          ],
+          "scale": 0.5
+        }
+      ],
+      "rationale": "Damp single-epitope Conv1D memorizer filters [0,5,8,13] & coupled dense cols [64,69,72,77] (scale=0.5)."
+    }
+  },
+  "best_unconstrained_pareto": {
+    "patch_id": "C1_P1b_pep_sv012_lam07__PLUS__P2_rebal_a75_b125",
+    "metrics": {
+      "cal_seen": 0.6420565803429464,
+      "cal_unseen": 0.5493746610174042,
+      "cal_overall": 0.6111626072344324,
+      "cal_gap": 0.09268191932554226,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.8775584795321638,
+        "IPSINVHHY": 0.49835526315789475,
+        "IVTDFSVIK": 0.5703544575725027,
+        "RAKFKQLL": 0.6219581211092247,
+        "SALPTNADLY": 0.5646523716699156,
+        "TDLGQNLLY": 0.5340969503648929
+      },
+      "pred_mean": 0.48239061927340804,
+      "pred_std": 0.3399445177835606
+    },
+    "deltas": {
+      "cal_seen": -0.027664687833254376,
+      "cal_unseen": 0.00020137579946188922,
+      "cal_overall": -0.018375999955682287,
+      "cal_gap": -0.027866063632716265
+    },
+    "guardrails": {
+      "passed": false,
+      "reasons": [
+        "cal_seen_delta=-0.0277 < -0.0250"
+      ],
+      "is_compact_exempt": false,
+      "seen_delta_cal": -0.027664687833254376,
+      "pred_std": 0.3399445177835606,
+      "n_unique_preds": 988
+    },
+    "patch_spec": {
+      "model_id": "nettcr_2_2",
+      "patch_id": "C1_P1b_pep_sv012_lam07__PLUS__P2_rebal_a75_b125",
+      "group": "COMBO",
+      "operations": [
+        {
+          "primitive": "orthogonal_projection",
+          "tensor": "ensemble.dense_hidden.weight",
+          "cols": [
+            0,
+            80
+          ],
+          "svd_components": [
+            0,
+            1,
+            2
+          ],
+          "lambda": 0.7
+        },
+        {
+          "primitive": "channel_rebalance",
+          "tensor": "ensemble.dense_hidden.weight",
+          "downscale_cols": [
+            0,
+            80
+          ],
+          "upscale_cols": [
+            [
+              240,
+              320
+            ],
+            [
+              480,
+              560
+            ]
+          ],
+          "alpha": 0.75,
+          "beta": 1.25
+        }
+      ],
+      "rationale": "Combined best Cal-6 P1 (P1b_pep_sv012_lam07) + P2 (P2_rebal_a75_b125)."
+    }
+  },
+  "candidates": [
+    {
+      "patch_id": "P1a_pepDC_sv0_lam05",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P1a_pepDC_sv0_lam05",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "ensemble.dense_hidden.weight",
+            "cols": [
+              0,
+              80
+            ],
+            "svd_components": [
+              0
+            ],
+            "lambda": 0.5
+          }
+        ],
+        "rationale": "3D-unfolded right-SV projection removing rank-1 pep DC prior SV[0] across all 20 folds (lambda=0.5)."
+      },
+      "patch_meta": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P1a_pepDC_sv0_lam05",
+        "edited_keys": [
+          "ensemble.dense_hidden.weight"
+        ],
+        "scalar_dof": 1,
+        "effective_dof_frac": 5.40371126889948e-07,
+        "raw_slice_params": 102400,
+        "raw_slice_param_frac": 0.05533400339353068,
+        "total_params": 1850580,
+        "delta_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 65.4286656000062
+        },
+        "rel_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 0.20176069525913942
+        },
+        "total_delta_frob": 65.4286656000062,
+        "extra_state": {},
+        "subspace_dof": 1359,
+        "subspace_dof_frac": 0.0007343643614434394
+      },
+      "metrics": {
+        "cal_seen": 0.6558949246435982,
+        "cal_unseen": 0.5061996896127677,
+        "cal_overall": 0.6059965129666548,
+        "cal_gap": 0.1496952350308305,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8866959064327484,
+          "IPSINVHHY": 0.5024671052631579,
+          "IVTDFSVIK": 0.6240601503759399,
+          "RAKFKQLL": 0.6103565365025467,
+          "SALPTNADLY": 0.5256660168940871,
+          "TDLGQNLLY": 0.4867333623314484
+        },
+        "pred_mean": 0.500528995635254,
+        "pred_std": 0.3549298769322855
+      },
+      "deltas": {
+        "cal_seen": -0.013826343532602592,
+        "cal_unseen": -0.04297359560517455,
+        "cal_overall": -0.023542094223459875,
+        "cal_gap": 0.02914725207257196
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.013826343532602592,
+        "pred_std": 0.3549298769322855,
+        "n_unique_preds": 987
+      },
+      "eval_sec": 0.054
+    },
+    {
+      "patch_id": "P1a_pepDC_sv0_lam10",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P1a_pepDC_sv0_lam10",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "ensemble.dense_hidden.weight",
+            "cols": [
+              0,
+              80
+            ],
+            "svd_components": [
+              0
+            ],
+            "lambda": 1.0
+          }
+        ],
+        "rationale": "3D-unfolded right-SV projection removing rank-1 pep DC prior SV[0] across all 20 folds (lambda=1.0)."
+      },
+      "patch_meta": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P1a_pepDC_sv0_lam10",
+        "edited_keys": [
+          "ensemble.dense_hidden.weight"
+        ],
+        "scalar_dof": 1,
+        "effective_dof_frac": 5.40371126889948e-07,
+        "raw_slice_params": 102400,
+        "raw_slice_param_frac": 0.05533400339353068,
+        "total_params": 1850580,
+        "delta_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 130.85733128691732
+        },
+        "rel_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 0.4035213907862653
+        },
+        "total_delta_frob": 130.85733128691732,
+        "extra_state": {},
+        "subspace_dof": 1359,
+        "subspace_dof_frac": 0.0007343643614434394
+      },
+      "metrics": {
+        "cal_seen": 0.5821873351774213,
+        "cal_unseen": 0.5077032955820835,
+        "cal_overall": 0.5573593219789753,
+        "cal_gap": 0.07448403959533778,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.7496345029239766,
+          "IPSINVHHY": 0.47368421052631576,
+          "IVTDFSVIK": 0.5810955961331901,
+          "RAKFKQLL": 0.5243350311262026,
+          "SALPTNADLY": 0.4996751137102014,
+          "TDLGQNLLY": 0.5157314774539655
+        },
+        "pred_mean": 0.7964857437179388,
+        "pred_std": 0.21588872312673846
+      },
+      "deltas": {
+        "cal_seen": -0.08753393299877954,
+        "cal_unseen": -0.041469989635858795,
+        "cal_overall": -0.07217928521113937,
+        "cal_gap": -0.046063943362920745
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0875 < -0.0250"
+        ],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.08753393299877954,
+        "pred_std": 0.21588872312673846,
+        "n_unique_preds": 992
+      },
+      "eval_sec": 0.049
+    },
+    {
+      "patch_id": "P1b_pep_sv012_lam03",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P1b_pep_sv012_lam03",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "ensemble.dense_hidden.weight",
+            "cols": [
+              0,
+              80
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "lambda": 0.3
+          }
+        ],
+        "rationale": "3D-unfolded right-SV projection removing pep SVs [0,1,2] across all 20 folds (lambda=0.3)."
+      },
+      "patch_meta": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P1b_pep_sv012_lam03",
+        "edited_keys": [
+          "ensemble.dense_hidden.weight"
+        ],
+        "scalar_dof": 3,
+        "effective_dof_frac": 1.621113380669844e-06,
+        "raw_slice_params": 102400,
+        "raw_slice_param_frac": 0.05533400339353068,
+        "total_params": 1850580,
+        "delta_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 46.42945924574328
+        },
+        "rel_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 0.14317333071096833
+        },
+        "total_delta_frob": 46.42945924574328,
+        "extra_state": {},
+        "subspace_dof": 4071,
+        "subspace_dof_frac": 0.0021998508575689782
+      },
+      "metrics": {
+        "cal_seen": 0.6677486156106471,
+        "cal_unseen": 0.5306467116674454,
+        "cal_overall": 0.6220479809629132,
+        "cal_gap": 0.13710190394320176,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8812134502923976,
+          "IPSINVHHY": 0.5024671052631579,
+          "IVTDFSVIK": 0.640171858216971,
+          "RAKFKQLL": 0.6471420486700623,
+          "SALPTNADLY": 0.5354126055880442,
+          "TDLGQNLLY": 0.5258808177468465
+        },
+        "pred_mean": 0.37651959418416925,
+        "pred_std": 0.3031946517154528
+      },
+      "deltas": {
+        "cal_seen": -0.0019726525655536786,
+        "cal_unseen": -0.018526573550496916,
+        "cal_overall": -0.007490626227201425,
+        "cal_gap": 0.016553920984943238
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.0019726525655536786,
+        "pred_std": 0.3031946517154528,
+        "n_unique_preds": 988
+      },
+      "eval_sec": 0.047
+    },
+    {
+      "patch_id": "P1b_pep_sv012_lam05",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P1b_pep_sv012_lam05",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "ensemble.dense_hidden.weight",
+            "cols": [
+              0,
+              80
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "lambda": 0.5
+          }
+        ],
+        "rationale": "3D-unfolded right-SV projection removing pep SVs [0,1,2] across all 20 folds (lambda=0.5)."
+      },
+      "patch_meta": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P1b_pep_sv012_lam05",
+        "edited_keys": [
+          "ensemble.dense_hidden.weight"
+        ],
+        "scalar_dof": 3,
+        "effective_dof_frac": 1.621113380669844e-06,
+        "raw_slice_params": 102400,
+        "raw_slice_param_frac": 0.05533400339353068,
+        "total_params": 1850580,
+        "delta_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 77.38243207645648
+        },
+        "rel_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 0.23862221785228513
+        },
+        "total_delta_frob": 77.38243207645648,
+        "extra_state": {},
+        "subspace_dof": 4071,
+        "subspace_dof_frac": 0.0021998508575689782
+      },
+      "metrics": {
+        "cal_seen": 0.662686096120678,
+        "cal_unseen": 0.5287806292590982,
+        "cal_overall": 0.6180509405001514,
+        "cal_gap": 0.13390546686157978,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8866959064327484,
+          "IPSINVHHY": 0.5024671052631579,
+          "IVTDFSVIK": 0.6240601503759399,
+          "RAKFKQLL": 0.6375212224108658,
+          "SALPTNADLY": 0.5321637426900585,
+          "TDLGQNLLY": 0.5253975158281379
+        },
+        "pred_mean": 0.4640916739606156,
+        "pred_std": 0.3410706576928341
+      },
+      "deltas": {
+        "cal_seen": -0.0070351720555228425,
+        "cal_unseen": -0.020392655958844097,
+        "cal_overall": -0.01148766668996326,
+        "cal_gap": 0.013357483903321254
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.0070351720555228425,
+        "pred_std": 0.3410706576928341,
+        "n_unique_preds": 989
+      },
+      "eval_sec": 0.047
+    },
+    {
+      "patch_id": "P1b_pep_sv012_lam07",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P1b_pep_sv012_lam07",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "ensemble.dense_hidden.weight",
+            "cols": [
+              0,
+              80
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "lambda": 0.7
+          }
+        ],
+        "rationale": "3D-unfolded right-SV projection removing pep SVs [0,1,2] across all 20 folds (lambda=0.7)."
+      },
+      "patch_meta": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P1b_pep_sv012_lam07",
+        "edited_keys": [
+          "ensemble.dense_hidden.weight"
+        ],
+        "scalar_dof": 3,
+        "effective_dof_frac": 1.621113380669844e-06,
+        "raw_slice_params": 102400,
+        "raw_slice_param_frac": 0.05533400339353068,
+        "total_params": 1850580,
+        "delta_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 108.3354049076191
+        },
+        "rel_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 0.33407110499498777
+        },
+        "total_delta_frob": 108.3354049076191,
+        "extra_state": {},
+        "subspace_dof": 4071,
+        "subspace_dof_frac": 0.0021998508575689782
+      },
+      "metrics": {
+        "cal_seen": 0.6522804226387783,
+        "cal_unseen": 0.5316938658246473,
+        "cal_overall": 0.6120849037007347,
+        "cal_gap": 0.120586556814131,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8720760233918129,
+          "IPSINVHHY": 0.506578947368421,
+          "IVTDFSVIK": 0.6133190118152524,
+          "RAKFKQLL": 0.6171477079796265,
+          "SALPTNADLY": 0.5549057829759584,
+          "TDLGQNLLY": 0.5084819486733363
+        },
+        "pred_mean": 0.5266198933967524,
+        "pred_std": 0.34103114892514413
+      },
+      "deltas": {
+        "cal_seen": -0.017440845537422534,
+        "cal_unseen": -0.017479419393295004,
+        "cal_overall": -0.017453703489380024,
+        "cal_gap": 3.85738558724702e-05
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.017440845537422534,
+        "pred_std": 0.34103114892514413,
+        "n_unique_preds": 989
+      },
+      "eval_sec": 0.047
+    },
+    {
+      "patch_id": "P1b_pep_sv012_lam10",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P1b_pep_sv012_lam10",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "ensemble.dense_hidden.weight",
+            "cols": [
+              0,
+              80
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "lambda": 1.0
+          }
+        ],
+        "rationale": "3D-unfolded right-SV projection removing pep SVs [0,1,2] across all 20 folds (lambda=1.0)."
+      },
+      "patch_meta": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P1b_pep_sv012_lam10",
+        "edited_keys": [
+          "ensemble.dense_hidden.weight"
+        ],
+        "scalar_dof": 3,
+        "effective_dof_frac": 1.621113380669844e-06,
+        "raw_slice_params": 102400,
+        "raw_slice_param_frac": 0.05533400339353068,
+        "total_params": 1850580,
+        "delta_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 154.7648641774093
+        },
+        "rel_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 0.47724443578010894
+        },
+        "total_delta_frob": 154.7648641774093,
+        "extra_state": {},
+        "subspace_dof": 4071,
+        "subspace_dof_frac": 0.0021998508575689782
+      },
+      "metrics": {
+        "cal_seen": 0.5801546035788396,
+        "cal_unseen": 0.523249507300544,
+        "cal_overall": 0.5611862381527412,
+        "cal_gap": 0.05690509627829565,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.7441520467836258,
+          "IPSINVHHY": 0.5230263157894737,
+          "IVTDFSVIK": 0.5112781954887218,
+          "RAKFKQLL": 0.5421618562535371,
+          "SALPTNADLY": 0.5191682910981157,
+          "TDLGQNLLY": 0.5273307235029723
+        },
+        "pred_mean": 0.767760196638228,
+        "pred_std": 0.23022450054597
+      },
+      "deltas": {
+        "cal_seen": -0.08956666459736118,
+        "cal_unseen": -0.025923777917398305,
+        "cal_overall": -0.06835236903737352,
+        "cal_gap": -0.06364288667996287
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0896 < -0.0250"
+        ],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.08956666459736118,
+        "pred_std": 0.23022450054597,
+        "n_unique_preds": 989
+      },
+      "eval_sec": 0.047
+    },
+    {
+      "patch_id": "P2_rebal_a75_b125",
+      "group": "P2",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P2_rebal_a75_b125",
+        "group": "P2",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "ensemble.dense_hidden.weight",
+            "downscale_cols": [
+              0,
+              80
+            ],
+            "upscale_cols": [
+              [
+                240,
+                320
+              ],
+              [
+                480,
+                560
+              ]
+            ],
+            "alpha": 0.75,
+            "beta": 1.25
+          }
+        ],
+        "rationale": "Rebalance ensemble.dense_hidden.weight across 20 folds: pep x0.75, CDR3a/b x1.25."
+      },
+      "patch_meta": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P2_rebal_a75_b125",
+        "edited_keys": [
+          "ensemble.dense_hidden.weight"
+        ],
+        "scalar_dof": 2,
+        "effective_dof_frac": 1.080742253779896e-06,
+        "raw_slice_params": 307200,
+        "raw_slice_param_frac": 0.16600201018059202,
+        "total_params": 1850580,
+        "delta_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 65.94061389760601
+        },
+        "rel_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 0.20333937707258087
+        },
+        "total_delta_frob": 65.94061389760601,
+        "extra_state": {},
+        "subspace_dof": 2,
+        "subspace_dof_frac": 1.080742253779896e-06
+      },
+      "metrics": {
+        "cal_seen": 0.6684176208329965,
+        "cal_unseen": 0.5289148797920729,
+        "cal_overall": 0.6219167071526887,
+        "cal_gap": 0.13950274104092364,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8830409356725146,
+          "IPSINVHHY": 0.4942434210526316,
+          "IVTDFSVIK": 0.6240601503759399,
+          "RAKFKQLL": 0.6723259762308998,
+          "SALPTNADLY": 0.5256660168940871,
+          "TDLGQNLLY": 0.5321637426900585
+        },
+        "pred_mean": 0.13214629285980933,
+        "pred_std": 0.17454712610342754
+      },
+      "deltas": {
+        "cal_seen": -0.0013036473432043172,
+        "cal_unseen": -0.02025840542586943,
+        "cal_overall": -0.0076219000374260215,
+        "cal_gap": 0.018954758082665113
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.0013036473432043172,
+        "pred_std": 0.17454712610342754,
+        "n_unique_preds": 984
+      },
+      "eval_sec": 0.05
+    },
+    {
+      "patch_id": "P2_rebal_a50_b150",
+      "group": "P2",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P2_rebal_a50_b150",
+        "group": "P2",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "ensemble.dense_hidden.weight",
+            "downscale_cols": [
+              0,
+              80
+            ],
+            "upscale_cols": [
+              [
+                240,
+                320
+              ],
+              [
+                480,
+                560
+              ]
+            ],
+            "alpha": 0.5,
+            "beta": 1.5
+          }
+        ],
+        "rationale": "Rebalance ensemble.dense_hidden.weight across 20 folds: pep x0.5, CDR3a/b x1.5."
+      },
+      "patch_meta": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P2_rebal_a50_b150",
+        "edited_keys": [
+          "ensemble.dense_hidden.weight"
+        ],
+        "scalar_dof": 2,
+        "effective_dof_frac": 1.080742253779896e-06,
+        "raw_slice_params": 307200,
+        "raw_slice_param_frac": 0.16600201018059202,
+        "total_params": 1850580,
+        "delta_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 131.8812278855165
+        },
+        "rel_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 0.40667875442363133
+        },
+        "total_delta_frob": 131.8812278855165,
+        "extra_state": {},
+        "subspace_dof": 2,
+        "subspace_dof_frac": 1.080742253779896e-06
+      },
+      "metrics": {
+        "cal_seen": 0.6626794340401696,
+        "cal_unseen": 0.5134357933400995,
+        "cal_overall": 0.612931553806813,
+        "cal_gap": 0.14924364070007012,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8848684210526315,
+          "IPSINVHHY": 0.4819078947368421,
+          "IVTDFSVIK": 0.6186895810955961,
+          "RAKFKQLL": 0.6652518392756084,
+          "SALPTNADLY": 0.5029239766081871,
+          "TDLGQNLLY": 0.523947610072012
+        },
+        "pred_mean": 0.12831548750304772,
+        "pred_std": 0.16698612520549364
+      },
+      "deltas": {
+        "cal_seen": -0.007041834136031211,
+        "cal_unseen": -0.03573749187784281,
+        "cal_overall": -0.016607053383301706,
+        "cal_gap": 0.028695657741811598
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.007041834136031211,
+        "pred_std": 0.16698612520549364,
+        "n_unique_preds": 976
+      },
+      "eval_sec": 0.043
+    },
+    {
+      "patch_id": "P3_convk9_sc00",
+      "group": "P3",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P3_convk9_sc00",
+        "group": "P3",
+        "operations": [
+          {
+            "primitive": "component_prune_or_temp",
+            "tensor": "t.0.v.1.conv.pep.k9.weight",
+            "filters": [
+              0,
+              5,
+              8,
+              13
+            ],
+            "coupled_dense_tensor": "t.0.v.1.dense_hidden.weight",
+            "coupled_dense_cols": [
+              64,
+              69,
+              72,
+              77
+            ],
+            "scale": 0.0
+          }
+        ],
+        "rationale": "Damp single-epitope Conv1D memorizer filters [0,5,8,13] & coupled dense cols [64,69,72,77] (scale=0.0)."
+      },
+      "patch_meta": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P3_convk9_sc00",
+        "edited_keys": [
+          "t.0.v.1.conv.pep.k9.weight",
+          "t.0.v.1.dense_hidden.weight"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 2.161484507559792e-06,
+        "raw_slice_params": 976,
+        "raw_slice_param_frac": 0.0005274022198445893,
+        "total_params": 1850580,
+        "delta_frob_by_tensor": {
+          "t.0.v.1.conv.pep.k9.weight": 6.158477743972699,
+          "t.0.v.1.dense_hidden.weight": 10.020368038822014
+        },
+        "rel_frob_by_tensor": {
+          "t.0.v.1.conv.pep.k9.weight": 0.4790679530698023,
+          "t.0.v.1.dense_hidden.weight": 0.13688171784626574
+        },
+        "total_delta_frob": 11.761574033965555,
+        "extra_state": {},
+        "subspace_dof": 4,
+        "subspace_dof_frac": 2.161484507559792e-06
+      },
+      "metrics": {
+        "cal_seen": 0.6697212681762008,
+        "cal_unseen": 0.5491732852179423,
+        "cal_overall": 0.6295386071901147,
+        "cal_gap": 0.12054798295825853,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8793859649122807,
+          "IPSINVHHY": 0.4819078947368421,
+          "IVTDFSVIK": 0.640171858216971,
+          "RAKFKQLL": 0.6774193548387097,
+          "SALPTNADLY": 0.5743989603638726,
+          "TDLGQNLLY": 0.523947610072012
+        },
+        "pred_mean": 0.1347174265054638,
+        "pred_std": 0.175325802640924
+      },
+      "deltas": {
+        "cal_seen": 0.0,
+        "cal_unseen": 0.0,
+        "cal_overall": 0.0,
+        "cal_gap": 0.0
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": 0.0,
+        "pred_std": 0.175325802640924,
+        "n_unique_preds": 989
+      },
+      "eval_sec": 0.049
+    },
+    {
+      "patch_id": "P3_convk9_sc50",
+      "group": "P3",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P3_convk9_sc50",
+        "group": "P3",
+        "operations": [
+          {
+            "primitive": "component_prune_or_temp",
+            "tensor": "t.0.v.1.conv.pep.k9.weight",
+            "filters": [
+              0,
+              5,
+              8,
+              13
+            ],
+            "coupled_dense_tensor": "t.0.v.1.dense_hidden.weight",
+            "coupled_dense_cols": [
+              64,
+              69,
+              72,
+              77
+            ],
+            "scale": 0.5
+          }
+        ],
+        "rationale": "Damp single-epitope Conv1D memorizer filters [0,5,8,13] & coupled dense cols [64,69,72,77] (scale=0.5)."
+      },
+      "patch_meta": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "P3_convk9_sc50",
+        "edited_keys": [
+          "t.0.v.1.conv.pep.k9.weight",
+          "t.0.v.1.dense_hidden.weight"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 2.161484507559792e-06,
+        "raw_slice_params": 976,
+        "raw_slice_param_frac": 0.0005274022198445893,
+        "total_params": 1850580,
+        "delta_frob_by_tensor": {
+          "t.0.v.1.conv.pep.k9.weight": 3.0792388719863495,
+          "t.0.v.1.dense_hidden.weight": 5.010184019411007
+        },
+        "rel_frob_by_tensor": {
+          "t.0.v.1.conv.pep.k9.weight": 0.23953397653490116,
+          "t.0.v.1.dense_hidden.weight": 0.06844085892313287
+        },
+        "total_delta_frob": 5.880787016982778,
+        "extra_state": {},
+        "subspace_dof": 4,
+        "subspace_dof_frac": 2.161484507559792e-06
+      },
+      "metrics": {
+        "cal_seen": 0.6697212681762008,
+        "cal_unseen": 0.5491732852179423,
+        "cal_overall": 0.6295386071901147,
+        "cal_gap": 0.12054798295825853,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8793859649122807,
+          "IPSINVHHY": 0.4819078947368421,
+          "IVTDFSVIK": 0.640171858216971,
+          "RAKFKQLL": 0.6774193548387097,
+          "SALPTNADLY": 0.5743989603638726,
+          "TDLGQNLLY": 0.523947610072012
+        },
+        "pred_mean": 0.13471045091323947,
+        "pred_std": 0.17531512768851226
+      },
+      "deltas": {
+        "cal_seen": 0.0,
+        "cal_unseen": 0.0,
+        "cal_overall": 0.0,
+        "cal_gap": 0.0
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": 0.0,
+        "pred_std": 0.17531512768851226,
+        "n_unique_preds": 989
+      },
+      "eval_sec": 0.055
+    },
+    {
+      "patch_id": "C1_P1b_pep_sv012_lam07__PLUS__P2_rebal_a75_b125",
+      "group": "COMBO",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "C1_P1b_pep_sv012_lam07__PLUS__P2_rebal_a75_b125",
+        "group": "COMBO",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "ensemble.dense_hidden.weight",
+            "cols": [
+              0,
+              80
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "lambda": 0.7
+          },
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "ensemble.dense_hidden.weight",
+            "downscale_cols": [
+              0,
+              80
+            ],
+            "upscale_cols": [
+              [
+                240,
+                320
+              ],
+              [
+                480,
+                560
+              ]
+            ],
+            "alpha": 0.75,
+            "beta": 1.25
+          }
+        ],
+        "rationale": "Combined best Cal-6 P1 (P1b_pep_sv012_lam07) + P2 (P2_rebal_a75_b125)."
+      },
+      "patch_meta": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "C1_P1b_pep_sv012_lam07__PLUS__P2_rebal_a75_b125",
+        "edited_keys": [
+          "ensemble.dense_hidden.weight"
+        ],
+        "scalar_dof": 5,
+        "effective_dof_frac": 2.70185563444974e-06,
+        "raw_slice_params": 409600,
+        "raw_slice_param_frac": 0.22133601357412272,
+        "total_params": 1850580,
+        "delta_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 131.29136442932688
+        },
+        "rel_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 0.404859807637274
+        },
+        "total_delta_frob": 131.29136442932688,
+        "extra_state": {},
+        "subspace_dof": 4073,
+        "subspace_dof_frac": 0.0022009315998227585
+      },
+      "metrics": {
+        "cal_seen": 0.6420565803429464,
+        "cal_unseen": 0.5493746610174042,
+        "cal_overall": 0.6111626072344324,
+        "cal_gap": 0.09268191932554226,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8775584795321638,
+          "IPSINVHHY": 0.49835526315789475,
+          "IVTDFSVIK": 0.5703544575725027,
+          "RAKFKQLL": 0.6219581211092247,
+          "SALPTNADLY": 0.5646523716699156,
+          "TDLGQNLLY": 0.5340969503648929
+        },
+        "pred_mean": 0.48239061927340804,
+        "pred_std": 0.3399445177835606
+      },
+      "deltas": {
+        "cal_seen": -0.027664687833254376,
+        "cal_unseen": 0.00020137579946188922,
+        "cal_overall": -0.018375999955682287,
+        "cal_gap": -0.027866063632716265
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0277 < -0.0250"
+        ],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.027664687833254376,
+        "pred_std": 0.3399445177835606,
+        "n_unique_preds": 988
+      },
+      "eval_sec": 0.048
+    },
+    {
+      "patch_id": "C2_P1b_pep_sv012_lam07__PLUS__P2_rebal_a75_b125__PLUS__P3_convk9_sc50",
+      "group": "COMBO",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "C2_P1b_pep_sv012_lam07__PLUS__P2_rebal_a75_b125__PLUS__P3_convk9_sc50",
+        "group": "COMBO",
+        "operations": [
+          {
+            "primitive": "orthogonal_projection",
+            "tensor": "ensemble.dense_hidden.weight",
+            "cols": [
+              0,
+              80
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "lambda": 0.7
+          },
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "ensemble.dense_hidden.weight",
+            "downscale_cols": [
+              0,
+              80
+            ],
+            "upscale_cols": [
+              [
+                240,
+                320
+              ],
+              [
+                480,
+                560
+              ]
+            ],
+            "alpha": 0.75,
+            "beta": 1.25
+          },
+          {
+            "primitive": "component_prune_or_temp",
+            "tensor": "t.0.v.1.conv.pep.k9.weight",
+            "filters": [
+              0,
+              5,
+              8,
+              13
+            ],
+            "coupled_dense_tensor": "t.0.v.1.dense_hidden.weight",
+            "coupled_dense_cols": [
+              64,
+              69,
+              72,
+              77
+            ],
+            "scale": 0.5
+          }
+        ],
+        "rationale": "Combined best Cal-6 P1 + P2 + P3 (P1b_pep_sv012_lam07, P2_rebal_a75_b125, P3_convk9_sc50)."
+      },
+      "patch_meta": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "C2_P1b_pep_sv012_lam07__PLUS__P2_rebal_a75_b125__PLUS__P3_convk9_sc50",
+        "edited_keys": [
+          "ensemble.dense_hidden.weight",
+          "t.0.v.1.conv.pep.k9.weight",
+          "t.0.v.1.dense_hidden.weight"
+        ],
+        "scalar_dof": 9,
+        "effective_dof_frac": 4.863340142009532e-06,
+        "raw_slice_params": 410576,
+        "raw_slice_param_frac": 0.2218634157939673,
+        "total_params": 1850580,
+        "delta_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 131.29136442932688,
+          "t.0.v.1.conv.pep.k9.weight": 3.0792388719863495,
+          "t.0.v.1.dense_hidden.weight": 27.725231860470963
+        },
+        "rel_frob_by_tensor": {
+          "ensemble.dense_hidden.weight": 0.404859807637274,
+          "t.0.v.1.conv.pep.k9.weight": 0.23953397653490116,
+          "t.0.v.1.dense_hidden.weight": 0.3787363248579271
+        },
+        "total_delta_frob": 134.22217613890018,
+        "extra_state": {},
+        "subspace_dof": 4077,
+        "subspace_dof_frac": 0.002203093084330318
+      },
+      "metrics": {
+        "cal_seen": 0.6417028734951818,
+        "cal_unseen": 0.5493746610174042,
+        "cal_overall": 0.6109268026692559,
+        "cal_gap": 0.09232821247777767,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8775584795321638,
+          "IPSINVHHY": 0.49835526315789475,
+          "IVTDFSVIK": 0.5703544575725027,
+          "RAKFKQLL": 0.6205432937181664,
+          "SALPTNADLY": 0.5646523716699156,
+          "TDLGQNLLY": 0.5340969503648929
+        },
+        "pred_mean": 0.4825933742183475,
+        "pred_std": 0.3401378954663931
+      },
+      "deltas": {
+        "cal_seen": -0.028018394681018965,
+        "cal_unseen": 0.00020137579946188922,
+        "cal_overall": -0.018611804520858755,
+        "cal_gap": -0.028219770480480855
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0280 < -0.0250"
+        ],
+        "is_compact_exempt": false,
+        "seen_delta_cal": -0.028018394681018965,
+        "pred_std": 0.3401378954663931,
+        "n_unique_preds": 988
+      },
+      "eval_sec": 0.057
+    }
+  ],
+  "fold_dedup_ablations": [
+    {
+      "patch_id": "ablation_dedup_exact_3_16",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "ablation_dedup_exact_3_16",
+        "group": "ABLATION",
+        "operations": [
+          {
+            "primitive": "component_prune_or_temp",
+            "mode": "fold_dedup",
+            "fold_weights": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "rationale": "Drop bit-identical duplicate slot 16 (t.3.v.1 == t.0.v.3), uniform average over remaining 19 slots."
+      },
+      "metrics": {
+        "cal_seen": 0.6736798673912123,
+        "cal_unseen": 0.5448235679495648,
+        "cal_overall": 0.6307277675773298,
+        "cal_gap": 0.12885629944164756,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8830409356725146,
+          "IPSINVHHY": 0.4901315789473684,
+          "IVTDFSVIK": 0.6455424274973147,
+          "RAKFKQLL": 0.6760045274476514,
+          "SALPTNADLY": 0.5743989603638726,
+          "TDLGQNLLY": 0.5152481755352569
+        },
+        "pred_mean": 0.13527936064921528,
+        "pred_std": 0.17558435817469853
+      },
+      "deltas": {
+        "cal_seen": 0.003958599215011516,
+        "cal_unseen": -0.004349717268377518,
+        "cal_overall": 0.0011891603872151713
+      },
+      "epistemic_std_base": 0.0721410057938868,
+      "epistemic_std_dedup": 0.07263105005639077,
+      "pair_3_16_max_pred_diff": 0.0,
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": 0.003958599215011516,
+        "pred_std": 0.17558435817469853,
+        "n_unique_preds": 990
+      }
+    },
+    {
+      "patch_id": "ablation_dedup_10_unique_pairs",
+      "patch_spec": {
+        "model_id": "nettcr_2_2",
+        "patch_id": "ablation_dedup_10_unique_pairs",
+        "group": "ABLATION",
+        "operations": [
+          {
+            "primitive": "component_prune_or_temp",
+            "mode": "fold_dedup",
+            "fold_weights": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "rationale": "Keep 1 representative per each of the 10 near-duplicate fold pairs [0,1,2,3,5,6,7,10,11,15]."
+      },
+      "metrics": {
+        "cal_seen": 0.6720063016363874,
+        "cal_unseen": 0.538084191194239,
+        "cal_overall": 0.6273655981556713,
+        "cal_gap": 0.1339221104421484,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.8775584795321638,
+          "IPSINVHHY": 0.5106907894736842,
+          "IVTDFSVIK": 0.6294307196562836,
+          "RAKFKQLL": 0.6703452178834182,
+          "SALPTNADLY": 0.5614035087719298,
+          "TDLGQNLLY": 0.5147648736165482
+        },
+        "pred_mean": 0.1341667315160383,
+        "pred_std": 0.17565210521198785
+      },
+      "deltas": {
+        "cal_seen": 0.002285033460186603,
+        "cal_unseen": -0.011089094023703283,
+        "cal_overall": -0.002173009034443396
+      },
+      "epistemic_std_base": 0.0721410057938868,
+      "epistemic_std_dedup": 0.0706402883075551,
+      "pair_3_16_max_pred_diff": 0.0,
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": false,
+        "seen_delta_cal": 0.002285033460186603,
+        "pred_std": 0.17565210521198785,
+        "n_unique_preds": 987
+      }
+    }
+  ],
+  "elapsed_sec": 1.53
+}

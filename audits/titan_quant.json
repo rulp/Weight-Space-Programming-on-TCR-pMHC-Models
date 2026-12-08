@@ -1,0 +1,204 @@
+{
+  "model_id": "titan",
+  "architecture_family": "bimodal_cross_attention",
+  "fusion_tensor": "dense_layers.dense_0.projection.weight (2048 x 3130)",
+  "mer": {
+    "epitope_smiles_raw": {
+      "dim": 32,
+      "frobenius_norm": 0.9101085333479904,
+      "mer": 0.04507757729470499,
+      "dim_normalized_mer": 4.409150529138332
+    },
+    "epitope_smiles_conv0": {
+      "dim": 512,
+      "frobenius_norm": 1.4622972530012674,
+      "mer": 0.11637120254631438,
+      "dim_normalized_mer": 0.7114098905663359
+    },
+    "epitope_smiles_conv1": {
+      "dim": 512,
+      "frobenius_norm": 2.561487198060166,
+      "mer": 0.3570742833765985,
+      "dim_normalized_mer": 2.1828955214233465
+    },
+    "epitope_smiles_conv2": {
+      "dim": 512,
+      "frobenius_norm": 1.4926861247193415,
+      "mer": 0.12125821912125868,
+      "dim_normalized_mer": 0.7412855973623822
+    },
+    "tcr_blosum_raw": {
+      "dim": 26,
+      "frobenius_norm": 1.4503637759115258,
+      "mer": 0.11447959454389792,
+      "dim_normalized_mer": 13.781581958553865
+    },
+    "tcr_conv0": {
+      "dim": 512,
+      "frobenius_norm": 2.102986278948933,
+      "mer": 0.24068391775580486,
+      "dim_normalized_mer": 1.4713684815931038
+    },
+    "tcr_conv1": {
+      "dim": 512,
+      "frobenius_norm": 0.3047770804629122,
+      "mer": 0.005055205361421143,
+      "dim_normalized_mer": 0.030903892150875346
+    },
+    "tcr_conv2": {
+      "dim": 512,
+      "frobenius_norm": 2.9381268234829615e-39,
+      "mer": 4.6980244218308576e-79,
+      "dim_normalized_mer": 2.8720344610020673e-78
+    }
+  },
+  "mer_grouped": {
+    "epitope_smiles_total": 0.6397812823388765,
+    "tcr_total": 0.3602187176611239
+  },
+  "cmii": {
+    "n_hidden": 2048,
+    "cmii_unweighted": 0.47297054529190063,
+    "cmii_readout_weighted": 0.472970527527818,
+    "frac_neurons_epitope_dominated_ge80pct": 0.02001953125,
+    "frac_neurons_tcr_dominated_ge80pct": 0.0,
+    "frac_neurons_aux_dominated_ge50pct": 0.0,
+    "readout_mass_epitope_dominated": 0.020019531249999993,
+    "readout_mass_tcr_dominated": 0.0,
+    "readout_mass_aux_dominated": 0.0,
+    "mean_neuron_frac_tcr": 0.18904183331358543,
+    "mean_neuron_frac_epi": 0.3138109609300628,
+    "mean_neuron_frac_aux": 0.0
+  },
+  "svd": {
+    "dense0_epitope_smiles": {
+      "shape": [
+        2048,
+        1568
+      ],
+      "frobenius_norm": 3.4286935312686735,
+      "effective_rank": 52.299489828482514,
+      "normalized_effective_rank": 0.0333542664722465,
+      "top1_energy_frac": 0.11474832681567554,
+      "top3_energy_frac": 0.28233201984645273,
+      "top5_energy_frac": 0.41104509382888677,
+      "top10_energy_frac": 0.6000873649040354,
+      "top_singular_values": [
+        1.1614535584432852,
+        1.0476842594457179,
+        0.934056433362226,
+        0.9246310909238147,
+        0.8112955285146409,
+        0.7706683539894756,
+        0.6990072730589028,
+        0.6620365089583025,
+        0.604919421414825,
+        0.5793174816920452
+      ]
+    },
+    "dense0_tcr": {
+      "shape": [
+        2048,
+        1562
+      ],
+      "frobenius_norm": 2.57274084211747,
+      "effective_rank": 37.03412384629431,
+      "normalized_effective_rank": 0.023709426278037328,
+      "top1_energy_frac": 0.21714867944439567,
+      "top3_energy_frac": 0.3431513658462447,
+      "top5_energy_frac": 0.43436296313417705,
+      "top10_energy_frac": 0.586753763257397,
+      "top_singular_values": [
+        1.1988770242173843,
+        0.7052583967433439,
+        0.5801911759348908,
+        0.5762227424537512,
+        0.521245141624172,
+        0.49948822233632656,
+        0.4580564802232826,
+        0.4545656325430675,
+        0.41983610365876306,
+        0.4080165678844632
+      ]
+    }
+  },
+  "context_attention_audit": {
+    "ligand": [
+      {
+        "block": 0,
+        "ref_frobenius": 0.05970387184195385,
+        "ctx_frobenius": 0.9647687881624996,
+        "ref_to_ctx_norm_ratio": 0.06188412454311044,
+        "ref_effective_rank": 1.4325034119069615,
+        "ctx_effective_rank": 1.0358665947086607,
+        "alpha_norm": 0.8495849370956421
+      },
+      {
+        "block": 1,
+        "ref_frobenius": 0.48103424989743593,
+        "ctx_frobenius": 2.6483075540085688,
+        "ref_to_ctx_norm_ratio": 0.1816383634028178,
+        "ref_effective_rank": 1.7422135589296697,
+        "ctx_effective_rank": 1.2115025392411252,
+        "alpha_norm": 1.6667554378509521
+      },
+      {
+        "block": 2,
+        "ref_frobenius": 0.11412723943637891,
+        "ctx_frobenius": 3.178711577471253e-05,
+        "ref_to_ctx_norm_ratio": 3590.3615869159817,
+        "ref_effective_rank": 1.0328108558783409,
+        "ctx_effective_rank": 1.0,
+        "alpha_norm": 0.2412094920873642
+      },
+      {
+        "block": 3,
+        "ref_frobenius": 0.17568404094807602,
+        "ctx_frobenius": 1e-09,
+        "ref_to_ctx_norm_ratio": 175684040.948076,
+        "ref_effective_rank": 1.0000000000001863,
+        "ctx_effective_rank": 0.0,
+        "alpha_norm": 0.21833932399749756
+      }
+    ],
+    "receptor": [
+      {
+        "block": 0,
+        "ref_frobenius": 0.5041519912382717,
+        "ctx_frobenius": 1.1783001749872322,
+        "ref_to_ctx_norm_ratio": 0.4278638007023419,
+        "ref_effective_rank": 1.003075174930265,
+        "ctx_effective_rank": 1.0000791626575651,
+        "alpha_norm": 1.048110008239746
+      },
+      {
+        "block": 1,
+        "ref_frobenius": 0.6215738375918953,
+        "ctx_frobenius": 0.011036052864690138,
+        "ref_to_ctx_norm_ratio": 56.32211490945476,
+        "ref_effective_rank": 1.0000000000011031,
+        "ctx_effective_rank": 1.0000000000010099,
+        "alpha_norm": 0.796844482421875
+      },
+      {
+        "block": 2,
+        "ref_frobenius": 5.161290370350609e-07,
+        "ctx_frobenius": 1e-09,
+        "ref_to_ctx_norm_ratio": 516.1290370350608,
+        "ref_effective_rank": 1.0,
+        "ctx_effective_rank": 0.0,
+        "alpha_norm": 2.0750139810843393e-06
+      },
+      {
+        "block": 3,
+        "ref_frobenius": 1e-09,
+        "ctx_frobenius": 1e-09,
+        "ref_to_ctx_norm_ratio": 1.0,
+        "ref_effective_rank": 0.0,
+        "ctx_effective_rank": 0.0,
+        "alpha_norm": 0.0
+      }
+    ]
+  },
+  "shortcut_dominance_score": 0.5270294547080994
+}

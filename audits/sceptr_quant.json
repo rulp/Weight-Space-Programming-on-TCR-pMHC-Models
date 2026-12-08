@@ -1,0 +1,82 @@
+{
+  "model_id": "sceptr",
+  "architecture_family": "tcr_only_contrastive_transformer",
+  "structural_note": "No epitope encoder; zero-shot unseen-epitope generalization is structurally bounded at 0.50.",
+  "initial_projector_mer": {
+    "aa_token": {
+      "dim": 22,
+      "frobenius_norm": 6.558769674948701,
+      "mer": 0.48225481932622266,
+      "dim_normalized_mer": 0.6356995345663844
+    },
+    "cdr_compartment": {
+      "dim": 6,
+      "frobenius_norm": 6.629498796669128,
+      "mer": 0.49271207824273205,
+      "dim_normalized_mer": 2.3814417115065383
+    },
+    "position": {
+      "dim": 1,
+      "frobenius_norm": 1.4943125022723365,
+      "mer": 0.025033102431045187,
+      "dim_normalized_mer": 0.7259599705003105
+    }
+  },
+  "compartment_embedding_norms": [
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "compartment_embedding_svd": {
+    "shape": [
+      7,
+      6
+    ],
+    "frobenius_norm": 2.449489742783178,
+    "effective_rank": 5.999999999999998,
+    "normalized_effective_rank": 0.9999999999999997,
+    "top1_energy_frac": 0.16666666666666666,
+    "top3_energy_frac": 0.5,
+    "top5_energy_frac": 0.8333333333333334,
+    "top10_energy_frac": 1.0,
+    "top_singular_values": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "transformer_layers_svd": [
+    {
+      "layer": 0,
+      "Q_eff_rank": 11.231246779599228,
+      "K_eff_rank": 14.860241270890242,
+      "V_eff_rank": 29.01010363773763,
+      "out_proj_eff_rank": 25.247294313619914,
+      "out_proj_top3_frac": 0.322769726156958
+    },
+    {
+      "layer": 1,
+      "Q_eff_rank": 27.79773787596999,
+      "K_eff_rank": 27.22374889298291,
+      "V_eff_rank": 35.45589066042254,
+      "out_proj_eff_rank": 47.93525004518652,
+      "out_proj_top3_frac": 0.1325851378611567
+    },
+    {
+      "layer": 2,
+      "Q_eff_rank": 45.36242948278684,
+      "K_eff_rank": 33.986710324059175,
+      "V_eff_rank": 41.916135365136256,
+      "out_proj_eff_rank": 56.8325532753343,
+      "out_proj_top3_frac": 0.09148282400430277
+    }
+  ],
+  "shortcut_dominance_score": 1.0
+}

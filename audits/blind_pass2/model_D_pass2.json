@@ -1,0 +1,59 @@
+{
+  "blind_model_id": "model_D",
+  "verified_shortcut_targets": [
+    {
+      "target_id": "model_D_T1",
+      "tensor": "T2_weight",
+      "slice": "slice_1",
+      "slice_or_indices": {"rows": [0, 500], "cols": [500, 1000], "svd_components": [5, 9, 7, 1]},
+      "shortcut_type": "peptide_frequency_svd_shortcut",
+      "evidence": {
+        "frobenius_norm": 37.4509,
+        "mer": 0.4267,
+        "dim_normalized_mer": 0.8533,
+        "effective_rank": 74.6226,
+        "top5_energy_frac": 0.3008
+      },
+      "recommended_idea_b_primitive": "orthogonal_projection",
+      "estimated_param_fraction": 0.0006,
+      "confidence": "high",
+      "rationale": "Although slice_1 holds only 42.67% of raw T2_weight energy (CMII=0.9829), just four Phase-2 Seen-peptide shortcut SVs [5, 9, 7, 1] (16.11% of raw slice_1 energy; Seen/Unseen ratios 4.54x/3.46x/3.67x/1.42x, VDJdb rho up to +0.41) capture 47.28% of unit T19_weight energy (SV9=25.34%, SV5=13.74%, SV1=7.87%), 61.97% of T13_bias energy, and 49.73% of linearized peptide readout energy ||T19_weight @ W2_1||^2. Orthogonally projecting out SV [5, 9, 7, 1] (rank-4 DoF=4,000 params) drops ||T19 @ W2_1|| from 51.954 to 36.834, shifts linearized TCR/peptide readout balance from 18.32%/81.68% to 30.86%/69.14%, raises slice_1 effective rank to 78.58, and lifts ReLU TCR main-effect variance from 18.98% to 28.73% (with optional secondary channel_rebalance across slice_0/slice_1 if residual SV0/SV2 peptide readout excess persists)."
+    },
+    {
+      "target_id": "model_D_T2",
+      "tensor": "T19_weight",
+      "slice": null,
+      "slice_or_indices": {"rows": [0, 1], "cols": [0, 500], "subspace_basis": "T2_weight_slice1_U_cols_[5,9,7,1]"},
+      "shortcut_type": "bimodal_readout_shortcut_amplification",
+      "evidence": {
+        "frobenius_norm": 7.4732,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "recommended_idea_b_primitive": "orthogonal_projection",
+      "estimated_param_fraction": 0.0001,
+      "confidence": "high",
+      "rationale": "The Pass 1 bimodal polarization of T19_weight (kurtosis=1.2851, corr(T19_weight, T13_bias)=0.9418) is almost entirely explained by alignment with the 4D peptide shortcut left subspace U1[:, [5, 9, 7, 1]] (47.28% of ||T19_weight||^2). Projecting U1[:, [5, 9, 7, 1]] out of the 500-param readout vector T19_weight restores near-Gaussian weight geometry (kurtosis 1.2851 -> 2.8207), retains 94.5% of TCR linearized readout norm (24.609 -> 23.246), cuts peptide readout norm from 51.954 to 36.835, and increases ReLU TCR main-effect variance from 18.98% to 32.10%."
+    },
+    {
+      "target_id": "model_D_T3",
+      "tensor": "T1_weight",
+      "slice": "row_slice_2",
+      "slice_or_indices": {"rows": [1000, 1500], "cols": [0, 500], "svd_components": [0, 1, 2, 3]},
+      "shortcut_type": "upstream_peptide_encoder_low_rank_bottleneck",
+      "evidence": {
+        "frobenius_norm": 37.6020,
+        "mer": 0.2318,
+        "dim_normalized_mer": 0.9274,
+        "effective_rank": 41.7640,
+        "top5_energy_frac": 0.5175
+      },
+      "recommended_idea_b_primitive": "spectral_whitening",
+      "estimated_param_fraction": 0.0381,
+      "confidence": "medium",
+      "rationale": "Row block [1000, 1500] of upstream peptide-branch weight T1_weight has the strongest spectral compression in the network (erank=41.7640, top4 energy=45.88%, top5=51.75%) and channels 12.15% of its total energy (15.2x random) directly into the 4D peptide shortcut right singular subspace Vt1[[5, 9, 7, 1]] (SV0-SV3 project at 40.9x, 23.3x, 19.3x, and 10.3x random, reinforced by recurrent T8_weight at 12.69x random). Spectral whitening of this block flattens dominant Seen-peptide frequency modes upstream before fusion."
+    }
+  ]
+}

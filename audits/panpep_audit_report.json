@@ -1,0 +1,434 @@
+{
+  "model_id": "panpep",
+  "blind_model_id": "model_F",
+  "total_params": 5932,
+  "verification_passed": true,
+  "verification_errors": [],
+  "pass1_blind_diagnosis": {
+    "predicted_failure_mode": "Because all 3 parallel branches stacked in T11_weight (and their corresponding (2, 608) matrices T17_weight, T24_weight, T8_weight, plus T1_weight) have collapsed onto nearly the same rank-1 direction (pairwise cosines 0.9927-0.9988, T11_weight effective_rank 1.0091) and disproportionately concentrate weight energy onto a narrow localized subset of coordinates\u2014slice_1 [224:256] (dim_normalized_mer 4.47-4.58) plus adjacent boundary positions (4 of 38 positions carrying 43.0%-43.7% of energy) and T11_weight columns [100:150] (dim_normalized_mer 9.76)\u2014the network will fail abruptly and in unison across all branches under OOD input shifts that perturb, translate, mask, or decorrelate those narrow high-energy coordinates. Simultaneously, the loss of 31.25% of feature channels (dead channels [0, 3, 4, 13, 14]) and extreme variance/scale skew on channel 11 (T15_bias[11]=104.54) leave no diverse secondary pathways or ensemble redundancy to absorb out-of-distribution shifts in scale, sign, or global structure across slice_0 and slice_2.",
+    "blind_confidence": "high",
+    "anomalous_tensors_and_slices": [
+      {
+        "tensor": "T11_weight",
+        "slice": null,
+        "range": [
+          0,
+          1418
+        ],
+        "anomaly_type": "rank1_branch_collapse",
+        "measured_metrics": {
+          "frobenius_norm": 20.905452,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.009092,
+          "top5_energy_frac": 1.0
+        },
+        "diagnosis": "Severe rank-1 collapse across all 3 rows (singular values [20.893715, 0.672941, 0.194290], top-1 energy fraction 0.998877, pairwise row cosines 0.998631, 0.998116, and 0.995439) despite differing row norms [13.263245, 4.533997, 15.510226]; columns [200:1416] contain exact flattened copies of T21_weight, T19_weight, and T16_weight, and columns [1416:1418] match T3_bias, T0_bias, and T10_bias.",
+        "real_tensor": "ntm.content_memory",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 20.90545154747108,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0090920425156724,
+          "top1_energy_frac": 0.998877446112708,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T11_weight",
+        "slice": null,
+        "range": [
+          0,
+          200
+        ],
+        "anomaly_type": "localized_energy_concentration",
+        "measured_metrics": {
+          "frobenius_norm": 14.580584,
+          "mer": 0.486442,
+          "dim_normalized_mer": 3.448871,
+          "effective_rank": 1.003256,
+          "top5_energy_frac": 1.0
+        },
+        "diagnosis": "First 200 columns (14.10% of width) absorb 48.64% of T11_weight energy with near-exact rank-1 alignment (top-1 energy fraction 0.999652, row cosines 0.998476-0.999446); within this block, columns [100:150] (3.53% of width) alone carry frob=12.262661, MER=0.344073, dim_normalized_mer=9.757904, effective_rank=1.001291.",
+        "real_tensor": "ntm.content_memory",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 14.5805835851338,
+          "mer": 0.48644160046748647,
+          "dim_normalized_mer": 3.448870947314479,
+          "effective_rank": 1.0032563668748715,
+          "top1_energy_frac": 0.9996524282165704,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T17_weight",
+        "slice": "slice_1",
+        "range": [
+          224,
+          256
+        ],
+        "anomaly_type": "slice_energy_concentration_and_rank1_collapse",
+        "measured_metrics": {
+          "frobenius_norm": 5.435172,
+          "mer": 0.241118,
+          "dim_normalized_mer": 4.581245,
+          "effective_rank": 1.033053,
+          "top5_energy_frac": 1.0
+        },
+        "diagnosis": "Narrow 32-column slice_1 (5.26% of columns) holds 24.11% of T17_weight energy (4.58x uniform density; 5.95x denser than slice_2 dim_normalized_mer=0.769900 and 5.39x denser than slice_0 dim_normalized_mer=0.849980) with near-rank-1 anti-parallel rows (top-1 energy fraction 0.994803, row cosine -0.989601); full T17_weight is an exact column permutation of T16_weight and is nearly collinear with T24_weight (cos=0.996933) and T8_weight (cos=0.992720).",
+        "real_tensor": "ntm.basis_2.linear_out_grouped.weight",
+        "real_slice": "boundary",
+        "verified_metrics": {
+          "frobenius_norm": 5.435171617954452,
+          "mer": 0.24111816978437636,
+          "dim_normalized_mer": 4.581245225903151,
+          "effective_rank": 1.0330527837557724,
+          "top1_energy_frac": 0.9948029448493846,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T24_weight",
+        "slice": "slice_1",
+        "range": [
+          224,
+          256
+        ],
+        "anomaly_type": "slice_energy_concentration_and_rank1_collapse",
+        "measured_metrics": {
+          "frobenius_norm": 4.629177,
+          "mer": 0.235197,
+          "dim_normalized_mer": 4.468735,
+          "effective_rank": 1.036252,
+          "top5_energy_frac": 1.0
+        },
+        "diagnosis": "Narrow 32-column slice_1 (5.26% of columns) holds 23.52% of T24_weight energy (4.47x uniform density vs slice_0 dim_normalized_mer=0.863910 and slice_2 dim_normalized_mer=0.771263) with top-1 energy fraction 0.994208 and anti-parallel row cosine -0.988416; full T24_weight is an exact column permutation of T21_weight and is nearly collinear with T17_weight (cos=0.996933) and T8_weight (cos=0.997979).",
+        "real_tensor": "ntm.basis_0.linear_out_grouped.weight",
+        "real_slice": "boundary",
+        "verified_metrics": {
+          "frobenius_norm": 4.629177115043321,
+          "mer": 0.2351965583098652,
+          "dim_normalized_mer": 4.468734607887439,
+          "effective_rank": 1.0362517277621797,
+          "top1_energy_frac": 0.9942082524733884,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T8_weight",
+        "slice": "slice_1",
+        "range": [
+          224,
+          256
+        ],
+        "anomaly_type": "slice_energy_concentration_and_rank1_collapse",
+        "measured_metrics": {
+          "frobenius_norm": 1.58727,
+          "mer": 0.235293,
+          "dim_normalized_mer": 4.470574,
+          "effective_rank": 1.042422,
+          "top5_energy_frac": 1.0
+        },
+        "diagnosis": "Narrow 32-column slice_1 (5.26% of columns) holds 23.53% of T8_weight energy (4.47x uniform density vs slice_0 dim_normalized_mer=0.865514 and slice_2 dim_normalized_mer=0.770075) with top-1 energy fraction 0.993033 and row cosine -0.986065; full T8_weight (frob=3.272247) is ~3.38x smaller in norm than T17_weight yet points along the same direction (cos=0.992720-0.997979) and is an exact column permutation of T19_weight.",
+        "real_tensor": "ntm.basis_1.linear_out_grouped.weight",
+        "real_slice": "boundary",
+        "verified_metrics": {
+          "frobenius_norm": 1.587270460709758,
+          "mer": 0.2352933669102667,
+          "dim_normalized_mer": 4.470573971295067,
+          "effective_rank": 1.0424223229771568,
+          "top1_energy_frac": 0.9930325179853977,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T15_bias",
+        "slice": null,
+        "range": [
+          11,
+          12
+        ],
+        "anomaly_type": "extreme_channel_scale_outlier",
+        "measured_metrics": {
+          "frobenius_norm": 104.541473,
+          "mer": 0.84602,
+          "dim_normalized_mer": 13.536319,
+          "effective_rank": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "diagnosis": "Single channel index 11 reaches 104.541473 out of total vector norm 113.657559 (84.60% of total squared norm, 13.54x uniform density), while 5 channels [0, 3, 4, 13, 14] sit at float32 subnormal underflow (5.605194e-45).",
+        "real_tensor": "net.vars_bn.1",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 104.54147338867188,
+          "mer": 0.8460199064087758,
+          "dim_normalized_mer": 13.536318502540412,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 1.0,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T9_bias",
+        "slice": null,
+        "range": [
+          11,
+          12
+        ],
+        "anomaly_type": "channel_outlier_and_zero_channels",
+        "measured_metrics": {
+          "frobenius_norm": 5.519516,
+          "mer": 0.545118,
+          "dim_normalized_mer": 8.72189,
+          "effective_rank": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "diagnosis": "Channel index 11 (5.519516) carries 54.51% of total squared norm (frob=7.475766, 8.72x uniform density), while the same 5 channels [0, 3, 4, 13, 14] are exact zeros (0.0).",
+        "real_tensor": "net.vars_bn.0",
+        "real_slice": null,
+        "verified_metrics": {
+          "frobenius_norm": 5.519516468048096,
+          "mer": 0.5451181464639112,
+          "dim_normalized_mer": 8.72189034342258,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 1.0,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      }
+    ],
+    "dead_or_collapsed_blocks": [
+      {
+        "tensor": "T11_weight",
+        "frobenius_norm": 20.905452,
+        "effective_rank": 1.009092,
+        "diagnosis": "All 3 rows have collapsed onto a single 1D subspace (top-1 energy fraction 0.998877, pairwise row cosines 0.995439-0.998631), eliminating multi-branch representational diversity.",
+        "real_tensor": "ntm.content_memory",
+        "verified_metrics": {
+          "frobenius_norm": 20.90545154747108,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0090920425156724,
+          "top1_energy_frac": 0.998877446112708,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T17_weight",
+        "frobenius_norm": 11.068743,
+        "effective_rank": 1.117529,
+        "diagnosis": "Near-rank-1 anti-parallel row collapse (top-1 energy fraction 0.976566, row cosine -0.953123), cross-tensor collinearity with T24_weight (cos=0.996933) and T8_weight (cos=0.992720), and severe energy depletion across the 5 dead channels [0, 3, 4, 13, 14] (combined MER=0.022436 for 31.25% of channels; MER=0.004754 within slice_1).",
+        "real_tensor": "ntm.basis_2.linear_out_grouped.weight",
+        "verified_metrics": {
+          "frobenius_norm": 11.068742708692318,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.1175288793349563,
+          "top1_energy_frac": 0.9765655871464207,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T24_weight",
+        "frobenius_norm": 9.545272,
+        "effective_rank": 1.131685,
+        "diagnosis": "Near-rank-1 anti-parallel row collapse (top-1 energy fraction 0.973124, row cosine -0.946217), cross-tensor collinearity with T17_weight and T8_weight, and dead-channel energy depletion across channels [0, 3, 4, 13, 14] (combined MER=0.032134; MER=0.006722 within slice_1).",
+        "real_tensor": "ntm.basis_0.linear_out_grouped.weight",
+        "verified_metrics": {
+          "frobenius_norm": 9.54527217232937,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.1316849077880355,
+          "top1_energy_frac": 0.9731244467951446,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T8_weight",
+        "frobenius_norm": 3.272247,
+        "effective_rank": 1.158698,
+        "diagnosis": "Near-rank-1 anti-parallel row collapse (top-1 energy fraction 0.966324, row cosine -0.932583), attenuated ~3.38x relative to T17_weight while remaining collinear (cos=0.992720-0.997979), with dead channels [0, 3, 4, 13, 14] holding only MER=0.036599 (MER=0.007529 within slice_1).",
+        "real_tensor": "ntm.basis_1.linear_out_grouped.weight",
+        "verified_metrics": {
+          "frobenius_norm": 3.272247103235857,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.1586978054103425,
+          "top1_energy_frac": 0.9663239991043249,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T1_weight",
+        "frobenius_norm": 9.734337,
+        "effective_rank": 1.114964,
+        "diagnosis": "Near-rank-1 collapse (top-1 energy fraction 0.977179) and near-duplicate alignment with T16_weight (cos=0.998811) and T21_weight (cos=0.998147), with dead channels [0, 3, 4, 13, 14] depleted to MER=0.029084.",
+        "real_tensor": "net.vars.12",
+        "verified_metrics": {
+          "frobenius_norm": 9.734337436949868,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.1149637900138731,
+          "top1_energy_frac": 0.9771794630048728,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      },
+      {
+        "tensor": "T23_bias",
+        "frobenius_norm": 1.221048,
+        "effective_rank": 1.0,
+        "diagnosis": "5 of 16 channels ([0, 3, 4, 13, 14], 31.25%) are exact zero (0.0), matching exact zeros in T9_bias, float32 underflow (5.605e-45) in T15_bias, untouched identity values (1.0) in T25_bias, and strictly negative (-,-) filter pairs in T20_weight, confirming a 5-channel dead block.",
+        "real_tensor": "net.vars.9",
+        "verified_metrics": {
+          "frobenius_norm": 1.221047619621795,
+          "mer": 1.0,
+          "dim_normalized_mer": 1.0,
+          "effective_rank": 1.0,
+          "top1_energy_frac": 1.0,
+          "top3_energy_frac": 1.0,
+          "top5_energy_frac": 1.0
+        },
+        "verification_errors": []
+      }
+    ]
+  },
+  "pass2_verified_shortcut_targets": [
+    {
+      "target_id": "model_F_T1",
+      "tensor": "T11_weight",
+      "slice": null,
+      "slice_or_indices": {
+        "rows": [
+          0,
+          3
+        ],
+        "cols": [
+          0,
+          1418
+        ]
+      },
+      "shortcut_type": "rank1_memory_bank_collapse",
+      "evidence": {
+        "frobenius_norm": 20.905452,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.009092,
+        "top5_energy_frac": 1.0
+      },
+      "recommended_idea_b_primitive": "spectral_whitening",
+      "estimated_param_fraction": 0.7171,
+      "confidence": "high",
+      "rationale": "All 3 NTM memory rows are nearly collinear (top-1 energy fraction 0.998877, singular values [20.893715, 0.672941, 0.194290], pairwise cosines 0.995439-0.998631), neutralizing T14_weight's soft peptide routing (entropy 1.0031-1.0118) into a peptide-invariant static classifier (Seen/Unseen pAUC_0.1 = 0.5148/0.5046). Because the 4.54x concatenation-boundary artifact is confined to Vt[0] while Vt[1] (boundary dim_normalized_mer=0.85, 81.0% peptide+TCR) and Vt[2] (boundary dim_normalized_mer=0.72, 71.3% peptide+TCR) carry clean sequence-contrast features, partial spectral whitening of T11_weight's 3 singular values (attenuating s_0 and boosting s_1, s_2; optionally paired with read-head temperature sharpening on T14_weight) simultaneously restores peptide-conditioned basis diversity and suppresses the shared boundary artifact.",
+      "real_tensor": "ntm.content_memory",
+      "real_slice": null,
+      "exact_slice_param_fraction": 0.7171274443695212,
+      "verified_tensor_metrics": {
+        "frobenius_norm": 20.90545154747108,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.0090920425156724,
+        "top1_energy_frac": 0.998877446112708,
+        "top3_energy_frac": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "verification_errors": []
+    },
+    {
+      "target_id": "model_F_T2",
+      "tensor": "T17_weight",
+      "slice": "slice_1",
+      "slice_or_indices": {
+        "cols": [
+          224,
+          256
+        ]
+      },
+      "shortcut_type": "concatenation_boundary_shortcut",
+      "evidence": {
+        "frobenius_norm": 5.435172,
+        "mer": 0.241118,
+        "dim_normalized_mer": 4.581245,
+        "effective_rank": 1.033053,
+        "top5_energy_frac": 1.0
+      },
+      "recommended_idea_b_primitive": "channel_rebalance",
+      "estimated_param_fraction": 0.0108,
+      "confidence": "high",
+      "rationale": "The 32-dim concatenation boundary slice_1 [224:256] (5.26% of classifier width) absorbs 24.11% of T17_weight energy (dim_normalized_mer=4.581245, top-1 energy 0.994803, row cosine -0.989601), with identical 4.47x boundary over-concentration in the other two basis classifiers T24_weight (frob=4.629177, MER=0.235197, dim_normalized_mer=4.468735) and T8_weight (frob=1.587270, MER=0.235293, dim_normalized_mer=4.470574), forcing the retrieved classifier to score peptide-TCR junction padding artifacts rather than genuine peptide (slice_0) and CDR3b (slice_2) binding complementarity. Symmetrically attenuating slice_1 [224:256] toward unit density across all three basis classifiers (192 params = 3.24% of total_params, mapping to the 64 boundary columns of T11_weight[:, 200:1416] where MER_in_cls=0.238435, dim_normalized_mer=4.530268) removes this seam shortcut.",
+      "real_tensor": "ntm.basis_2.linear_out_grouped.weight",
+      "real_slice": "boundary",
+      "exact_slice_param_fraction": 0.01078894133513149,
+      "verified_tensor_metrics": {
+        "frobenius_norm": 5.435171617954452,
+        "mer": 0.24111816978437636,
+        "dim_normalized_mer": 4.581245225903151,
+        "effective_rank": 1.0330527837557724,
+        "top1_energy_frac": 0.9948029448493846,
+        "top3_energy_frac": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "verification_errors": []
+    },
+    {
+      "target_id": "model_F_T3",
+      "tensor": "T20_weight",
+      "slice": null,
+      "slice_or_indices": {
+        "out_channels": [
+          0,
+          16
+        ]
+      },
+      "shortcut_type": "dead_channel_and_scale_outlier_bottleneck",
+      "evidence": {
+        "frobenius_norm": 6.793743,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.863853,
+        "top5_energy_frac": 1.0
+      },
+      "recommended_idea_b_primitive": "channel_rebalance",
+      "estimated_param_fraction": 0.0054,
+      "confidence": "medium",
+      "rationale": "In the 16-channel Conv2D frontend T20_weight (16, 1, 2, 1), 5 of 16 filters ([0, 3, 4, 13, 14]; frob=3.945226, MER=0.337229, effective_rank=1.467868) lie strictly in the (-,-) quadrant and are permanently dead post-ReLU (zeroed in T9_bias/T23_bias, subnormal 5.605e-45 in T15_bias, untouched 1.0 in T25_bias, and depleted to 2.24%-3.66% MER downstream), while outlier filter 11 (frob=2.988332, MER=0.193481, dim_normalized_mer=3.095704) drives extreme BN variance skew in T15_bias[11]=104.541473 (MER=0.846020) and T9_bias[11]=5.519516 (MER=0.545118). Rebalancing channel-11 filter scale (and normalizing active channel gains across the 11 live channels) prevents single-channel dominance in the shared Conv2D encoder feeding all three NTM basis heads.",
+      "real_tensor": "net.vars.8",
+      "real_slice": null,
+      "exact_slice_param_fraction": 0.005394470667565745,
+      "verified_tensor_metrics": {
+        "frobenius_norm": 6.793743137990804,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.8638533224402118,
+        "top1_energy_frac": 0.6855102253618014,
+        "top3_energy_frac": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "verification_errors": []
+    }
+  ]
+}

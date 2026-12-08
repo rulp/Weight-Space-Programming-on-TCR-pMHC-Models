@@ -1,0 +1,1227 @@
+{
+  "schema_version": "1.0",
+  "run_id": "panpep",
+  "model_id": "panpep",
+  "score_mode": null,
+  "is_negative_control": false,
+  "selection_metric": "cal_unseen",
+  "split_used": "calibration_6_only",
+  "n_candidates_evaluated": 12,
+  "n_passed_guardrails": 9,
+  "cal_baseline": {
+    "cal_seen": 0.5306869414078591,
+    "cal_unseen": 0.5231286818208668,
+    "cal_overall": 0.5281675215455283,
+    "cal_gap": 0.0075582595869923,
+    "per_epitope_cal": {
+      "GLCTLVAML": 0.5193713450292398,
+      "IPSINVHHY": 0.5106907894736842,
+      "IVTDFSVIK": 0.5918367346938775,
+      "RAKFKQLL": 0.5008488964346349,
+      "SALPTNADLY": 0.548408057179987,
+      "TDLGQNLLY": 0.49784930646174663
+    },
+    "pred_mean": 0.4671654884793585,
+    "pred_std": 0.13606428353652514
+  },
+  "selected_best": {
+    "patch_id": "P2_bnd_a50",
+    "improved_over_cal_baseline": false,
+    "patch_file": "patches/panpep_best.patch.safetensors",
+    "metrics": {
+      "cal_seen": 0.5231375409529969,
+      "cal_unseen": 0.5169128821441421,
+      "cal_overall": 0.5210626546833786,
+      "cal_gap": 0.0062246588088548105,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.4992690058479532,
+        "IPSINVHHY": 0.4901315789473684,
+        "IVTDFSVIK": 0.5972073039742213,
+        "RAKFKQLL": 0.5059422750424448,
+        "SALPTNADLY": 0.5451591942820013,
+        "TDLGQNLLY": 0.48866657000628294
+      },
+      "pred_mean": 0.4201374618907369,
+      "pred_std": 0.1281934645182873
+    },
+    "deltas": {
+      "cal_seen": -0.007549400454862187,
+      "cal_unseen": -0.006215799676724698,
+      "cal_overall": -0.007104866862149617,
+      "cal_gap": -0.0013336007781374892
+    },
+    "patch_meta": {
+      "model_id": "panpep",
+      "patch_id": "P2_bnd_a50",
+      "edited_keys": [
+        "ntm.basis_0.linear_out_grouped.weight",
+        "ntm.basis_1.linear_out_grouped.weight",
+        "ntm.basis_2.linear_out_grouped.weight",
+        "ntm.content_memory"
+      ],
+      "scalar_dof": 1,
+      "effective_dof_frac": 0.00016857720836142953,
+      "raw_slice_params": 64,
+      "raw_slice_param_frac": 0.01078894133513149,
+      "total_params": 5932,
+      "delta_frob_by_tensor": {
+        "ntm.basis_0.linear_out_grouped.weight": 2.3145885575216605,
+        "ntm.basis_1.linear_out_grouped.weight": 0.793635230354879,
+        "ntm.basis_2.linear_out_grouped.weight": 2.717585808977226,
+        "ntm.content_memory": 3.6568360229336303
+      },
+      "rel_frob_by_tensor": {
+        "ntm.basis_0.linear_out_grouped.weight": 0.24248533889179008,
+        "ntm.basis_1.linear_out_grouped.weight": 0.24253523811513797,
+        "ntm.basis_2.linear_out_grouped.weight": 0.24551892482269894,
+        "ntm.content_memory": 0.17492260402172446
+      },
+      "total_delta_frob": 5.17154709900723,
+      "extra_state": {},
+      "subspace_dof": 2,
+      "subspace_dof_frac": 0.00033715441672285906
+    },
+    "guardrails": {
+      "passed": true,
+      "reasons": [],
+      "is_compact_exempt": true,
+      "seen_delta_cal": -0.007549400454862187,
+      "pred_std": 0.1281934645182873,
+      "n_unique_preds": 940
+    },
+    "patch_spec": {
+      "model_id": "panpep",
+      "patch_id": "P2_bnd_a50",
+      "group": "P2",
+      "operations": [
+        {
+          "primitive": "channel_rebalance",
+          "tensor": "ntm.basis_2.linear_out_grouped.weight",
+          "cols": [
+            224,
+            256
+          ],
+          "alpha": 0.5,
+          "sync_all_panpep_bases": true
+        }
+      ],
+      "rationale": "Attenuate 4.5x concatenation boundary seam [224:256] across all 3 PanPep basis heads (alpha=0.5)."
+    }
+  },
+  "best_unconstrained_pareto": {
+    "patch_id": "P2_bnd_a50",
+    "metrics": {
+      "cal_seen": 0.5231375409529969,
+      "cal_unseen": 0.5169128821441421,
+      "cal_overall": 0.5210626546833786,
+      "cal_gap": 0.0062246588088548105,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.4992690058479532,
+        "IPSINVHHY": 0.4901315789473684,
+        "IVTDFSVIK": 0.5972073039742213,
+        "RAKFKQLL": 0.5059422750424448,
+        "SALPTNADLY": 0.5451591942820013,
+        "TDLGQNLLY": 0.48866657000628294
+      },
+      "pred_mean": 0.4201374618907369,
+      "pred_std": 0.1281934645182873
+    },
+    "deltas": {
+      "cal_seen": -0.007549400454862187,
+      "cal_unseen": -0.006215799676724698,
+      "cal_overall": -0.007104866862149617,
+      "cal_gap": -0.0013336007781374892
+    },
+    "guardrails": {
+      "passed": true,
+      "reasons": [],
+      "is_compact_exempt": true,
+      "seen_delta_cal": -0.007549400454862187,
+      "pred_std": 0.1281934645182873,
+      "n_unique_preds": 940
+    },
+    "patch_spec": {
+      "model_id": "panpep",
+      "patch_id": "P2_bnd_a50",
+      "group": "P2",
+      "operations": [
+        {
+          "primitive": "channel_rebalance",
+          "tensor": "ntm.basis_2.linear_out_grouped.weight",
+          "cols": [
+            224,
+            256
+          ],
+          "alpha": 0.5,
+          "sync_all_panpep_bases": true
+        }
+      ],
+      "rationale": "Attenuate 4.5x concatenation boundary seam [224:256] across all 3 PanPep basis heads (alpha=0.5)."
+    }
+  },
+  "candidates": [
+    {
+      "patch_id": "P1_mem_whiten_p25",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "panpep",
+        "patch_id": "P1_mem_whiten_p25",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "ntm.content_memory",
+            "rows": [
+              0,
+              3
+            ],
+            "cols": [
+              0,
+              1418
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "power": 0.25,
+            "preserve_frobenius_norm": true
+          }
+        ],
+        "rationale": "Spectral whitening of rank-1 collapsed ntm.content_memory (3,1418) (power=0.25)."
+      },
+      "patch_meta": {
+        "model_id": "panpep",
+        "patch_id": "P1_mem_whiten_p25",
+        "edited_keys": [
+          "ntm.content_memory"
+        ],
+        "scalar_dof": 3,
+        "effective_dof_frac": 0.0005057316250842886,
+        "raw_slice_params": 4254,
+        "raw_slice_param_frac": 0.7171274443695212,
+        "total_params": 5932,
+        "delta_frob_by_tensor": {
+          "ntm.content_memory": 9.37561145486693
+        },
+        "rel_frob_by_tensor": {
+          "ntm.content_memory": 0.44847686899167183
+        },
+        "total_delta_frob": 9.37561145486693,
+        "extra_state": {},
+        "subspace_dof": 4254,
+        "subspace_dof_frac": 0.7171274443695212
+      },
+      "metrics": {
+        "cal_seen": 0.4830943165324987,
+        "cal_unseen": 0.4951777208555518,
+        "cal_overall": 0.4871221179735164,
+        "cal_gap": -0.012083404323053104,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.49378654970760233,
+          "IPSINVHHY": 0.47368421052631576,
+          "IVTDFSVIK": 0.4790547798066595,
+          "RAKFKQLL": 0.48585172608941707,
+          "SALPTNADLY": 0.5094217024041585,
+          "TDLGQNLLY": 0.48093373930694505
+        },
+        "pred_mean": 0.3447556842358843,
+        "pred_std": 0.15553470161913704
+      },
+      "deltas": {
+        "cal_seen": -0.04759262487536042,
+        "cal_unseen": -0.02795096096531502,
+        "cal_overall": -0.04104540357201186,
+        "cal_gap": -0.019641663910045404
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0476 < -0.0250"
+        ],
+        "is_compact_exempt": true,
+        "seen_delta_cal": -0.04759262487536042,
+        "pred_std": 0.15553470161913704,
+        "n_unique_preds": 910
+      },
+      "eval_sec": 0.043
+    },
+    {
+      "patch_id": "P1_mem_whiten_p50",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "panpep",
+        "patch_id": "P1_mem_whiten_p50",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "ntm.content_memory",
+            "rows": [
+              0,
+              3
+            ],
+            "cols": [
+              0,
+              1418
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "power": 0.5,
+            "preserve_frobenius_norm": true
+          }
+        ],
+        "rationale": "Spectral whitening of rank-1 collapsed ntm.content_memory (3,1418) (power=0.5)."
+      },
+      "patch_meta": {
+        "model_id": "panpep",
+        "patch_id": "P1_mem_whiten_p50",
+        "edited_keys": [
+          "ntm.content_memory"
+        ],
+        "scalar_dof": 3,
+        "effective_dof_frac": 0.0005057316250842886,
+        "raw_slice_params": 4254,
+        "raw_slice_param_frac": 0.7171274443695212,
+        "total_params": 5932,
+        "delta_frob_by_tensor": {
+          "ntm.content_memory": 3.5156241101379253
+        },
+        "rel_frob_by_tensor": {
+          "ntm.content_memory": 0.16816781508664463
+        },
+        "total_delta_frob": 3.5156241101379253,
+        "extra_state": {},
+        "subspace_dof": 4254,
+        "subspace_dof_frac": 0.7171274443695212
+      },
+      "metrics": {
+        "cal_seen": 0.4948440158816781,
+        "cal_unseen": 0.48093373930694505,
+        "cal_overall": 0.4902072570234337,
+        "cal_gap": 0.013910276574733038,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.5157163742690059,
+          "IPSINVHHY": 0.48601973684210525,
+          "IVTDFSVIK": 0.4790547798066595,
+          "RAKFKQLL": 0.4985851726089417,
+          "SALPTNADLY": 0.47368421052631576,
+          "TDLGQNLLY": 0.4881832680875743
+        },
+        "pred_mean": 0.10377088522598628,
+        "pred_std": 0.023918616031069803
+      },
+      "deltas": {
+        "cal_seen": -0.03584292552618101,
+        "cal_unseen": -0.04219494251392175,
+        "cal_overall": -0.037960264522094556,
+        "cal_gap": 0.006352016987740738
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0358 < -0.0250"
+        ],
+        "is_compact_exempt": true,
+        "seen_delta_cal": -0.03584292552618101,
+        "pred_std": 0.023918616031069803,
+        "n_unique_preds": 884
+      },
+      "eval_sec": 0.045
+    },
+    {
+      "patch_id": "P1_mem_whiten_p70",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "panpep",
+        "patch_id": "P1_mem_whiten_p70",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "ntm.content_memory",
+            "rows": [
+              0,
+              3
+            ],
+            "cols": [
+              0,
+              1418
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "power": 0.7,
+            "preserve_frobenius_norm": true
+          }
+        ],
+        "rationale": "Spectral whitening of rank-1 collapsed ntm.content_memory (3,1418) (power=0.7)."
+      },
+      "patch_meta": {
+        "model_id": "panpep",
+        "patch_id": "P1_mem_whiten_p70",
+        "edited_keys": [
+          "ntm.content_memory"
+        ],
+        "scalar_dof": 3,
+        "effective_dof_frac": 0.0005057316250842886,
+        "raw_slice_params": 4254,
+        "raw_slice_param_frac": 0.7171274443695212,
+        "total_params": 5932,
+        "delta_frob_by_tensor": {
+          "ntm.content_memory": 1.346145917443527
+        },
+        "rel_frob_by_tensor": {
+          "ntm.content_memory": 0.06439209956248802
+        },
+        "total_delta_frob": 1.346145917443527,
+        "extra_state": {},
+        "subspace_dof": 4254,
+        "subspace_dof_frac": 0.7171274443695212
+      },
+      "metrics": {
+        "cal_seen": 0.5063814610450859,
+        "cal_unseen": 0.5084282484601463,
+        "cal_overall": 0.5070637235167728,
+        "cal_gap": -0.0020467874150604803,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.5248538011695907,
+          "IPSINVHHY": 0.5230263157894737,
+          "IVTDFSVIK": 0.47368421052631576,
+          "RAKFKQLL": 0.5039615166949633,
+          "SALPTNADLY": 0.4996751137102014,
+          "TDLGQNLLY": 0.5171813832100913
+        },
+        "pred_mean": 0.17634161237266757,
+        "pred_std": 0.035075349231515354
+      },
+      "deltas": {
+        "cal_seen": -0.024305480362773246,
+        "cal_unseen": -0.014700433360720466,
+        "cal_overall": -0.021103798028755505,
+        "cal_gap": -0.00960504700205278
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": true,
+        "seen_delta_cal": -0.024305480362773246,
+        "pred_std": 0.035075349231515354,
+        "n_unique_preds": 936
+      },
+      "eval_sec": 0.042
+    },
+    {
+      "patch_id": "P1b_mem_boost12_s05_20",
+      "group": "P1",
+      "patch_spec": {
+        "model_id": "panpep",
+        "patch_id": "P1b_mem_boost12_s05_20",
+        "group": "P1",
+        "operations": [
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "ntm.content_memory",
+            "rows": [
+              0,
+              3
+            ],
+            "cols": [
+              0,
+              1418
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "target_sv_scales": [
+              0.5,
+              2.0,
+              2.0
+            ],
+            "preserve_frobenius_norm": true
+          }
+        ],
+        "rationale": "Attenuate s0 (0.5x) and boost clean Vt[1],Vt[2] (2.0x) in ntm.content_memory with Frobenius preservation."
+      },
+      "patch_meta": {
+        "model_id": "panpep",
+        "patch_id": "P1b_mem_boost12_s05_20",
+        "edited_keys": [
+          "ntm.content_memory"
+        ],
+        "scalar_dof": 3,
+        "effective_dof_frac": 0.0005057316250842886,
+        "raw_slice_params": 4254,
+        "raw_slice_param_frac": 0.7171274443695212,
+        "total_params": 5932,
+        "delta_frob_by_tensor": {
+          "ntm.content_memory": 2.085236639108191
+        },
+        "rel_frob_by_tensor": {
+          "ntm.content_memory": 0.09974607027134226
+        },
+        "total_delta_frob": 2.085236639108191,
+        "extra_state": {},
+        "subspace_dof": 4254,
+        "subspace_dof_frac": 0.7171274443695212
+      },
+      "metrics": {
+        "cal_seen": 0.5058376367666477,
+        "cal_unseen": 0.49441249281759647,
+        "cal_overall": 0.5020292554502973,
+        "cal_gap": 0.011425143949051253,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.5303362573099415,
+          "IPSINVHHY": 0.5148026315789473,
+          "IVTDFSVIK": 0.47368421052631576,
+          "RAKFKQLL": 0.5045274476513866,
+          "SALPTNADLY": 0.4996751137102014,
+          "TDLGQNLLY": 0.48914987192499154
+        },
+        "pred_mean": 0.12898146093732887,
+        "pred_std": 0.024611026696488136
+      },
+      "deltas": {
+        "cal_seen": -0.02484930464121138,
+        "cal_unseen": -0.02871618900327033,
+        "cal_overall": -0.026138266095230955,
+        "cal_gap": 0.0038668843620589533
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": true,
+        "seen_delta_cal": -0.02484930464121138,
+        "pred_std": 0.024611026696488136,
+        "n_unique_preds": 928
+      },
+      "eval_sec": 0.046
+    },
+    {
+      "patch_id": "P2_bnd_a00",
+      "group": "P2",
+      "patch_spec": {
+        "model_id": "panpep",
+        "patch_id": "P2_bnd_a00",
+        "group": "P2",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "ntm.basis_2.linear_out_grouped.weight",
+            "cols": [
+              224,
+              256
+            ],
+            "alpha": 0.0,
+            "sync_all_panpep_bases": true
+          }
+        ],
+        "rationale": "Attenuate 4.5x concatenation boundary seam [224:256] across all 3 PanPep basis heads (alpha=0.0)."
+      },
+      "patch_meta": {
+        "model_id": "panpep",
+        "patch_id": "P2_bnd_a00",
+        "edited_keys": [
+          "ntm.basis_0.linear_out_grouped.weight",
+          "ntm.basis_1.linear_out_grouped.weight",
+          "ntm.basis_2.linear_out_grouped.weight",
+          "ntm.content_memory"
+        ],
+        "scalar_dof": 1,
+        "effective_dof_frac": 0.00016857720836142953,
+        "raw_slice_params": 64,
+        "raw_slice_param_frac": 0.01078894133513149,
+        "total_params": 5932,
+        "delta_frob_by_tensor": {
+          "ntm.basis_0.linear_out_grouped.weight": 4.629177115043321,
+          "ntm.basis_1.linear_out_grouped.weight": 1.587270460709758,
+          "ntm.basis_2.linear_out_grouped.weight": 5.435171617954452,
+          "ntm.content_memory": 7.313672045867261
+        },
+        "rel_frob_by_tensor": {
+          "ntm.basis_0.linear_out_grouped.weight": 0.48497067778358016,
+          "ntm.basis_1.linear_out_grouped.weight": 0.48507047623027594,
+          "ntm.basis_2.linear_out_grouped.weight": 0.4910378496453979,
+          "ntm.content_memory": 0.34984520804344893
+        },
+        "total_delta_frob": 10.34309419801446,
+        "extra_state": {},
+        "subspace_dof": 2,
+        "subspace_dof_frac": 0.00033715441672285906
+      },
+      "metrics": {
+        "cal_seen": 0.5265302392886979,
+        "cal_unseen": 0.5152884506951493,
+        "cal_overall": 0.5227829764241817,
+        "cal_gap": 0.01124178859354863,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.4992690058479532,
+          "IPSINVHHY": 0.4901315789473684,
+          "IVTDFSVIK": 0.6079484425349087,
+          "RAKFKQLL": 0.5087719298245614,
+          "SALPTNADLY": 0.5419103313840156,
+          "TDLGQNLLY": 0.48866657000628294
+        },
+        "pred_mean": 0.3766709282213161,
+        "pred_std": 0.11399985758796467
+      },
+      "deltas": {
+        "cal_seen": -0.004156702119161193,
+        "cal_unseen": -0.007840231125717523,
+        "cal_overall": -0.005384545121346562,
+        "cal_gap": 0.0036835290065563298
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": true,
+        "seen_delta_cal": -0.004156702119161193,
+        "pred_std": 0.11399985758796467,
+        "n_unique_preds": 938
+      },
+      "eval_sec": 0.043
+    },
+    {
+      "patch_id": "P2_bnd_a25",
+      "group": "P2",
+      "patch_spec": {
+        "model_id": "panpep",
+        "patch_id": "P2_bnd_a25",
+        "group": "P2",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "ntm.basis_2.linear_out_grouped.weight",
+            "cols": [
+              224,
+              256
+            ],
+            "alpha": 0.25,
+            "sync_all_panpep_bases": true
+          }
+        ],
+        "rationale": "Attenuate 4.5x concatenation boundary seam [224:256] across all 3 PanPep basis heads (alpha=0.25)."
+      },
+      "patch_meta": {
+        "model_id": "panpep",
+        "patch_id": "P2_bnd_a25",
+        "edited_keys": [
+          "ntm.basis_0.linear_out_grouped.weight",
+          "ntm.basis_1.linear_out_grouped.weight",
+          "ntm.basis_2.linear_out_grouped.weight",
+          "ntm.content_memory"
+        ],
+        "scalar_dof": 1,
+        "effective_dof_frac": 0.00016857720836142953,
+        "raw_slice_params": 64,
+        "raw_slice_param_frac": 0.01078894133513149,
+        "total_params": 5932,
+        "delta_frob_by_tensor": {
+          "ntm.basis_0.linear_out_grouped.weight": 3.4718828362824907,
+          "ntm.basis_1.linear_out_grouped.weight": 1.1904528455323187,
+          "ntm.basis_2.linear_out_grouped.weight": 4.0763787134658385,
+          "ntm.content_memory": 5.485254034400445
+        },
+        "rel_frob_by_tensor": {
+          "ntm.basis_0.linear_out_grouped.weight": 0.36372800833768515,
+          "ntm.basis_1.linear_out_grouped.weight": 0.363802857172707,
+          "ntm.basis_2.linear_out_grouped.weight": 0.3682783872340484,
+          "ntm.content_memory": 0.26238390603258666
+        },
+        "total_delta_frob": 7.757320648510844,
+        "extra_state": {},
+        "subspace_dof": 2,
+        "subspace_dof_frac": 0.00033715441672285906
+      },
+      "metrics": {
+        "cal_seen": 0.5242355360367124,
+        "cal_unseen": 0.5152884506951493,
+        "cal_overall": 0.5212531742561913,
+        "cal_gap": 0.008947085341563077,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.49744152046783624,
+          "IPSINVHHY": 0.4901315789473684,
+          "IVTDFSVIK": 0.602577873254565,
+          "RAKFKQLL": 0.5067911714770797,
+          "SALPTNADLY": 0.5419103313840156,
+          "TDLGQNLLY": 0.48866657000628294
+        },
+        "pred_mean": 0.39755250277718707,
+        "pred_std": 0.12170969259202925
+      },
+      "deltas": {
+        "cal_seen": -0.006451405371146746,
+        "cal_unseen": -0.007840231125717523,
+        "cal_overall": -0.006914347289336931,
+        "cal_gap": 0.0013888257545707772
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": true,
+        "seen_delta_cal": -0.006451405371146746,
+        "pred_std": 0.12170969259202925,
+        "n_unique_preds": 941
+      },
+      "eval_sec": 0.045
+    },
+    {
+      "patch_id": "P2_bnd_a50",
+      "group": "P2",
+      "patch_spec": {
+        "model_id": "panpep",
+        "patch_id": "P2_bnd_a50",
+        "group": "P2",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "ntm.basis_2.linear_out_grouped.weight",
+            "cols": [
+              224,
+              256
+            ],
+            "alpha": 0.5,
+            "sync_all_panpep_bases": true
+          }
+        ],
+        "rationale": "Attenuate 4.5x concatenation boundary seam [224:256] across all 3 PanPep basis heads (alpha=0.5)."
+      },
+      "patch_meta": {
+        "model_id": "panpep",
+        "patch_id": "P2_bnd_a50",
+        "edited_keys": [
+          "ntm.basis_0.linear_out_grouped.weight",
+          "ntm.basis_1.linear_out_grouped.weight",
+          "ntm.basis_2.linear_out_grouped.weight",
+          "ntm.content_memory"
+        ],
+        "scalar_dof": 1,
+        "effective_dof_frac": 0.00016857720836142953,
+        "raw_slice_params": 64,
+        "raw_slice_param_frac": 0.01078894133513149,
+        "total_params": 5932,
+        "delta_frob_by_tensor": {
+          "ntm.basis_0.linear_out_grouped.weight": 2.3145885575216605,
+          "ntm.basis_1.linear_out_grouped.weight": 0.793635230354879,
+          "ntm.basis_2.linear_out_grouped.weight": 2.717585808977226,
+          "ntm.content_memory": 3.6568360229336303
+        },
+        "rel_frob_by_tensor": {
+          "ntm.basis_0.linear_out_grouped.weight": 0.24248533889179008,
+          "ntm.basis_1.linear_out_grouped.weight": 0.24253523811513797,
+          "ntm.basis_2.linear_out_grouped.weight": 0.24551892482269894,
+          "ntm.content_memory": 0.17492260402172446
+        },
+        "total_delta_frob": 5.17154709900723,
+        "extra_state": {},
+        "subspace_dof": 2,
+        "subspace_dof_frac": 0.00033715441672285906
+      },
+      "metrics": {
+        "cal_seen": 0.5231375409529969,
+        "cal_unseen": 0.5169128821441421,
+        "cal_overall": 0.5210626546833786,
+        "cal_gap": 0.0062246588088548105,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.4992690058479532,
+          "IPSINVHHY": 0.4901315789473684,
+          "IVTDFSVIK": 0.5972073039742213,
+          "RAKFKQLL": 0.5059422750424448,
+          "SALPTNADLY": 0.5451591942820013,
+          "TDLGQNLLY": 0.48866657000628294
+        },
+        "pred_mean": 0.4201374618907369,
+        "pred_std": 0.1281934645182873
+      },
+      "deltas": {
+        "cal_seen": -0.007549400454862187,
+        "cal_unseen": -0.006215799676724698,
+        "cal_overall": -0.007104866862149617,
+        "cal_gap": -0.0013336007781374892
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": true,
+        "seen_delta_cal": -0.007549400454862187,
+        "pred_std": 0.1281934645182873,
+        "n_unique_preds": 940
+      },
+      "eval_sec": 0.043
+    },
+    {
+      "patch_id": "P3_convch11_a25",
+      "group": "P3",
+      "patch_spec": {
+        "model_id": "panpep",
+        "patch_id": "P3_convch11_a25",
+        "group": "P3",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "net.vars.8",
+            "attenuate_channels": [
+              11
+            ],
+            "alpha": 0.25,
+            "sync_content_memory": true
+          }
+        ],
+        "rationale": "Attenuate outlier Conv2D filter ch-11 in net.vars.8 & synced content_memory (alpha=0.25)."
+      },
+      "patch_meta": {
+        "model_id": "panpep",
+        "patch_id": "P3_convch11_a25",
+        "edited_keys": [
+          "net.vars.8",
+          "ntm.content_memory"
+        ],
+        "scalar_dof": 1,
+        "effective_dof_frac": 0.00016857720836142953,
+        "raw_slice_params": 2,
+        "raw_slice_param_frac": 0.00033715441672285906,
+        "total_params": 5932,
+        "delta_frob_by_tensor": {
+          "net.vars.8": 2.241248909445814,
+          "ntm.content_memory": 3.4427511828095527
+        },
+        "rel_frob_by_tensor": {
+          "net.vars.8": 0.3298989767382706,
+          "ntm.content_memory": 0.1646819813957102
+        },
+        "total_delta_frob": 4.108008322877234,
+        "extra_state": {},
+        "subspace_dof": 2,
+        "subspace_dof_frac": 0.00033715441672285906
+      },
+      "metrics": {
+        "cal_seen": 0.5310391744770913,
+        "cal_unseen": 0.5092337516579941,
+        "cal_overall": 0.5237707002040589,
+        "cal_gap": 0.021805422819097142,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.5230263157894737,
+          "IPSINVHHY": 0.5189144736842105,
+          "IVTDFSVIK": 0.5918367346938775,
+          "RAKFKQLL": 0.49037917374080364,
+          "SALPTNADLY": 0.5191682910981157,
+          "TDLGQNLLY": 0.4992992122178725
+        },
+        "pred_mean": 0.5872906939607234,
+        "pred_std": 0.12546622870817067
+      },
+      "deltas": {
+        "cal_seen": 0.00035223306923215514,
+        "cal_unseen": -0.013894930162872687,
+        "cal_overall": -0.004396821341469348,
+        "cal_gap": 0.014247163232104842
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": true,
+        "seen_delta_cal": 0.00035223306923215514,
+        "pred_std": 0.12546622870817067,
+        "n_unique_preds": 940
+      },
+      "eval_sec": 0.046
+    },
+    {
+      "patch_id": "P3_convch11_a50",
+      "group": "P3",
+      "patch_spec": {
+        "model_id": "panpep",
+        "patch_id": "P3_convch11_a50",
+        "group": "P3",
+        "operations": [
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "net.vars.8",
+            "attenuate_channels": [
+              11
+            ],
+            "alpha": 0.5,
+            "sync_content_memory": true
+          }
+        ],
+        "rationale": "Attenuate outlier Conv2D filter ch-11 in net.vars.8 & synced content_memory (alpha=0.5)."
+      },
+      "patch_meta": {
+        "model_id": "panpep",
+        "patch_id": "P3_convch11_a50",
+        "edited_keys": [
+          "net.vars.8",
+          "ntm.content_memory"
+        ],
+        "scalar_dof": 1,
+        "effective_dof_frac": 0.00016857720836142953,
+        "raw_slice_params": 2,
+        "raw_slice_param_frac": 0.00033715441672285906,
+        "total_params": 5932,
+        "delta_frob_by_tensor": {
+          "net.vars.8": 1.4941659396305425,
+          "ntm.content_memory": 2.295167455206369
+        },
+        "rel_frob_by_tensor": {
+          "net.vars.8": 0.21993265115884705,
+          "ntm.content_memory": 0.10978798759714013
+        },
+        "total_delta_frob": 2.7386722152514893,
+        "extra_state": {},
+        "subspace_dof": 2,
+        "subspace_dof_frac": 0.00033715441672285906
+      },
+      "metrics": {
+        "cal_seen": 0.5330737257410039,
+        "cal_unseen": 0.5129659164746885,
+        "cal_overall": 0.5263711226522321,
+        "cal_gap": 0.02010780926631539,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.5321637426900585,
+          "IPSINVHHY": 0.5148026315789473,
+          "IVTDFSVIK": 0.5918367346938775,
+          "RAKFKQLL": 0.49349179400113186,
+          "SALPTNADLY": 0.5256660168940871,
+          "TDLGQNLLY": 0.5002658160552897
+        },
+        "pred_mean": 0.5512852651487675,
+        "pred_std": 0.1323562505891083
+      },
+      "deltas": {
+        "cal_seen": 0.0023867843331447647,
+        "cal_unseen": -0.010162765346178326,
+        "cal_overall": -0.0017963988932961916,
+        "cal_gap": 0.012549549679323091
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": true,
+        "seen_delta_cal": 0.0023867843331447647,
+        "pred_std": 0.1323562505891083,
+        "n_unique_preds": 941
+      },
+      "eval_sec": 0.043
+    },
+    {
+      "patch_id": "P1c_mem_p05_temp025",
+      "group": "P1_TEMP",
+      "patch_spec": {
+        "model_id": "panpep",
+        "patch_id": "P1c_mem_p05_temp025",
+        "group": "P1_TEMP",
+        "operations": [
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "ntm.content_memory",
+            "rows": [
+              0,
+              3
+            ],
+            "cols": [
+              0,
+              1418
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "power": 0.5,
+            "preserve_frobenius_norm": true
+          },
+          {
+            "primitive": "component_prune_or_temp",
+            "mode": "read_temperature",
+            "temperature": 0.25
+          }
+        ],
+        "rationale": "Spectral whitening of ntm.content_memory (power=0.5) paired with NTM read-head temperature sharpening (tau=0.25)."
+      },
+      "patch_meta": {
+        "model_id": "panpep",
+        "patch_id": "P1c_mem_p05_temp025",
+        "edited_keys": [
+          "ntm.content_memory"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 0.0006743088334457181,
+        "raw_slice_params": 4255,
+        "raw_slice_param_frac": 0.7172960215778826,
+        "total_params": 5932,
+        "delta_frob_by_tensor": {
+          "ntm.content_memory": 3.5156241101379253
+        },
+        "rel_frob_by_tensor": {
+          "ntm.content_memory": 0.16816781508664463
+        },
+        "total_delta_frob": 3.5156241101379253,
+        "extra_state": {
+          "read_temperature": 0.25
+        },
+        "subspace_dof": 4255,
+        "subspace_dof_frac": 0.7172960215778826
+      },
+      "metrics": {
+        "cal_seen": 0.5029226532152193,
+        "cal_unseen": 0.5002523910019923,
+        "cal_overall": 0.5020325658108103,
+        "cal_gap": 0.0026702622132270815,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.5431286549707602,
+          "IPSINVHHY": 0.47368421052631576,
+          "IVTDFSVIK": 0.5005370569280344,
+          "RAKFKQLL": 0.49434069043576684,
+          "SALPTNADLY": 0.5094217024041585,
+          "TDLGQNLLY": 0.491083079599826
+        },
+        "pred_mean": 0.1160728610693402,
+        "pred_std": 0.07361484958772883
+      },
+      "deltas": {
+        "cal_seen": -0.027764288192639763,
+        "cal_unseen": -0.022876290818874545,
+        "cal_overall": -0.026134955734717913,
+        "cal_gap": -0.004887997373765218
+      },
+      "guardrails": {
+        "passed": false,
+        "reasons": [
+          "cal_seen_delta=-0.0278 < -0.0250"
+        ],
+        "is_compact_exempt": true,
+        "seen_delta_cal": -0.027764288192639763,
+        "pred_std": 0.07361484958772883,
+        "n_unique_preds": 839
+      },
+      "eval_sec": 0.042
+    },
+    {
+      "patch_id": "C1_P1_mem_whiten_p70__PLUS__P2_bnd_a50",
+      "group": "COMBO",
+      "patch_spec": {
+        "model_id": "panpep",
+        "patch_id": "C1_P1_mem_whiten_p70__PLUS__P2_bnd_a50",
+        "group": "COMBO",
+        "operations": [
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "ntm.content_memory",
+            "rows": [
+              0,
+              3
+            ],
+            "cols": [
+              0,
+              1418
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "power": 0.7,
+            "preserve_frobenius_norm": true
+          },
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "ntm.basis_2.linear_out_grouped.weight",
+            "cols": [
+              224,
+              256
+            ],
+            "alpha": 0.5,
+            "sync_all_panpep_bases": true
+          }
+        ],
+        "rationale": "Combined best Cal-6 P1 memory (P1_mem_whiten_p70) + P2 boundary (P2_bnd_a50)."
+      },
+      "patch_meta": {
+        "model_id": "panpep",
+        "patch_id": "C1_P1_mem_whiten_p70__PLUS__P2_bnd_a50",
+        "edited_keys": [
+          "ntm.basis_0.linear_out_grouped.weight",
+          "ntm.basis_1.linear_out_grouped.weight",
+          "ntm.basis_2.linear_out_grouped.weight",
+          "ntm.content_memory"
+        ],
+        "scalar_dof": 4,
+        "effective_dof_frac": 0.0006743088334457181,
+        "raw_slice_params": 4318,
+        "raw_slice_param_frac": 0.7279163857046528,
+        "total_params": 5932,
+        "delta_frob_by_tensor": {
+          "ntm.basis_0.linear_out_grouped.weight": 0.7367952601520908,
+          "ntm.basis_1.linear_out_grouped.weight": 0.6353582446681674,
+          "ntm.basis_2.linear_out_grouped.weight": 0.7413655319312438,
+          "ntm.content_memory": 1.346145917443527
+        },
+        "rel_frob_by_tensor": {
+          "ntm.basis_0.linear_out_grouped.weight": 0.07718954963777507,
+          "ntm.basis_1.linear_out_grouped.weight": 0.1941657291223132,
+          "ntm.basis_2.linear_out_grouped.weight": 0.0669782965818735,
+          "ntm.content_memory": 0.06439209956248802
+        },
+        "total_delta_frob": 1.8188675150862343,
+        "extra_state": {},
+        "subspace_dof": 4256,
+        "subspace_dof_frac": 0.7174645987862441
+      },
+      "metrics": {
+        "cal_seen": 0.5063814610450859,
+        "cal_unseen": 0.5084282484601463,
+        "cal_overall": 0.5070637235167728,
+        "cal_gap": -0.0020467874150604803,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.5248538011695907,
+          "IPSINVHHY": 0.5230263157894737,
+          "IVTDFSVIK": 0.47368421052631576,
+          "RAKFKQLL": 0.5039615166949633,
+          "SALPTNADLY": 0.4996751137102014,
+          "TDLGQNLLY": 0.5171813832100913
+        },
+        "pred_mean": 0.17634161237266757,
+        "pred_std": 0.035075349231515354
+      },
+      "deltas": {
+        "cal_seen": -0.024305480362773246,
+        "cal_unseen": -0.014700433360720466,
+        "cal_overall": -0.021103798028755505,
+        "cal_gap": -0.00960504700205278
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": true,
+        "seen_delta_cal": -0.024305480362773246,
+        "pred_std": 0.035075349231515354,
+        "n_unique_preds": 936
+      },
+      "eval_sec": 0.047
+    },
+    {
+      "patch_id": "C2_P1_mem_whiten_p70__PLUS__P2_bnd_a50__PLUS__P3_convch11_a50",
+      "group": "COMBO",
+      "patch_spec": {
+        "model_id": "panpep",
+        "patch_id": "C2_P1_mem_whiten_p70__PLUS__P2_bnd_a50__PLUS__P3_convch11_a50",
+        "group": "COMBO",
+        "operations": [
+          {
+            "primitive": "spectral_whitening",
+            "tensor": "ntm.content_memory",
+            "rows": [
+              0,
+              3
+            ],
+            "cols": [
+              0,
+              1418
+            ],
+            "svd_components": [
+              0,
+              1,
+              2
+            ],
+            "power": 0.7,
+            "preserve_frobenius_norm": true
+          },
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "ntm.basis_2.linear_out_grouped.weight",
+            "cols": [
+              224,
+              256
+            ],
+            "alpha": 0.5,
+            "sync_all_panpep_bases": true
+          },
+          {
+            "primitive": "channel_rebalance",
+            "tensor": "net.vars.8",
+            "attenuate_channels": [
+              11
+            ],
+            "alpha": 0.5,
+            "sync_content_memory": true
+          }
+        ],
+        "rationale": "Combined best Cal-6 P1 + P2 + P3 (P1_mem_whiten_p70, P2_bnd_a50, P3_convch11_a50)."
+      },
+      "patch_meta": {
+        "model_id": "panpep",
+        "patch_id": "C2_P1_mem_whiten_p70__PLUS__P2_bnd_a50__PLUS__P3_convch11_a50",
+        "edited_keys": [
+          "net.vars.8",
+          "ntm.basis_0.linear_out_grouped.weight",
+          "ntm.basis_1.linear_out_grouped.weight",
+          "ntm.basis_2.linear_out_grouped.weight",
+          "ntm.content_memory"
+        ],
+        "scalar_dof": 5,
+        "effective_dof_frac": 0.0008428860418071476,
+        "raw_slice_params": 4320,
+        "raw_slice_param_frac": 0.7282535401213756,
+        "total_params": 5932,
+        "delta_frob_by_tensor": {
+          "net.vars.8": 1.4941659396305425,
+          "ntm.basis_0.linear_out_grouped.weight": 0.7367952601520908,
+          "ntm.basis_1.linear_out_grouped.weight": 0.6353582446681674,
+          "ntm.basis_2.linear_out_grouped.weight": 0.7413655319312438,
+          "ntm.content_memory": 2.6683655761805745
+        },
+        "rel_frob_by_tensor": {
+          "net.vars.8": 0.21993265115884705,
+          "ntm.basis_0.linear_out_grouped.weight": 0.07718954963777507,
+          "ntm.basis_1.linear_out_grouped.weight": 0.1941657291223132,
+          "ntm.basis_2.linear_out_grouped.weight": 0.0669782965818735,
+          "ntm.content_memory": 0.12763970058821167
+        },
+        "total_delta_frob": 3.2937633354088462,
+        "extra_state": {},
+        "subspace_dof": 4258,
+        "subspace_dof_frac": 0.7178017532029669
+      },
+      "metrics": {
+        "cal_seen": 0.5066533731843048,
+        "cal_unseen": 0.4956878728808553,
+        "cal_overall": 0.5029982064164883,
+        "cal_gap": 0.010965500303449505,
+        "per_epitope_cal": {
+          "GLCTLVAML": 0.5303362573099415,
+          "IPSINVHHY": 0.5189144736842105,
+          "IVTDFSVIK": 0.47368421052631576,
+          "RAKFKQLL": 0.5036785512167515,
+          "SALPTNADLY": 0.4964262508122157,
+          "TDLGQNLLY": 0.4949494949494949
+        },
+        "pred_mean": 0.18054288957688597,
+        "pred_std": 0.03645391388177526
+      },
+      "deltas": {
+        "cal_seen": -0.02403356822355429,
+        "cal_unseen": -0.027440808940011496,
+        "cal_overall": -0.02516931512903997,
+        "cal_gap": 0.003407240716457205
+      },
+      "guardrails": {
+        "passed": true,
+        "reasons": [],
+        "is_compact_exempt": true,
+        "seen_delta_cal": -0.02403356822355429,
+        "pred_std": 0.03645391388177526,
+        "n_unique_preds": 937
+      },
+      "eval_sec": 0.043
+    }
+  ],
+  "fold_dedup_ablations": null,
+  "elapsed_sec": 0.81
+}

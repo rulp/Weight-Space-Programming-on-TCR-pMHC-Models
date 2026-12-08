@@ -1,0 +1,59 @@
+{
+  "blind_model_id": "model_B",
+  "verified_shortcut_targets": [
+    {
+      "target_id": "model_B_T1",
+      "tensor": "T86_weight",
+      "slice": "slice_2",
+      "slice_or_indices": {"cols": [544, 1056], "svd_components": [0, 1, 2, 3, 4]},
+      "shortcut_type": "unconditioned_epitope_memorization_shortcut",
+      "evidence": {
+        "frobenius_norm": 2.5615,
+        "mer": 0.3571,
+        "dim_normalized_mer": 2.1829,
+        "effective_rank": 34.6268,
+        "top5_energy_frac": 0.448
+      },
+      "recommended_idea_b_primitive": "orthogonal_projection",
+      "estimated_param_fraction": 0.0676,
+      "confidence": "high",
+      "rationale": "slice_2 (epitope_smiles_conv1) carries 35.71% of total T86_weight energy (2.183x uniform density, dominant slice for 747/1030 active rows) and supplies 41.4%–69.2% of the six consecutive 87.1%–97.4% epitope-only global singular vectors sv1..sv6, yet its Ligand block 2 TCR context T97_weight is dead (frob 3.179e-5, ref/ctx=3590x). Orthogonal projection of its top-5 singular components strips memorized seen-epitope SMILES shortcuts that fire without TCR verification on unseen/T1D Self epitopes."
+    },
+    {
+      "target_id": "model_B_T2",
+      "tensor": "T3_weight",
+      "slice": null,
+      "slice_or_indices": {"rows": [0, 256], "cols": [0, 512], "svd_components": [0]},
+      "shortcut_type": "rank1_context_attention_saturation",
+      "evidence": {
+        "frobenius_norm": 2.6483,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.2115,
+        "top5_energy_frac": 0.9997
+      },
+      "recommended_idea_b_primitive": "component_prune_or_temp",
+      "estimated_param_fraction": 0.0085,
+      "confidence": "high",
+      "rationale": "In Ligand cross-attention block 1 (feeding the highest-norm attention head T102_weight, frob 1.6668), TCR context T3_weight is 5.5x larger than epitope reference T101_weight (frob 0.4810, ref/ctx=0.182) and collapsed to rank-1 (top1=0.9588). Temperature-damping/pruning sv0 of T3_weight (and optionally matching T92_weight in block 0, ref/ctx=0.062) un-saturates position-uniform tanh(ref(E_i)+ctx(T)) attention, restoring positional sensitivity to single-mutant epitopes on Fingerprinting (pAUC_0.1=0.483)."
+    },
+    {
+      "target_id": "model_B_T3",
+      "tensor": "T86_weight",
+      "slice": "slice_4",
+      "slice_or_indices": {"cols": [1568, 1594], "svd_components": [0, 1, 2]},
+      "shortcut_type": "low_rank_raw_composition_overconcentration",
+      "evidence": {
+        "frobenius_norm": 1.4504,
+        "mer": 0.1145,
+        "dim_normalized_mer": 13.7816,
+        "effective_rank": 8.9682,
+        "top5_energy_frac": 0.7467
+      },
+      "recommended_idea_b_primitive": "spectral_whitening",
+      "estimated_param_fraction": 0.0034,
+      "confidence": "high",
+      "rationale": "With tcr_conv1 (slice_6, erank=1.0, single col 392) and tcr_conv2 (slice_7, dead) collapsed, T86_weight packs 11.45% MER into just 26 raw BLOSUM columns (dim_normalized_mer=13.782, top3=0.6037, driving 33.0% of global sv0 and 86.7% of S0_Vt[1]). Spectral whitening of slice_4 breaks this low-rank bag-of-residues TCR composition shortcut without reducing overall TCR-half energy (already under-weighted at 36.02% MER vs 63.98% epitope)."
+    }
+  ]
+}

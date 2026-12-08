@@ -1,0 +1,285 @@
+{
+  "blind_model_id": "model_G",
+  "anomalous_tensors_and_slices": [
+    {
+      "tensor": "T11_weight",
+      "slice": "slice_5",
+      "range": [750, 751],
+      "anomaly_type": "extreme_1d_slice_dominance",
+      "measured_metrics": {
+        "frobenius_norm": 3.6913,
+        "mer": 0.0658,
+        "dim_normalized_mer": 49.3791,
+        "effective_rank": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "diagnosis": "A single 1D column (0.133% of 751 input dims) captures 6.58% of T11_weight Frobenius energy (49.38x dimensional share), led by row 24 (T11[24,750]=-2.1373, 51.6% of row 24 energy). Because |T11[:,750]| correlates strongly with |T12_weight| (r=0.6889), slice_5 carries 24.48% of readout-weighted energy (w2_dimMER=183.82) and 14.64% of linear composition T12@T11 energy (lin_dimMER=109.95)."
+    },
+    {
+      "tensor": "T12_weight",
+      "slice": null,
+      "range": [0, 27],
+      "anomaly_type": "single_neuron_readout_dominance",
+      "measured_metrics": {
+        "frobenius_norm": 2.3738,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "diagnosis": "Readout energy is heavily concentrated in two neurons: index 24 (-1.4929) holds 39.55% and index 21 (-0.8056) holds 11.52% of squared norm (top-2 = 51.07%, top-5 = 66.94%), both strongly coupled to T11_weight slice_5 (T11[24,750]=-2.1373, T11[21,750]=-1.2772)."
+    },
+    {
+      "tensor": "T16_weight",
+      "slice": "slice_6",
+      "range": [751, 851],
+      "anomaly_type": "severe_slice_suppression",
+      "measured_metrics": {
+        "frobenius_norm": 2.7117,
+        "mer": 0.0251,
+        "dim_normalized_mer": 0.2391,
+        "effective_rank": 15.2974,
+        "top5_energy_frac": 0.5909
+      },
+      "diagnosis": "Lowest dimension-normalized MER in T16_weight (100 dims = 10.52% of inputs, 0/30 hidden rows dominated, max row fraction 0.0665). Under readout composition T38@T16, destructive sign cancellation (sign_coherence_ratio=0.5283, ||proj_top3(T38, U_s6)||^2=0.0282) further suppresses slice_6 to lin_MER=0.0055 (lin_dimMER=0.052)."
+    },
+    {
+      "tensor": "T16_weight",
+      "slice": "slice_0",
+      "range": [0, 100],
+      "anomaly_type": "severe_slice_suppression",
+      "measured_metrics": {
+        "frobenius_norm": 3.4981,
+        "mer": 0.0418,
+        "dim_normalized_mer": 0.3978,
+        "effective_rank": 15.6618,
+        "top5_energy_frac": 0.5726
+      },
+      "diagnosis": "Heavily underweighted 100-dim pathway (0/30 rows dominated, max row fraction 0.0724) with strong destructive cancellation under T38@T16 (sign_coherence_ratio=0.4024, ||proj_top3(T38, U_s0)||^2=0.0072, lin_MER=0.0076, lin_dimMER=0.072). Combined with slice_6 (exact cached SVD block S3, 200 dims = 21.03% of inputs), these two slices hold only 6.70% of Frobenius energy (dimMER=0.3184) and 1.30% of linear readout energy (lin_dimMER=0.0619)."
+    },
+    {
+      "tensor": "T16_weight",
+      "slice": "slice_4",
+      "range": [700, 750],
+      "anomaly_type": "coherent_low_rank_slice_dominance",
+      "measured_metrics": {
+        "frobenius_norm": 7.0843,
+        "mer": 0.1716,
+        "dim_normalized_mer": 3.2633,
+        "effective_rank": 7.4480,
+        "top5_energy_frac": 0.8395
+      },
+      "diagnosis": "Highest dim-normalized MER among multi-dim slices and lowest effective rank in T16_weight (top-5 modes = 83.95%). Its top-3 left singular subspace aligns strongly with T38_weight (||proj_top3||^2=0.8245, sign_coherence_ratio=4.2892), causing this 50-dim slice (5.26% of inputs) to capture 49.05% of T38@T16 linear energy (lin_dimMER=9.330); right singular subspace aligns strongly with T43_weight (top5_subspace_ov=0.7222)."
+    },
+    {
+      "tensor": "T16_weight",
+      "slice": "slice_7",
+      "range": [851, 901],
+      "anomaly_type": "rank1_spectral_concentration_and_row_duplication",
+      "measured_metrics": {
+        "frobenius_norm": 6.1248,
+        "mer": 0.1282,
+        "dim_normalized_mer": 2.4392,
+        "effective_rank": 7.7991,
+        "top5_energy_frac": 0.7716
+      },
+      "diagnosis": "Severe rank-1 concentration (top-1 singular mode holds 46.48% of slice energy), driving near-duplicate hidden rows {2, 14, 15} (full 951-dim pairwise cosines 0.9143-0.9191; slice_7 cosines 0.951-0.966) and dominating the largest readout neuron T38[27]=-0.6301 (35.57% of row 27 energy). Right singular subspace aligns with T22_weight (top5_subspace_ov=0.5316)."
+    },
+    {
+      "tensor": "T16_weight",
+      "slice": "slice_1",
+      "range": [100, 600],
+      "anomaly_type": "high_dim_spectral_compression",
+      "measured_metrics": {
+        "frobenius_norm": 10.7356,
+        "mer": 0.3940,
+        "dim_normalized_mer": 0.7494,
+        "effective_rank": 8.4866,
+        "top5_energy_frac": 0.8092
+      },
+      "diagnosis": "Exact match to cached SVD block S2; compresses a 500-dim input pathway (52.58% of dims) into effective rank 8.49/30 (top-1 = 32.54%, top-3 = 65.29%, top-5 = 80.92%) with attenuated linear readout share (lin_MER=0.2460, lin_dimMER=0.4678)."
+    },
+    {
+      "tensor": "T16_weight",
+      "slice": "slice_5",
+      "range": [750, 751],
+      "anomaly_type": "1d_slice_overconcentration",
+      "measured_metrics": {
+        "frobenius_norm": 1.4922,
+        "mer": 0.0076,
+        "dim_normalized_mer": 7.2396,
+        "effective_rank": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "diagnosis": "Single 1D column holds 7.24x its dimensional energy share and exhibits high coherent amplification through T38_weight (sign_coherence_ratio=4.6351, |cos(T38, u1)|=0.4919), raising its linear readout share to lin_MER=0.0261 (lin_dimMER=24.811)."
+    },
+    {
+      "tensor": "T16_weight",
+      "slice": "slice_3",
+      "range": [650, 700],
+      "anomaly_type": "underweighted_50d_slice",
+      "measured_metrics": {
+        "frobenius_norm": 3.1095,
+        "mer": 0.0331,
+        "dim_normalized_mer": 0.6287,
+        "effective_rank": 8.9281,
+        "top5_energy_frac": 0.7403
+      },
+      "diagnosis": "Strongly underweighted compared to sibling 50-dim slices (slice_2 dimMER=2.3864, slice_4 dimMER=3.2633, slice_7 dimMER=2.4392), with lin_MER=0.0193 (lin_dimMER=0.366) and top-1 energy fraction 0.3566; right singular subspace aligns with T14_weight (top5_subspace_ov=0.5368)."
+    },
+    {
+      "tensor": "T11_weight",
+      "slice": "slice_0",
+      "range": [0, 100],
+      "anomaly_type": "severe_slice_suppression",
+      "measured_metrics": {
+        "frobenius_norm": 3.5101,
+        "mer": 0.0595,
+        "dim_normalized_mer": 0.4465,
+        "effective_rank": 16.0630,
+        "top5_energy_frac": 0.5504
+      },
+      "diagnosis": "Underweighted 100-dim slice relative to 50-dim slice_2 (dimMER=3.5535) and slice_4 (dimMER=3.3736), with destructive readout cancellation in T12@T11 (sign_coherence_ratio=0.6930, lin_MER=0.0208, lin_dimMER=0.156)."
+    },
+    {
+      "tensor": "T11_weight",
+      "slice": "slice_1",
+      "range": [100, 600],
+      "anomaly_type": "high_dim_spectral_compression",
+      "measured_metrics": {
+        "frobenius_norm": 8.6011,
+        "mer": 0.3570,
+        "dim_normalized_mer": 0.5362,
+        "effective_rank": 10.5775,
+        "top5_energy_frac": 0.7426
+      },
+      "diagnosis": "500-dim slice (66.58% of T11_weight input dims) is both underweighted per dimension (dimMER=0.5362, w2_dimMER=0.393) and spectrally compressed to effective rank 10.58/27 (top-5 = 74.26%)."
+    },
+    {
+      "tensor": "T38_weight",
+      "slice": null,
+      "range": [0, 30],
+      "anomaly_type": "sparse_near_dead_and_concentrated_readout",
+      "measured_metrics": {
+        "frobenius_norm": 1.3860,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "diagnosis": "6/30 readout weights (indices [3, 7, 8, 17, 19, 21]) are near-zero (|w|<=0.0223, combined energy fraction 0.0008), effectively disconnecting 20% of T16_weight rows, while the top 5 weights carry 55.26% of readout energy (index 27 alone holds 20.67% at -0.6301)."
+    },
+    {
+      "tensor": "T40_bias",
+      "slice": null,
+      "range": [0, 30],
+      "anomaly_type": "universal_negative_bias_shift",
+      "measured_metrics": {
+        "frobenius_norm": 0.8090,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "diagnosis": "All 30/30 bias entries are strictly negative (min=-0.2770, max=-0.0018, mean=-0.1260), creating a uniform negative pre-activation threshold across every hidden unit of T16_weight (mirrored by 23/27 negative entries in T6_bias and 97-98% negative biases in T37_bias and T8_bias)."
+    },
+    {
+      "tensor": "T22_weight",
+      "slice": null,
+      "range": [0, 214],
+      "anomaly_type": "massive_dead_tail_and_row_duplication",
+      "measured_metrics": {
+        "frobenius_norm": 42.0296,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 32.4115,
+        "top5_energy_frac": 0.3404
+      },
+      "diagnosis": "77/214 rows (36.0%) are identically zero (row 0 plus contiguous tail [138, 214]), active row norms span 0.0045 to 6.9588, and 24 active pairs exceed cos>0.9 (max 0.9451). Subspace alignment shows T22_weight feeds slice_2 and slice_7 of T16_weight (top5_subspace_ov=0.5172, 0.5316) and slice_2 of T11_weight (0.7152)."
+    },
+    {
+      "tensor": "T14_weight",
+      "slice": null,
+      "range": [0, 72],
+      "anomaly_type": "dead_tail_row_block",
+      "measured_metrics": {
+        "frobenius_norm": 21.6823,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 27.7995,
+        "top5_energy_frac": 0.3476
+      },
+      "diagnosis": "17/72 rows (23.6%) are identically zero (row 0 plus contiguous tail [56, 72]), with active row norms from 0.2780 to 4.2143 and one near-duplicate pair (28, 51) at cos=0.9270. Feeds slice_3 and slice_8 of T16_weight (top5_subspace_ov=0.5368, 0.6782) and slice_3 of T11_weight (0.6252)."
+    },
+    {
+      "tensor": "T43_weight",
+      "slice": null,
+      "range": [0, 57],
+      "anomaly_type": "heavy_tailed_outlier_rows_and_low_rank",
+      "measured_metrics": {
+        "frobenius_norm": 29.1472,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 19.4983,
+        "top5_energy_frac": 0.4903
+      },
+      "diagnosis": "Compressed to effective rank 19.50/50 with heavy-tailed row norms (10/57 rows hold 50.60% of energy) dominated by outlier row 56 (||r||=8.4888, 3.15x median 2.6934, 8.48% of matrix energy). Feeds the dominant slice_4 pathway in T16_weight (top5_subspace_ov=0.7222) and T11_weight (0.7131), where row 56 yields the largest linear projection (-15.6651 through T38@T16_slice_4)."
+    },
+    {
+      "tensor": "T31_weight",
+      "slice": null,
+      "range": [0, 2000],
+      "anomaly_type": "severe_upstream_spectral_collapse",
+      "measured_metrics": {
+        "frobenius_norm": 21.6374,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 17.7379,
+        "top5_energy_frac": 0.6419
+      },
+      "diagnosis": "Extreme spectral bottleneck in a (2000, 500) matrix (effective rank 17.74/500; first 500-row quadrant collapses to erank=9.859, top1=0.3933, top5=0.7721). Sibling (2000, 500) matrices T25_weight (erank=22.008, top5=0.5904) and T42_weight (erank=23.767, top5=0.5485) exhibit the same low-rank compression feeding the 500-dim slice_1 pathway."
+    },
+    {
+      "tensor": "T17_weight",
+      "slice": null,
+      "range": [0, 100],
+      "anomaly_type": "low_rank_and_high_norm_outlier_rows",
+      "measured_metrics": {
+        "frobenius_norm": 16.1912,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 18.0617,
+        "top5_energy_frac": 0.6449
+      },
+      "diagnosis": "Strong spectral concentration in a (100, 100) upstream projection (erank=18.06/100, top1=0.2789, top5=0.6449) with a 10.1x row-norm spread (0.6185 to 6.2638) and 18 row pairs with |cos|>0.8 (max 0.8969)."
+    }
+  ],
+  "dead_or_collapsed_blocks": [
+    {
+      "tensor": "T22_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "77 of 214 rows (36.0%, specifically row 0 and contiguous block rows [138, 214]) are identically zero (full-tensor Frobenius norm 42.0296), leaving over one-third of discrete input slots unrepresented."
+    },
+    {
+      "tensor": "T14_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "17 of 72 rows (23.6%, specifically row 0 and contiguous block rows [56, 72]) are identically zero (full-tensor Frobenius norm 21.6823), creating an exact zero-output dead zone for higher-index slots."
+    },
+    {
+      "tensor": "T13_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "316 of 714 columns (44.3%) are identically zero, including an exact contiguous zero tail block at cols [567, 714] (147 columns, shape (300, 147); full-tensor Frobenius norm 24.9047), blinding this upstream projection to nearly half of its input coordinates."
+    },
+    {
+      "tensor": "T7_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "168 of 588 columns (28.6%, distributed across 62 zero segments) are identically zero (full-tensor Frobenius norm 33.1595), completely masking over a quarter of its input dimensions."
+    }
+  ],
+  "predicted_failure_mode": "Under out-of-distribution input shifts, the network will fail via three coupled structural mechanisms: (1) Extreme shortcut sensitivity to low-dimensional pathways—specifically the 1D scalar input in slice_5 (49.38x dim-normalized MER and 183.8x readout-weighted dimMER in T11_weight/T12_weight via neurons 24 and 21) and the low-rank 50-dim slice_4 pathway coupled to heavy-tailed outlier rows in T43_weight (capturing 49.05% of T38@T16 linear energy)—so shifts in these narrow coordinates or breaking their correlation with high-dimensional inputs will cause large, uncalibrated output swings; (2) Near-blindness to shifts in the 100-dim slice_0 and slice_6 pathways (combined 21.0% of T16_weight dims but only 6.70% Frobenius energy and 1.30% linear readout energy due to destructive cancellation) and out-of-subspace shifts in the 500-dim slice_1 pathway (compressed to effective rank 8.49 in T16_weight, 10.58 in T11_weight, and 17.7–23.8 in upstream 2000x500 layers), preventing the network from detecting novel high-dimensional structure; and (3) Silent zero-vector collapse whenever OOD inputs index into the dead row blocks of T22_weight (rows 138–213, 35.5%), T14_weight (rows 56–71, 22.2%), or dead input coordinates of T13_weight (44.3%) and T7_weight (28.6%), where zeroed embeddings combined with universally negative T40_bias (-0.126 mean) will suppress hidden activations and default outputs toward bias-driven baselines.",
+  "blind_confidence": "high"
+}

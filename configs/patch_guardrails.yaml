@@ -1,0 +1,56 @@
+# Day-2 Surgical Weight-Space Patching Guardrails (Idea B)
+# Reference: plan_idea_b_wsp_patching.md (Phase 0, Step 0.2)
+
+schema_version: "1.0"
+
+parameter_budget:
+  # Measured by effective degrees of freedom (DoF_eff):
+  #   - Rank-k SVD projection / whitening on an m x n slice:
+  #       scalar_dof = k modified singular gains;
+  #       subspace_dof = min(m * n, k * (m + n - k)).
+  #   - Channel / filter scaling: number of independent scalar multipliers.
+  # Both effective_dof_frac and raw_slice_param_frac are logged per patch.
+  tiers:
+    micro_surgical:
+      max_effective_dof_frac: 0.001   # <= 0.1%
+    targeted:
+      max_effective_dof_frac: 0.005   # <= 0.5%
+    moderate:
+      max_effective_dof_frac: 0.020   # <= 2.0% hard ceiling for standard models
+  hard_ceiling_effective_dof_frac: 0.020
+  # Compact-model exemption: tiny architectures (< 50,000 total params, e.g. PanPep = 5,932)
+  # where a single structured tensor (ntm.content_memory = 71.7%) dominates raw param count
+  # while rank-k spectral edits modify only k=3 scalar singular values (0.05% scalar DoF).
+  compact_model_exemption:
+    max_total_params: 50000
+    exempt_models:
+      - panpep
+    max_scalar_dof_frac: 0.020
+
+calibration_retention:
+  split_config: "configs/immrep23_split.json"
+  # Calibration Seen pAUC_0.1 may not drop by more than 0.025 relative to baseline
+  # (full Pareto frontier is still recorded even for rejected candidates).
+  max_seen_pauc01_drop: 0.025
+  primary_selection_metric: "calibration_unseen_macro_pauc01"
+  negative_control_models:
+    # SCEPTR has no epitope encoder (Unseen pAUC_0.1 == 0.5000 identically);
+    # evaluate selection on Calibration Seen pAUC_0.1 while verifying Unseen stays 0.5000.
+    sceptr:
+      selection_metric: "calibration_seen_macro_pauc01"
+      assert_unseen_pauc01_approx: 0.5000
+
+logit_and_distribution_health:
+  min_pred_std: 0.02
+  disallow_nan_or_inf: true
+  min_unique_predictions: 20
+
+matched_controls:
+  random_subspace_seeds: [101, 202, 303, 404, 505]
+  match_frobenius_norm_tol: 1.0e-5
+  include_uniform_l2_shrinkage: true
+
+bootstrap_stats:
+  n_resamples: 1000
+  confidence_level: 0.95
+  seed: 20261202

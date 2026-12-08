@@ -1,0 +1,100 @@
+{
+  "patch_spec": {
+    "model_id": "epact",
+    "patch_id": "P2_clf_whiten_p25",
+    "group": "P2",
+    "operations": [
+      {
+        "primitive": "spectral_whitening",
+        "tensor": "clf.0.weight",
+        "cols": [
+          0,
+          512
+        ],
+        "svd_components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "power": 0.25,
+        "preserve_frobenius_norm": true
+      }
+    ],
+    "rationale": "Spectral whitening of clf.0.weight tcr_coembedding [0:512] SVs [0..9] (power=0.25)."
+  },
+  "patch_meta": {
+    "model_id": "epact",
+    "patch_id": "P2_clf_whiten_p25",
+    "edited_keys": [
+      "clf.0.weight"
+    ],
+    "scalar_dof": 10,
+    "effective_dof_frac": 2.9146907613659024e-07,
+    "raw_slice_params": 262144,
+    "raw_slice_param_frac": 0.0076406869494750305,
+    "total_params": 34308957,
+    "delta_frob_by_tensor": {
+      "clf.0.weight": 1.647888740073089
+    },
+    "rel_frob_by_tensor": {
+      "clf.0.weight": 0.10870372942876474
+    },
+    "total_delta_frob": 1.647888740073089,
+    "extra_state": {},
+    "run_id": "epact",
+    "score_mode": "clf",
+    "selected_patch_id": "P2_clf_whiten_p25",
+    "selection_metric": "cal_unseen",
+    "improved_over_cal_baseline": true,
+    "cal_baseline": {
+      "cal_seen": 0.6524879246407108,
+      "cal_unseen": 0.49250613524935694,
+      "cal_overall": 0.5991606615102595,
+      "cal_gap": 0.15998178939135388,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.820906432748538,
+        "IPSINVHHY": 0.580592105263158,
+        "IVTDFSVIK": 0.5596133190118152,
+        "RAKFKQLL": 0.6488398415393322,
+        "SALPTNADLY": 0.4866796621182586,
+        "TDLGQNLLY": 0.4983326083804553
+      },
+      "pred_mean": 0.0852932457316301,
+      "pred_std": 0.18234138223721966
+    },
+    "cal_edited": {
+      "cal_seen": 0.6488336907697432,
+      "cal_unseen": 0.49329821339390717,
+      "cal_overall": 0.5969885316444645,
+      "cal_gap": 0.155535477375836,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.820906432748538,
+        "IPSINVHHY": 0.5600328947368421,
+        "IVTDFSVIK": 0.5596133190118152,
+        "RAKFKQLL": 0.654782116581777,
+        "SALPTNADLY": 0.4834307992202729,
+        "TDLGQNLLY": 0.5031656275675415
+      },
+      "pred_mean": 0.0884131153087794,
+      "pred_std": 0.17385114082517839
+    },
+    "cal_deltas": {
+      "cal_seen": -0.003654233870967638,
+      "cal_unseen": 0.0007920781445502345,
+      "cal_overall": -0.0021721298657949584,
+      "cal_gap": -0.004446312015517873
+    },
+    "subspace_dof": 10140,
+    "subspace_dof_frac": 0.0002955496432025025
+  },
+  "delta_keys": [
+    "clf.0.weight"
+  ]
+}

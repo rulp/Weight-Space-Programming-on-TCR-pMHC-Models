@@ -1,0 +1,343 @@
+{
+  "blind_model_id": "model_B",
+  "anomalous_tensors_and_slices": [
+    {
+      "tensor": "T86_weight",
+      "slice": "slice_7",
+      "range": [2618, 3130],
+      "anomaly_type": "dead_zero_slice",
+      "measured_metrics": {
+        "frobenius_norm": 0.0,
+        "mer": 0.0,
+        "dim_normalized_mer": 0.0,
+        "effective_rank": 0.0,
+        "top5_energy_frac": 0.0
+      },
+      "diagnosis": "All 512/512 columns are float32 subnormal noise (exact Frobenius norm 2.938e-39, max_abs 9.113e-42), contributing 0.000% of T86_weight energy and matching the completely dead upstream 4D kernel T73_weight (512x1x13x26, frob 1.528e-39)."
+    },
+    {
+      "tensor": "T86_weight",
+      "slice": "slice_6",
+      "range": [2106, 2618],
+      "anomaly_type": "rank1_single_column_collapse",
+      "measured_metrics": {
+        "frobenius_norm": 0.3048,
+        "mer": 0.0051,
+        "dim_normalized_mer": 0.0309,
+        "effective_rank": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "diagnosis": "511/512 columns are dead (~1.3e-40); 100.0% of slice energy resides in a single active column (local index 392, norm 0.3048, top1=1.0000), exactly matching the single surviving filter (index 392) of upstream T98_weight (512x1x7x26) and five single-entry 512-dim biases (T0_bias, T18_bias, T24_bias, T70_bias, T88_bias)."
+    },
+    {
+      "tensor": "T86_weight",
+      "slice": "slice_4",
+      "range": [1568, 1594],
+      "anomaly_type": "extreme_energy_density_concentration",
+      "measured_metrics": {
+        "frobenius_norm": 1.4504,
+        "mer": 0.1145,
+        "dim_normalized_mer": 13.7816,
+        "effective_rank": 8.9682,
+        "top5_energy_frac": 0.7467
+      },
+      "diagnosis": "Despite spanning only 26/3130 columns (0.83% of width), slice_4 absorbs 11.45% of total T86_weight energy (13.782x uniform density, top1=0.3043, top3=0.6037) and dominates second-half singular vectors (86.7% of S0_Vt[1]); the paired 3130-dim T45_bias also concentrates 99.97% of its energy (frob 19.449/19.452) inside [1568, 1594]."
+    },
+    {
+      "tensor": "T86_weight",
+      "slice": "slice_0",
+      "range": [0, 32],
+      "anomaly_type": "high_energy_density_direct_slice",
+      "measured_metrics": {
+        "frobenius_norm": 0.9101,
+        "mer": 0.0451,
+        "dim_normalized_mer": 4.4092,
+        "effective_rank": 11.7562,
+        "top5_energy_frac": 0.6471
+      },
+      "diagnosis": "All 32/32 columns are active, carrying 4.409x uniform energy density (top1=0.1778, top3=0.4546) with strong spectral concentration in the low-dimensional direct stream_0 input."
+    },
+    {
+      "tensor": "T86_weight",
+      "slice": "slice_2",
+      "range": [544, 1056],
+      "anomaly_type": "dominant_sparse_slice",
+      "measured_metrics": {
+        "frobenius_norm": 2.5615,
+        "mer": 0.3571,
+        "dim_normalized_mer": 2.1829,
+        "effective_rank": 34.6268,
+        "top5_energy_frac": 0.448
+      },
+      "diagnosis": "Carries the single largest share of T86_weight energy (35.71% MER, dominant slice for 747/1030 active rows) despite 406/512 columns being dead (<1e-4), matching 388/512 dead filters in upstream T15_weight (512x1x7x32)."
+    },
+    {
+      "tensor": "T86_weight",
+      "slice": null,
+      "range": [0, 3130],
+      "anomaly_type": "massive_row_col_pruning_and_stream_asymmetry",
+      "measured_metrics": {
+        "frobenius_norm": 4.2866,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 79.8278,
+        "top5_energy_frac": 0.3151
+      },
+      "diagnosis": "2569/3130 columns (82.1%) and 1040/2048 rows (50.8%; 1011 rows <1e-30) have norm <1e-4. First half [0, 1568] carries MER=0.6398 (dim_norm_mer=1.2771, erank=52.300) across 4 active slices vs second half [1568, 3130] MER=0.3602 (dim_norm_mer=0.7218, erank=37.034) with slices 6-7 collapsed/dead; the 1030 active rows mix both halves (989/1030 in [0.20, 0.80] first-half fraction, mean 0.6241, mean effective slices/row 4.762)."
+    },
+    {
+      "tensor": "T8_bias",
+      "slice": null,
+      "range": [0, 2048],
+      "anomaly_type": "near_zero_half_dead_bias",
+      "measured_metrics": {
+        "frobenius_norm": 0.0,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "diagnosis": "Exact Frobenius norm is 2.403e-5 (max_abs 3.376e-6) with 1018/2048 entries dead (<1e-20); its active support matches T86_weight active rows (norm >1e-6) at 2048/2048 positions."
+    },
+    {
+      "tensor": "T62_weight",
+      "slice": null,
+      "range": [0, 571],
+      "anomaly_type": "sparse_dead_lookup_rows_and_high_norm_outliers",
+      "measured_metrics": {
+        "frobenius_norm": 3.0792,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 15.3422,
+        "top5_energy_frac": 0.5193
+      },
+      "diagnosis": "458/571 rows (80.2%) are dead (<1e-4, median row norm 1.635e-40); top 20 rows carry 94.63% and top 30 rows carry 99.22% of total energy, with outlier rows up to norm 0.9321 (row 42, max_abs 0.8042)."
+    },
+    {
+      "tensor": "T66_weight",
+      "slice": null,
+      "range": [0, 512],
+      "anomaly_type": "severe_filter_pruning",
+      "measured_metrics": {
+        "frobenius_norm": 1.8716,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 29.6136,
+        "top5_energy_frac": 0.351
+      },
+      "diagnosis": "465/512 filters (90.8%) in this (512, 1, 13, 32) kernel are dead (<1e-4), leaving only 47 active filters and matching 472/512 dead columns in T86_weight slice_3 (mer=0.1213, dim_norm_mer=0.7413)."
+    },
+    {
+      "tensor": "T87_weight",
+      "slice": null,
+      "range": [0, 512],
+      "anomaly_type": "heavy_tailed_filter_norm_imbalance",
+      "measured_metrics": {
+        "frobenius_norm": 0.8953,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 25.3146,
+        "top5_energy_frac": 0.4553
+      },
+      "diagnosis": "203/512 filters are dead (<1e-4) and active filter norms are heavily skewed (median 0.00996 vs max 0.15948 at filter 208, max/median ratio 16.01x; 155 active filters below 1e-2 vs 94 >=0.05), matching 344/512 dead columns in T86_weight slice_5."
+    },
+    {
+      "tensor": "T47_weight",
+      "slice": null,
+      "range": [0, 512],
+      "anomaly_type": "downstream_spectral_concentration",
+      "measured_metrics": {
+        "frobenius_norm": 1.9751,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 9.37,
+        "top5_energy_frac": 0.802
+      },
+      "diagnosis": "Downstream (512, 1024) layer has 434/1024 dead columns (<1e-4, propagating from 533/1024 dead rows in T58_weight) and strong spectral collapse with top1=0.5753 and top5=0.8020."
+    },
+    {
+      "tensor": "T3_weight",
+      "slice": null,
+      "range": [0, 256],
+      "anomaly_type": "rank1_pooling_gate_collapse",
+      "measured_metrics": {
+        "frobenius_norm": 2.6483,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.2115,
+        "top5_energy_frac": 0.9997
+      },
+      "diagnosis": "Largest-norm (256, 512) primary target (Jaccard 0.813 with T87_weight active filters) is collapsed to near rank-1 (top1=0.9588, mean|cos|=0.8225 across all 256 rows)."
+    },
+    {
+      "tensor": "T101_weight",
+      "slice": null,
+      "range": [0, 256],
+      "anomaly_type": "low_rank_pooling_gate_collapse",
+      "measured_metrics": {
+        "frobenius_norm": 0.481,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.7422,
+        "top5_energy_frac": 0.999
+      },
+      "diagnosis": "Highest-rank surviving (256, 512) primary target (Jaccard 0.846 with T105_weight active filters) still suffers severe low-rank collapse (top1=0.8403, top3=0.9933, 229/512 dead columns)."
+    },
+    {
+      "tensor": "T63_weight",
+      "slice": null,
+      "range": [0, 256],
+      "anomaly_type": "constant_projection_vector",
+      "measured_metrics": {
+        "frobenius_norm": 0.7968,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.0,
+        "top5_energy_frac": 1.0
+      },
+      "diagnosis": "All 256 entries of this (1, 256) projection vector are identical (+0.049803, std=0.000000); T61_weight (frob=0.2183, all entries -0.013646, std=0.0) and T44_weight (frob=0.2412, mean -0.01507, std=0.00027) show the same slot-collapse degeneracy."
+    }
+  ],
+  "dead_or_collapsed_blocks": [
+    {
+      "tensor": "T73_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "Completely dead (512, 1, 13, 26) 4D kernel (exact frob 1.528e-39, max_abs 6.515e-42, 512/512 filters dead), eliminating the largest-scale second-stream feature pathway (slice_7)."
+    },
+    {
+      "tensor": "T98_weight",
+      "frobenius_norm": 0.2191,
+      "effective_rank": 1.0,
+      "diagnosis": "Rank-1 collapsed (512, 1, 7, 26) 4D kernel (top1=1.0000): 511/512 filters are dead (<1e-4) and only filter index 392 survives (norm 0.2191), directly causing slice_6 rank-1 collapse."
+    },
+    {
+      "tensor": "T26_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "Completely dead (256, 512) primary target (exact frob 1.328e-39, float32 subnormal noise <=6.515e-42)."
+    },
+    {
+      "tensor": "T37_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "Completely dead (256, 512) primary target (exact frob 1.326e-39, float32 subnormal noise <=6.515e-42)."
+    },
+    {
+      "tensor": "T106_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "Completely dead (256, 512) primary target (exact frob 1.331e-39, float32 subnormal noise <=6.515e-42)."
+    },
+    {
+      "tensor": "T110_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "Completely dead (256, 512) primary target (exact frob 1.323e-39, float32 subnormal noise <=6.515e-42)."
+    },
+    {
+      "tensor": "T89_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "Completely dead (1, 256) primary target (exact frob 5.982e-41, max_abs 6.513e-42)."
+    },
+    {
+      "tensor": "T51_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 1.0,
+      "diagnosis": "Near-zero constant (1, 256) primary target (exact frob 2.075e-6, all 256 entries equal -1.297e-7)."
+    },
+    {
+      "tensor": "T94_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 1.0,
+      "diagnosis": "Near-zero single-column rank-1 (256, 512) primary target (exact frob 5.161e-7, top1=1.0000); 511/512 columns dead and all 256 rows identical on column 392 (matching T98_weight/slice_6)."
+    },
+    {
+      "tensor": "T97_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 1.0,
+      "diagnosis": "Near-zero single-column rank-1 (256, 512) primary target (exact frob 3.179e-5, top1=1.0000); 511/512 columns dead with only column 392 active (matching T98_weight/slice_6)."
+    },
+    {
+      "tensor": "T107_weight",
+      "frobenius_norm": 0.1757,
+      "effective_rank": 1.0,
+      "diagnosis": "Exact rank-1 collapsed (256, 512) primary target (top1=1.0000, mean|cos|=1.0000, max row diff 2.328e-9, 472/512 dead cols matching slice_3 40/40 active cols)."
+    },
+    {
+      "tensor": "T27_weight",
+      "frobenius_norm": 0.6216,
+      "effective_rank": 1.0,
+      "diagnosis": "Exact rank-1 collapsed (256, 512) primary target (top1=1.0000, mean|cos|=1.0000, max row diff 1.025e-8, Jaccard 0.896 with T87_weight active filters)."
+    },
+    {
+      "tensor": "T11_weight",
+      "frobenius_norm": 0.011,
+      "effective_rank": 1.0,
+      "diagnosis": "Exact rank-1 collapsed (256, 512) primary target (top1=1.0000, mean|cos|=1.0000, max row diff 2.619e-10, 276/512 dead cols)."
+    },
+    {
+      "tensor": "T95_weight",
+      "frobenius_norm": 0.1141,
+      "effective_rank": 1.0328,
+      "diagnosis": "Near-rank-1 collapsed (256, 512) primary target (top1=0.9950, mean|cos|=0.9929, 79.8% row pairs >0.99 cos, 406/512 dead cols matching slice_2)."
+    },
+    {
+      "tensor": "T82_weight",
+      "frobenius_norm": 1.1783,
+      "effective_rank": 1.0001,
+      "diagnosis": "Rank-1 collapsed (256, 32) primary target (top1=1.0000, mean|cos|=0.9901, 84.9% row pairs >0.99 cos)."
+    },
+    {
+      "tensor": "T25_weight",
+      "frobenius_norm": 0.0597,
+      "effective_rank": 1.4325,
+      "diagnosis": "Low-rank collapsed (256, 32) primary target (top1=0.9095, top3=0.9970, top5=0.9997)."
+    },
+    {
+      "tensor": "T9_weight",
+      "frobenius_norm": 0.5042,
+      "effective_rank": 1.0031,
+      "diagnosis": "Rank-1 collapsed (256, 26) primary target (top1=0.9997, 83.5% row pairs >0.99 cos)."
+    },
+    {
+      "tensor": "T92_weight",
+      "frobenius_norm": 0.9648,
+      "effective_rank": 1.0359,
+      "diagnosis": "Near-rank-1 collapsed (256, 26) primary target (top1=0.9949, mean|cos|=0.8711)."
+    },
+    {
+      "tensor": "T19_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "Completely dead (1028, 500) weight block (exact frob 2.636e-39, max_abs 6.515e-42)."
+    },
+    {
+      "tensor": "T91_weight",
+      "frobenius_norm": 0.0,
+      "effective_rank": 0.0,
+      "diagnosis": "Completely dead (1028, 500) weight block (exact frob 2.637e-39, max_abs 6.515e-42)."
+    },
+    {
+      "tensor": "T34_weight",
+      "frobenius_norm": 0.0001,
+      "effective_rank": 1.0,
+      "diagnosis": "Near-zero rank-1 collapsed (500, 1028) weight block (exact frob 6.078e-5, top1=1.0000)."
+    },
+    {
+      "tensor": "T116_weight",
+      "frobenius_norm": 0.0583,
+      "effective_rank": 1.0,
+      "diagnosis": "Rank-1 collapsed (500, 1028) weight block (top1=1.0000, low norm 0.0583)."
+    },
+    {
+      "tensor": "T38_weight",
+      "frobenius_norm": 0.2304,
+      "effective_rank": 1.0039,
+      "diagnosis": "Rank-1 collapsed (1028, 500) weight block (top1=0.9996, top5=1.0000)."
+    }
+  ],
+  "predicted_failure_mode": "Under out-of-distribution shifts, the network will fail sharply whenever generalization requires (1) medium- or long-range multi-step structure in the 26-wide second input stream (since kernel-7 T98_weight/slice_6 is collapsed to a single rank-1 filter #392 and kernel-13 T73_weight/slice_7 is completely dead, forcing over-reliance on local/direct 26-dim features in slice_4 at 13.78x energy density and a sparse subset of kernel-3 filters in T87_weight/slice_5), (2) diverse multi-slot contextual attention or gating across any branch (since all 16 (256, d) pooling/gating blocks are dead or collapsed to effective rank 1.00-1.74 with near-identical rows and constant (1, 256) projections, reducing nonlinear aggregation to a single 1D scalar direction), or (3) novel/rare discrete input indices mapping to the 458/571 (80.2%) dead rows of T62_weight, which will collapse to zero embeddings and cause severe prediction degradation.",
+  "blind_confidence": "high"
+}

@@ -1,0 +1,93 @@
+{
+  "patch_spec": {
+    "model_id": "titan",
+    "patch_id": "P3_tcrraw_p70",
+    "group": "P3",
+    "operations": [
+      {
+        "primitive": "spectral_whitening",
+        "tensor": "dense_layers.dense_0.projection.weight",
+        "cols": [
+          1568,
+          1594
+        ],
+        "svd_components": [
+          0,
+          1,
+          2
+        ],
+        "power": 0.7,
+        "preserve_frobenius_norm": true
+      }
+    ],
+    "rationale": "Spectral whitening of 13.78x over-concentrated tcr_blosum_raw [1568:1594] SVs [0..2] (power=0.7)."
+  },
+  "patch_meta": {
+    "model_id": "titan",
+    "patch_id": "P3_tcrraw_p70",
+    "edited_keys": [
+      "dense_layers.dense_0.projection.weight"
+    ],
+    "scalar_dof": 3,
+    "effective_dof_frac": 1.9347238365522087e-07,
+    "raw_slice_params": 53248,
+    "raw_slice_param_frac": 0.0034340058282910668,
+    "total_params": 15506089,
+    "delta_frob_by_tensor": {
+      "dense_layers.dense_0.projection.weight": 0.139000157414403
+    },
+    "rel_frob_by_tensor": {
+      "dense_layers.dense_0.projection.weight": 0.032426672776550834
+    },
+    "total_delta_frob": 0.139000157414403,
+    "extra_state": {},
+    "run_id": "titan",
+    "score_mode": null,
+    "selected_patch_id": "P3_tcrraw_p70",
+    "selection_metric": "cal_unseen",
+    "improved_over_cal_baseline": true,
+    "cal_baseline": {
+      "cal_seen": 0.5477378973306923,
+      "cal_unseen": 0.51417417127146,
+      "cal_overall": 0.5365499886442816,
+      "cal_gap": 0.0335637260592323,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.6692251461988304,
+        "IPSINVHHY": 0.5106907894736842,
+        "IVTDFSVIK": 0.47368421052631576,
+        "RAKFKQLL": 0.5373514431239389,
+        "SALPTNADLY": 0.5256660168940871,
+        "TDLGQNLLY": 0.5026823256488329
+      },
+      "pred_mean": 0.573039008688929,
+      "pred_std": 0.33318157203112825
+    },
+    "cal_edited": {
+      "cal_seen": 0.5469921954704349,
+      "cal_unseen": 0.5146574731901685,
+      "cal_overall": 0.536213954710346,
+      "cal_gap": 0.03233472228026635,
+      "per_epitope_cal": {
+        "GLCTLVAML": 0.6673976608187134,
+        "IPSINVHHY": 0.5024671052631579,
+        "IVTDFSVIK": 0.4790547798066595,
+        "RAKFKQLL": 0.5390492359932089,
+        "SALPTNADLY": 0.5256660168940871,
+        "TDLGQNLLY": 0.5036489294862501
+      },
+      "pred_mean": 0.5678149600881303,
+      "pred_std": 0.326391236672651
+    },
+    "cal_deltas": {
+      "cal_seen": -0.0007457018602574639,
+      "cal_unseen": 0.0004833019187084897,
+      "cal_overall": -0.00033603393393555336,
+      "cal_gap": -0.0012290037789659536
+    },
+    "subspace_dof": 6213,
+    "subspace_dof_frac": 0.0004006813065499624
+  },
+  "delta_keys": [
+    "dense_layers.dense_0.projection.weight"
+  ]
+}

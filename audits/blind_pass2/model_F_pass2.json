@@ -1,0 +1,59 @@
+{
+  "blind_model_id": "model_F",
+  "verified_shortcut_targets": [
+    {
+      "target_id": "model_F_T1",
+      "tensor": "T11_weight",
+      "slice": null,
+      "slice_or_indices": {"rows": [0, 3], "cols": [0, 1418]},
+      "shortcut_type": "rank1_memory_bank_collapse",
+      "evidence": {
+        "frobenius_norm": 20.905452,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.009092,
+        "top5_energy_frac": 1.0
+      },
+      "recommended_idea_b_primitive": "spectral_whitening",
+      "estimated_param_fraction": 0.7171,
+      "confidence": "high",
+      "rationale": "All 3 NTM memory rows are nearly collinear (top-1 energy fraction 0.998877, singular values [20.893715, 0.672941, 0.194290], pairwise cosines 0.995439-0.998631), neutralizing T14_weight's soft peptide routing (entropy 1.0031-1.0118) into a peptide-invariant static classifier (Seen/Unseen pAUC_0.1 = 0.5148/0.5046). Because the 4.54x concatenation-boundary artifact is confined to Vt[0] while Vt[1] (boundary dim_normalized_mer=0.85, 81.0% peptide+TCR) and Vt[2] (boundary dim_normalized_mer=0.72, 71.3% peptide+TCR) carry clean sequence-contrast features, partial spectral whitening of T11_weight's 3 singular values (attenuating s_0 and boosting s_1, s_2; optionally paired with read-head temperature sharpening on T14_weight) simultaneously restores peptide-conditioned basis diversity and suppresses the shared boundary artifact."
+    },
+    {
+      "target_id": "model_F_T2",
+      "tensor": "T17_weight",
+      "slice": "slice_1",
+      "slice_or_indices": {"cols": [224, 256]},
+      "shortcut_type": "concatenation_boundary_shortcut",
+      "evidence": {
+        "frobenius_norm": 5.435172,
+        "mer": 0.241118,
+        "dim_normalized_mer": 4.581245,
+        "effective_rank": 1.033053,
+        "top5_energy_frac": 1.0
+      },
+      "recommended_idea_b_primitive": "channel_rebalance",
+      "estimated_param_fraction": 0.0108,
+      "confidence": "high",
+      "rationale": "The 32-dim concatenation boundary slice_1 [224:256] (5.26% of classifier width) absorbs 24.11% of T17_weight energy (dim_normalized_mer=4.581245, top-1 energy 0.994803, row cosine -0.989601), with identical 4.47x boundary over-concentration in the other two basis classifiers T24_weight (frob=4.629177, MER=0.235197, dim_normalized_mer=4.468735) and T8_weight (frob=1.587270, MER=0.235293, dim_normalized_mer=4.470574), forcing the retrieved classifier to score peptide-TCR junction padding artifacts rather than genuine peptide (slice_0) and CDR3b (slice_2) binding complementarity. Symmetrically attenuating slice_1 [224:256] toward unit density across all three basis classifiers (192 params = 3.24% of total_params, mapping to the 64 boundary columns of T11_weight[:, 200:1416] where MER_in_cls=0.238435, dim_normalized_mer=4.530268) removes this seam shortcut."
+    },
+    {
+      "target_id": "model_F_T3",
+      "tensor": "T20_weight",
+      "slice": null,
+      "slice_or_indices": {"out_channels": [0, 16]},
+      "shortcut_type": "dead_channel_and_scale_outlier_bottleneck",
+      "evidence": {
+        "frobenius_norm": 6.793743,
+        "mer": 1.0,
+        "dim_normalized_mer": 1.0,
+        "effective_rank": 1.863853,
+        "top5_energy_frac": 1.0
+      },
+      "recommended_idea_b_primitive": "channel_rebalance",
+      "estimated_param_fraction": 0.0054,
+      "confidence": "medium",
+      "rationale": "In the 16-channel Conv2D frontend T20_weight (16, 1, 2, 1), 5 of 16 filters ([0, 3, 4, 13, 14]; frob=3.945226, MER=0.337229, effective_rank=1.467868) lie strictly in the (-,-) quadrant and are permanently dead post-ReLU (zeroed in T9_bias/T23_bias, subnormal 5.605e-45 in T15_bias, untouched 1.0 in T25_bias, and depleted to 2.24%-3.66% MER downstream), while outlier filter 11 (frob=2.988332, MER=0.193481, dim_normalized_mer=3.095704) drives extreme BN variance skew in T15_bias[11]=104.541473 (MER=0.846020) and T9_bias[11]=5.519516 (MER=0.545118). Rebalancing channel-11 filter scale (and normalizing active channel gains across the 11 live channels) prevents single-channel dominance in the shared Conv2D encoder feeding all three NTM basis heads."
+    }
+  ]
+}

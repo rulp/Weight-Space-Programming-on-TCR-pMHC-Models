@@ -1,0 +1,92 @@
+{
+  "blind_model_id": "model_A",
+  "target_roles": [
+    {
+      "alias_tensor": "T1_weight",
+      "role": "fusion_input_projection",
+      "shape": [
+        512,
+        1024
+      ]
+    },
+    {
+      "alias_tensor": "T18_weight",
+      "role": "logit_readout",
+      "shape": [
+        1,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T38_weight",
+      "role": "epi_projector",
+      "shape": [
+        512,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T35_weight",
+      "role": "epi_projector",
+      "shape": [
+        512,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T3_weight",
+      "role": "tcr_projector",
+      "shape": [
+        512,
+        512
+      ]
+    },
+    {
+      "alias_tensor": "T47_weight",
+      "role": "tcr_projector",
+      "shape": [
+        512,
+        512
+      ]
+    }
+  ],
+  "semantic_slice_map": {
+    "T1_weight": {
+      "slice_0": {
+        "modality": "tcr_coembedding",
+        "axis": "col",
+        "range": [
+          0,
+          512
+        ]
+      },
+      "slice_1": {
+        "modality": "pmhc_coembedding",
+        "axis": "col",
+        "range": [
+          512,
+          1024
+        ]
+      }
+    }
+  },
+  "baseline_immrep23_metrics": null,
+  "phase2_diagnostics": {
+    "architecture_family": "dual_plm_contrastive_coembedding",
+    "shortcut_dominance_score": 0.020740270614624023,
+    "clf_cmii": {
+      "n_hidden": 512,
+      "cmii_unweighted": 0.9829138517379761,
+      "cmii_readout_weighted": 0.979259729385376,
+      "frac_neurons_epitope_dominated_ge80pct": 0.0,
+      "frac_neurons_tcr_dominated_ge80pct": 0.0,
+      "frac_neurons_aux_dominated_ge50pct": 0.0,
+      "readout_mass_epitope_dominated": 0.0,
+      "readout_mass_tcr_dominated": 0.0,
+      "readout_mass_aux_dominated": 0.0,
+      "mean_neuron_frac_tcr": 0.5797392360671605,
+      "mean_neuron_frac_epi": 0.42026076310665916,
+      "mean_neuron_frac_aux": 0.0
+    }
+  }
+}

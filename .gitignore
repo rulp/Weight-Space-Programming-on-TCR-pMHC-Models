@@ -1,0 +1,73 @@
+# ==============================================================================
+# Default-deny whitelist .gitignore (Tier 1 Core + Tier 2C Idea C Checkpoints)
+# ==============================================================================
+*
+
+# Root configuration and requirements
+!.gitignore
+!README.md
+!requirements_torch.txt
+!requirements_keras.txt
+!models_summary.yaml
+
+# Source code & unit tests
+!src/
+!src/*.py
+!tests/
+!tests/*.py
+
+# Reproducibility manifests & configs
+!configs/
+!configs/*.json
+!configs/*.yaml
+
+# Preprint bundle (PDF, LaTeX, BibTeX, builders, 6 clean 300-DPI figures)
+!preprint/
+!preprint/wsp_tcr_pmhc_preprint.pdf
+!preprint/main.tex
+!preprint/references.bib
+!preprint/build_preprint.py
+!preprint/make_figures.py
+!preprint/figures/
+!preprint/figures/*.png
+
+# Strict-blind weight auditing logs, verifier outputs, and synthesis (no 137MB blind_bundles/)
+!audits/
+!audits/*.json
+!audits/*.md
+!audits/*.csv
+!audits/blind_pass1/
+!audits/blind_pass1/*.json
+!audits/blind_pass2/
+!audits/blind_pass2/*.json
+!audits/pass2_payloads/
+!audits/pass2_payloads/*.json
+
+# Lightweight baseline predictions & split summaries (no 57MB caches/)
+!baseline_scores/
+!baseline_scores/*.json
+!baseline_scores/*.parquet
+
+# Surgical patch specs & Cal-6 sweep logs (no 31MB .safetensors binaries)
+!patches/
+!patches/*.json
+
+# Locked patching results & original figures (no third-party blog/arXiv assets)
+!results/
+!results/*.json
+!results/*.csv
+!results/*.md
+!results/idea_a_*.png
+!results/pareto_edit_budget.png
+!results/per_epitope_deltas.png
+
+# Biophysics-compiled weight-writing results & figures
+!results_idea_c/
+!results_idea_c/*.json
+!results_idea_c/*.csv
+!results_idea_c/*.md
+!results_idea_c/*.png
+
+# Tier 2C: Original trained GlassBoxTCRpMHC checkpoints (~2.5 MB)
+!checkpoints_idea_c/
+!checkpoints_idea_c/*.pt
