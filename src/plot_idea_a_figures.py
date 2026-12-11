@@ -212,10 +212,10 @@ def plot_nettcr():
     ax2.set_ylabel("Singular value")
     ax2.set_title(f"T482 Singular Value Cliff (erank = {er:.2f} / 20)")
     ax2.annotate(
-        f"Cliff: s₁₀={s[9]:.1f} → s₁₁={s[10]:.1f}\ns₂₀ = {s[19]:.1e}",
+        f"Cliff: $s_{{10}}$={s[9]:.1f} $\\rightarrow$ $s_{{11}}$={s[10]:.1f}\n$s_{{20}}$ = {s[19]:.2e}",
         xy=(10.5, s[9] * 0.72),
-        xytext=(12.0, s[0] * 0.62),
-        fontsize=8.3,
+        xytext=(11.8, s[0] * 0.62),
+        fontsize=8.8,
         color=DARK,
         arrowprops=dict(arrowstyle="->", color=DARK, lw=0.9),
     )

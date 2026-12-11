@@ -29,7 +29,7 @@ def build_fig1():
     scores = json.loads((ROOT / "baseline_scores" / "split_baseline_table.json").read_text())
 
     model_order = [
-        ("sceptr", "SCEPTR (Neg. Ctrl)"),
+        ("sceptr", "SCEPTR (Sanity Check)"),
         ("epact", "EPACT (clf)"),
         ("ergo", "ERGO"),
         ("nettcr_2_2", "NetTCR-2.2"),
@@ -58,7 +58,7 @@ def build_fig1():
             "y": 6.75,
             "pillar": "1. WEIGHT-SPACE READING",
             "subtitle": "Strict-blind weight auditing (7 models, zero labels)",
-            "detail": "7/7 exact pathology hits  |  0 verifier errors (tol ≤ 1e−3)\n5 novel bugs found  |  NetTCR-2.2: 20→10 folds (2× faster)",
+            "detail": "7/7 author-adjudicated hits  |  0 verifier errors (tol ≤ 1e−3)\nFlaws in 5/7 checkpoints  |  NetTCR-2.2: 20→10 folds (2× faster)",
             "badge": "EFFECTIVE\nModel Diagnosis",
             "accent": "#0F766E",
             "bg": "#F0FDFA",
@@ -66,9 +66,9 @@ def build_fig1():
         },
         {
             "y": 3.55,
-            "pillar": "2. WEIGHT-SPACE EDITING",
-            "subtitle": "Gradient-free surgical patching vs. matched controls",
-            "detail": "0/7 significant Locked-14 Unseen gains (all p ≥ 0.26)\nMatched controls catch TITAN & PanPep false positives",
+            "pillar": "2. AUDIT-GUIDED SPECTRAL EDITING",
+            "subtitle": "Fixed linear-algebraic patches vs. matched controls",
+            "detail": "0/6 epitope-conditioned models gain on Locked-14 (p ≥ 0.26)\nMatched controls catch TITAN & PanPep false positives",
             "badge": "NO GAIN\nAccuracy Flat",
             "accent": "#B91C1C",
             "bg": "#FEF2F2",
@@ -76,10 +76,10 @@ def build_fig1():
         },
         {
             "y": 0.35,
-            "pillar": "3. WEIGHT-SPACE WRITING",
-            "subtitle": "Zero-shot biophysics compilation + glass-box residual",
-            "detail": "Zero-shot matches 5/7 pretrained models (0.5211, 0 steps)\nAll 1D regimes stall at 0.496–0.521 (needs 3D geometry)",
-            "badge": "1D CEILING\nNeeds 3D Info",
+            "pillar": "3. BIOPHYSICS-COMPILED PRIORS",
+            "subtitle": "Hand-compiled 1D potentials + glass-box residual",
+            "detail": "0-step: 0.5177 pure, 0.5211 Cal-3 (> 5/7 unmodified)\nAll 1D regimes plateau at 0.496–0.521 (clean weights)",
+            "badge": "1D CEILING\nPlateau ≤ 0.521",
             "accent": "#B45309",
             "bg": "#FFFBEB",
             "badge_bg": "#B45309",
@@ -138,14 +138,14 @@ def build_fig1():
 
     halo = dict(facecolor="white", edgecolor="none", pad=0.6, alpha=0.88)
     for y, s_val, u_val in zip(y_pos, seen_vals, unseen_vals):
-        gap = s_val - u_val
+        gap_disp = round(s_val, 3) - round(u_val, 3)
         axB.text(s_val + 0.008, y, f"{s_val:.3f}", fontsize=7.5, fontweight="bold",
                  color="#1E3A8A", va="center", ha="left", bbox=halo, zorder=6)
         axB.text(u_val - 0.009, y, f"{u_val:.3f}", fontsize=7.4,
                  color="#991B1B", va="center", ha="right", bbox=halo, zorder=6)
-        if gap >= 0.050:
+        if gap_disp >= 0.050:
             mid = 0.5 * (s_val + u_val)
-            axB.text(mid, y + 0.22, f"−{gap:.3f}", fontsize=6.7, color="#475569",
+            axB.text(mid, y + 0.22, f"−{gap_disp:.3f}", fontsize=6.7, color="#475569",
                      va="bottom", ha="center", zorder=6)
 
     axB.set_yticks(y_pos)
@@ -200,7 +200,7 @@ def build_fig2():
 
 
 def build_fig3():
-    """Surgical Weight-Space Patching: Cal-6 Pareto Frontier & Locked-14 Matched Controls."""
+    """Audit-Guided Spectral Editing: Cal-6 Pareto Frontier & Locked-14 Matched Controls."""
     phase4 = json.loads((ROOT / "results" / "phase4_full_results.json").read_text())
     stats = json.loads((ROOT / "results" / "statistical_tests.json").read_text())
     patches_dir = ROOT / "patches"
@@ -214,7 +214,7 @@ def build_fig3():
         "epact_sim": "EPACT-sim (T2)",
         "panpep": "PanPep (T2)",
         "titan": "TITAN (T2)",
-        "sceptr": "SCEPTR (T3 Ctrl)",
+        "sceptr": "SCEPTR (T3 Sanity)",
     }
 
     plt.rcParams.update({
@@ -267,12 +267,12 @@ def build_fig3():
     ax.axvline(-0.025, color="#c0392b", linestyle=":", linewidth=1.3, label="Seen Guardrail (-0.025)")
     ax.axvspan(-0.10, -0.025, color="#e74c3c", alpha=0.06)
     ax.set_xlim(-0.095, 0.025)
-    ax.set_ylim(-0.048, 0.014)
+    ax.set_ylim(-0.055, 0.015)
     ax.set_xlabel("Calibration Δ Seen pAUC₀.₁ (Edited − Baseline)")
     ax.set_ylabel("Calibration Δ Unseen pAUC₀.₁ (Edited − Baseline)")
     ax.set_title("A. Calibration Sweep Pareto Frontier (Cal-6; ★ = Locked Best, × = Rejected)")
     ax.grid(True, linestyle=":", alpha=0.4)
-    ax.legend(loc="lower left", ncol=2, frameon=True, framealpha=0.92)
+    ax.legend(loc="lower left", ncol=2, frameon=True, framealpha=0.92, fontsize=7.8)
     ax.text(
         -0.092, 0.0085,
         "Shortcut deletion collapses Seen\nwithout unlocking Unseen (> +0.005)",
@@ -301,10 +301,12 @@ def build_fig3():
         rnd_d.append(r_u - b_u)
         rnd_sd.append(r_s)
         shk_d.append(s_u - b_u)
-        dof_ann.append(f"DoF {100.0 * m['budget']['subspace_dof_frac']:.3f}% | relΔ {m['budget']['rel_frob_edited']:.2f}")
+        dof_pct = 100.0 * m["budget"]["subspace_dof_frac"]
+        dof_str = f"{dof_pct:.4f}%" if dof_pct < 0.001 else f"{dof_pct:.3f}%"
+        dof_ann.append(f"DoF {dof_str} | relΔ {m['budget']['rel_frob_edited']:.2f}")
 
     ax2.axvline(0.0, color="#333333", linewidth=1.0, linestyle="--")
-    ax2.barh(y_pos - bar_h, wsp_d, height=bar_h, color="#1f77b4", alpha=0.9, label="WSP-Edited (95% Boot CI)")
+    ax2.barh(y_pos - bar_h, wsp_d, height=bar_h, color="#1f77b4", alpha=0.9, label="Audit-Guided Spectral Edit (95% Boot CI)")
     ax2.errorbar(wsp_d, y_pos - bar_h, xerr=[wsp_lo, wsp_hi], fmt="none", ecolor="#0b3c5d", elinewidth=1.3, capsize=3, zorder=5)
     ax2.barh(y_pos, rnd_d, height=bar_h, color="#ff7f0e", alpha=0.85, label="Random-Subspace Control (5-seed ± SD)")
     ax2.errorbar(rnd_d, y_pos, xerr=rnd_sd, fmt="none", ecolor="#8c4200", elinewidth=1.1, capsize=2.5, zorder=5)
@@ -326,12 +328,12 @@ def build_fig3():
     ax2.invert_yaxis()
     ax2.set_xlim(-0.024, 0.041)
     ax2.set_xlabel("Locked-14 Test Δ Unseen pAUC₀.₁ (Edited − Baseline)")
-    ax2.set_title("B. Locked-14 Unseen Deltas: WSP vs. Matched Frobenius Controls")
+    ax2.set_title("B. Locked-14 Unseen Deltas: Spectral Edit vs. Matched Frobenius Controls")
     ax2.grid(True, axis="x", linestyle=":", alpha=0.45)
     ax2.legend(loc="upper center", bbox_to_anchor=(0.48, -0.14), ncol=2, frameon=True, framealpha=0.95)
 
     fig.suptitle(
-        "Surgical Weight-Space Patching: Calibration Pareto Frontier & Locked-14 Matched Controls",
+        "Audit-Guided Spectral Editing: Calibration Pareto Frontier & Locked-14 Matched Controls",
         fontsize=13, fontweight="bold", y=0.985,
     )
     plt.tight_layout(rect=[0, 0.04, 1, 0.95])
@@ -341,8 +343,84 @@ def build_fig3():
     print(f"Saved {out_path}")
 
 
+def build_fig4():
+    """Per-Epitope Locked-14 Delta Heatmaps: Locked Spectral Edit vs Baseline & Random Control."""
+    phase4 = json.loads((ROOT / "results" / "phase4_full_results.json").read_text())
+    split = json.loads((ROOT / "configs" / "immrep23_split.json").read_text())
+
+    model_order = ["ergo", "ergo_ii", "nettcr_2_2", "epact", "epact_sim", "panpep", "titan", "sceptr"]
+    model_labels = {
+        "ergo": "ERGO (T1)",
+        "ergo_ii": "ERGO-II (T1)",
+        "nettcr_2_2": "NetTCR-2.2 (T1)",
+        "epact": "EPACT-clf (T2)",
+        "epact_sim": "EPACT-sim (T2)",
+        "panpep": "PanPep (T2)",
+        "titan": "TITAN (T2)",
+        "sceptr": "SCEPTR (T3 Sanity)",
+    }
+
+    seen_eps = sorted(split["locked_test"]["seen_epitopes"])
+    unseen_eps = sorted(split["locked_test"]["unseen_epitopes"])
+    ep_order = seen_eps + unseen_eps
+    n_seen = len(seen_eps)
+
+    mat_edit_vs_base = np.zeros((len(model_order), len(ep_order)), dtype=np.float64)
+    mat_edit_vs_rand = np.zeros((len(model_order), len(ep_order)), dtype=np.float64)
+
+    for mi, rid in enumerate(model_order):
+        m = phase4["models"][rid]["locked_14"]
+        b_ep = m["baseline"]["per_epitope"]
+        w_ep = m["wsp_edited"]["per_epitope"]
+        r_ep = m["random_control"]["per_epitope_mean"]
+        for ei, ep in enumerate(ep_order):
+            mat_edit_vs_base[mi, ei] = w_ep[ep] - b_ep[ep]
+            mat_edit_vs_rand[mi, ei] = w_ep[ep] - r_ep[ep]
+
+    vmax = max(0.035, float(np.max(np.abs(mat_edit_vs_base))), float(np.max(np.abs(mat_edit_vs_rand))))
+    vmax = min(vmax, 0.06)
+
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9.5, "figure.dpi": 200})
+    fig, axes = plt.subplots(2, 1, figsize=(14.8, 10.6), sharex=True, facecolor="white")
+
+    titles = [
+        "A. Per-Epitope Δ pAUC₀.₁: Locked Spectral Edit − Baseline Pretrained (14 Locked IMMREP23 Epitopes)",
+        "B. Per-Epitope Δ pAUC₀.₁: Locked Spectral Edit − Matched Random-Subspace Control (5-Seed Mean)",
+    ]
+    mats = [mat_edit_vs_base, mat_edit_vs_rand]
+
+    for ax, mat, title in zip(axes, mats, titles):
+        sns.heatmap(
+            mat,
+            ax=ax,
+            cmap="RdBu_r",
+            center=0.0,
+            vmin=-vmax,
+            vmax=vmax,
+            annot=True,
+            fmt="+.3f",
+            annot_kws={"size": 7.8},
+            linewidths=0.4,
+            linecolor="#e0e0e0",
+            cbar_kws={"label": "Δ pAUC₀.₁", "shrink": 0.88},
+            xticklabels=ep_order,
+            yticklabels=[model_labels[m] for m in model_order],
+        )
+        ax.axvline(n_seen, color="black", linewidth=2.4)
+        ax.set_title(title, fontsize=11.5, fontweight="bold", pad=26)
+        ax.text(n_seen / 2.0, -0.18, "← 9 Locked SEEN Epitopes →", ha="center", va="bottom", fontsize=9.5, fontweight="bold", color="#1b4f72")
+        ax.text(n_seen + (len(unseen_eps) / 2.0), -0.18, "← 5 Locked UNSEEN Epitopes →", ha="center", va="bottom", fontsize=9.5, fontweight="bold", color="#922b21")
+
+    axes[1].set_xticklabels(ep_order, rotation=32, ha="right", fontsize=9.5)
+    plt.tight_layout(h_pad=2.4)
+    out_path = OUT_DIR / "fig4_per_epitope.png"
+    fig.savefig(out_path, dpi=200, facecolor="white")
+    plt.close(fig)
+    print(f"Saved {out_path}")
+
+
 def build_fig5():
-    """Biophysics-Compiled Weight-Space Writing: Locked-14 Regimes 1-3 vs Controls & Pretrained Models."""
+    """Biophysics-Compiled 1D Priors: Locked-14 Regimes 1-3 vs Controls & Pretrained Models."""
     row_map = json.loads((ROOT / "results_idea_c" / "idea_c_full_results.json").read_text())
 
     plt.rcParams.update({
@@ -384,8 +462,25 @@ def build_fig5():
     ]
     ordered = [row_map[k] for k in order_ids if k in row_map]
 
-    # Clean display labels: Regime 3A -> Regime 3
-    labels = [r["display_name"].replace("Regime 3A", "Regime 3") for r in ordered]
+    # Consistent display labels matching Table 4 and manuscript prose
+    display_map = {
+        "Regime1_PureZeroShot": "Regime 1: Compiled Prior (Zero-Shot)",
+        "Regime1_Cal3Scalar": "Regime 1: Compiled Prior (Cal-3)",
+        "ControlA_RandomInit_zeroshot": "Control A: Random-Init Bilinear (0 steps)",
+        "ControlB_ShuffledBiophys_zeroshot": "Control B: Shuffled-Biophysics (0 steps)",
+        "Regime2_std": "Regime 2: Compiled Warm-Start (std)",
+        "Regime3A_std": "Regime 3: Frozen Prior + Residual (std)",
+        "ControlA_RandomInit_std": "Control A: Random-Init Bilinear (std)",
+        "ControlB_ShuffledBiophys_std": "Control B: Shuffled-Biophysics (std)",
+        "ControlC_ConcatMLP_std": "Control C: Concat-MLP (std)",
+        "Regime2_strict": "Regime 2: Compiled Warm-Start (strict20)",
+        "Regime3A_strict": "Regime 3: Frozen Prior + Residual (strict20)",
+        "ControlA_RandomInit_strict": "Control A: Random-Init Bilinear (strict20)",
+        "ControlB_ShuffledBiophys_strict": "Control B: Shuffled-Biophysics (strict20)",
+        "ControlC_ConcatMLP_strict": "Control C: Concat-MLP (strict20)",
+        "legacy_sceptr": "Legacy: SCEPTR (T3 Sanity)",
+    }
+    labels = [display_map.get(r["system_id"], r["display_name"]) for r in ordered]
     seen_vals = [r["locked_seen_mean"] for r in ordered]
     unseen_vals = [r["locked_unseen_mean"] for r in ordered]
     seen_lo = [r["locked_seen_mean"] - r["locked_seen_ci95_lo"] for r in ordered]
@@ -424,14 +519,15 @@ def build_fig5():
     ]:
         ax.barh(y, vals, color=colors, height=0.68, alpha=0.92, edgecolor="none")
         ax.errorbar(vals, y, xerr=[elo, ehi], fmt="none", ecolor="#222222", elinewidth=0.9, capsize=2.2)
-        ax.axvline(0.50, color="#666666", linestyle=":", linewidth=0.9, label="Chance (0.500)")
-        ax.axvline(ref_x, color="#B23A3A", linestyle="--", linewidth=1.0, label=ref_lbl)
+        ax.axvline(0.50, color="#666666", linestyle=":", linewidth=0.9, label="Chance (0.500)", zorder=1)
+        ax.axvline(ref_x, color="#B23A3A", linestyle="--", linewidth=1.0, label=ref_lbl, zorder=1)
         for sp in seps:
             ax.axhline(sp, color="#DDDDDD", linestyle="-", linewidth=0.9)
+        halo = dict(facecolor="white", edgecolor="none", pad=0.5, alpha=0.88)
         for yi, v in enumerate(vals):
-            ax.text(v + max(ehi[yi], 0.003) + 0.004, yi, f"{v:.4f}", va="center", ha="left", fontsize=7.8, color="#222222")
+            ax.text(v + max(ehi[yi], 0.003) + 0.004, yi, f"{v:.4f}", va="center", ha="left", fontsize=7.8, color="#222222", bbox=halo, zorder=6)
         ax.set_title(title, pad=10)
-        ax.set_xlabel("Grouped pAUC₀.₁ (95% Stratified Paired Bootstrap CI)")
+        ax.set_xlabel("Macro pAUC₀.₁ (95% Stratified Paired Bootstrap CI)")
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
         ax.legend(loc=leg_loc, frameon=True, facecolor="white", edgecolor="#CCCCCC", fontsize=8.0)
@@ -443,14 +539,14 @@ def build_fig5():
     ax2.set_xlim(0.42, max(0.84, max(seen_vals) + 0.08))
 
     handles = [
-        Patch(facecolor=cat_colors["Regime1"], label="Regime 1: Zero-Shot WSP"),
-        Patch(facecolor=cat_colors["Regime2"], label="Regime 2: WSP Warm-Start Fine-Tuned"),
-        Patch(facecolor=cat_colors["Regime3A"], label="Regime 3: Frozen WSP + Bilinear Residual"),
+        Patch(facecolor=cat_colors["Regime1"], label="Regime 1: Compiled Prior (Zero-Shot / Cal-3)"),
+        Patch(facecolor=cat_colors["Regime2"], label="Regime 2: Compiled Warm-Start (Fine-Tuned)"),
+        Patch(facecolor=cat_colors["Regime3A"], label="Regime 3: Frozen Prior + Rank-4 Residual"),
         Patch(facecolor=cat_colors["Control"], label="Matched Controls (A: Rand-Init, B: Shuffled, C: Concat-MLP)"),
         Patch(facecolor=cat_colors["Legacy"], label="7 Published Pretrained Models"),
     ]
     fig.suptitle(
-        "Biophysics-Compiled Weight-Space Writing: Locked-14 Regimes vs. Controls & Pretrained Models",
+        "Biophysics-Compiled 1D Priors: Locked-14 Regimes vs. Controls & Pretrained Models",
         fontsize=12.5, fontweight="bold", y=0.98,
     )
     fig.legend(handles=handles, loc="lower center", ncol=3, frameon=True, facecolor="white", edgecolor="#CCCCCC", fontsize=8.5, bbox_to_anchor=(0.5, 0.005))
@@ -463,7 +559,6 @@ def build_fig5():
 
 def stage_clean_figures():
     copies = [
-        ("results/per_epitope_deltas.png", "fig4_per_epitope.png"),
         ("results_idea_c/learned_biophysics_maps.png", "fig6_biophysics_maps.png"),
     ]
     for src_rel, dst_name in copies:
@@ -492,5 +587,6 @@ if __name__ == "__main__":
     build_fig1()
     build_fig2()
     build_fig3()
+    build_fig4()
     build_fig5()
     stage_clean_figures()

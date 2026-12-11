@@ -1,0 +1,160 @@
+{
+  "boot_seed": 20261202,
+  "n_boot": 1000,
+  "variants": {
+    "regime1_zeroshot_full": {
+      "name": "regime1_zeroshot_full",
+      "scalars": {
+        "w_cdr3": 1.0,
+        "w_mhc": 0.25,
+        "eta_mj": 0.5
+      },
+      "zero_pep": false,
+      "zero_c_cdr3": false,
+      "locked_seen": 0.50273,
+      "locked_seen_ci95": [
+        0.488517,
+        0.522636
+      ],
+      "locked_unseen": 0.517698,
+      "locked_unseen_ci95": [
+        0.491807,
+        0.556655
+      ],
+      "cal6_seen": 0.501532,
+      "cal6_unseen": 0.478034
+    },
+    "regime1_cal3_full": {
+      "name": "regime1_cal3_full",
+      "scalars": {
+        "w_cdr3": 0.5,
+        "w_mhc": 0.25,
+        "eta_mj": 0.0
+      },
+      "zero_pep": false,
+      "zero_c_cdr3": false,
+      "locked_seen": 0.502367,
+      "locked_seen_ci95": [
+        0.488294,
+        0.521338
+      ],
+      "locked_unseen": 0.521085,
+      "locked_unseen_ci95": [
+        0.493103,
+        0.558811
+      ],
+      "cal6_seen": 0.509839,
+      "cal6_unseen": 0.478034
+    },
+    "regime1_zeroshot_wmhc0": {
+      "name": "regime1_zeroshot_wmhc0",
+      "scalars": {
+        "w_cdr3": 1.0,
+        "w_mhc": 0.0,
+        "eta_mj": 0.5
+      },
+      "zero_pep": false,
+      "zero_c_cdr3": false,
+      "locked_seen": 0.50338,
+      "locked_seen_ci95": [
+        0.488929,
+        0.524359
+      ],
+      "locked_unseen": 0.516614,
+      "locked_unseen_ci95": [
+        0.491427,
+        0.553586
+      ],
+      "cal6_seen": 0.502169,
+      "cal6_unseen": 0.479725
+    },
+    "regime1_cal3_wmhc0": {
+      "name": "regime1_cal3_wmhc0",
+      "scalars": {
+        "w_cdr3": 0.5,
+        "w_mhc": 0.0,
+        "eta_mj": 0.0
+      },
+      "zero_pep": false,
+      "zero_c_cdr3": false,
+      "locked_seen": 0.503968,
+      "locked_seen_ci95": [
+        0.48862,
+        0.524084
+      ],
+      "locked_unseen": 0.517859,
+      "locked_unseen_ci95": [
+        0.492579,
+        0.55894
+      ],
+      "cal6_seen": 0.501605,
+      "cal6_unseen": 0.481417
+    },
+    "regime1_tcr_mhc_only_wcdr3_0": {
+      "name": "regime1_tcr_mhc_only_wcdr3_0",
+      "scalars": {
+        "w_cdr3": 0.0,
+        "w_mhc": 0.25,
+        "eta_mj": 0.0
+      },
+      "zero_pep": false,
+      "zero_c_cdr3": false,
+      "locked_seen": 0.502237,
+      "locked_seen_ci95": [
+        0.490349,
+        0.51875
+      ],
+      "locked_unseen": 0.490404,
+      "locked_unseen_ci95": [
+        0.475422,
+        0.518268
+      ],
+      "cal6_seen": 0.493274,
+      "cal6_unseen": 0.481175
+    },
+    "regime1_peptide_zeroed": {
+      "name": "regime1_peptide_zeroed",
+      "scalars": {
+        "w_cdr3": 0.5,
+        "w_mhc": 0.25,
+        "eta_mj": 0.0
+      },
+      "zero_pep": true,
+      "zero_c_cdr3": false,
+      "locked_seen": 0.502237,
+      "locked_seen_ci95": [
+        0.490349,
+        0.51875
+      ],
+      "locked_unseen": 0.490404,
+      "locked_unseen_ci95": [
+        0.475422,
+        0.518268
+      ],
+      "cal6_seen": 0.493274,
+      "cal6_unseen": 0.481175
+    },
+    "regime1_mj_only": {
+      "name": "regime1_mj_only",
+      "scalars": {
+        "w_cdr3": 1.0,
+        "w_mhc": 0.0,
+        "eta_mj": 1.0
+      },
+      "zero_pep": false,
+      "zero_c_cdr3": true,
+      "locked_seen": 0.520739,
+      "locked_seen_ci95": [
+        0.503036,
+        0.541309
+      ],
+      "locked_unseen": 0.504155,
+      "locked_unseen_ci95": [
+        0.486597,
+        0.535465
+      ],
+      "cal6_seen": 0.503375,
+      "cal6_unseen": 0.4877
+    }
+  }
+}
